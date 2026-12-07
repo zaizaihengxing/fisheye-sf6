@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """匿名数据贡献（默认关，玩家确认才开）。
 
-只导出聚合数字：角色、KPI、反应/被防分布。
+只导出聚合数字：角色、KPI、反应/被防分布、局面×防守选项计数。
 不含玩家昵称、精确时间、原始采集文件。开启后每场自动发送到
 公开收集服务（服务端白名单校验，代码开源）；本机 contrib/ 留底，
 断网排队、恢复补传。关闭则数据不出本机。
@@ -19,6 +19,33 @@ KPI_FIELDS = ['contacts', 'punished', 'punishable', 'punish_rate', 'late_block_r
               'tech_punished', 'opp_tech_attempts', 'shimmy_count',
               'i_get_hit', 'i_blocks', 'lost_damage', 'my_attacks', 'opp_attacks',
               'my_hits', 'my_blocks', 'missed']
+
+# 服务端白名单（routes.mjs）：只发这两个集合里的键，免得整份被 400 拒收
+SITUATIONS = ('throw_mixup', 'close_pressure', 'my_blocked', 'knockdown')
+OPTIONS = ('tech_delayed', 'tech_instant', 'parry', 'impact', 'jump', 'reversal',
+           'mash', 'block', 'block_late', 'multi')
+
+
+def _situation_options(row):
+    """本场局面×防守选项计数。采集文件不在或解析失败返回 None——不猜、不填假数据。"""
+    cap = row.get('capture')
+    path = os.path.join(HERE, 'captures', cap) if cap else ''
+    if not path or not os.path.exists(path):
+        return None
+    try:
+        import habit_lib
+        import timeline_lib
+        profs = habit_lib.profile(timeline_lib.analyze(path)['events'],
+                                  opp=row.get('opp') or '?')
+    except Exception:
+        return None
+    out = {}
+    for sk, p in profs.items():
+        if sk in SITUATIONS:
+            cats = {c: n for c, n in (p.get('cats') or {}).items() if c in OPTIONS}
+            if cats:
+                out[sk] = cats
+    return out
 
 
 def enabled():
@@ -67,8 +94,9 @@ def export_latest():
     chars = _char_keys()
     me = last.get('me')
     opp = last.get('opp')
+    sits = _situation_options(last)
     doc = {
-        'schema': 1,
+        'schema': 2,
         'tool': 'fisheye-sf6',
         'match_id': last['match_id'],
         'date': (last.get('time') or '')[:10],
@@ -78,13 +106,14 @@ def export_latest():
         'kpi': {k: last.get(k) for k in KPI_FIELDS},
         'reaction_kinds': last.get('reaction_kinds') or {},
         'blocked_by_cmd': last.get('blocked_by_cmd') or {},
+        'situation_options': sits or {},
     }
     os.makedirs(OUT, exist_ok=True)
     io.open(out, 'w', encoding='utf-8').write(json.dumps(doc, ensure_ascii=False, indent=1))
     sent = _upload(doc)
     if sent:
         os.replace(out, out[:-5] + '.sent.json')
-    return {'path': out, 'sent': sent}
+    return {'path': out, 'sent': sent, 'situation': sits is not None}
 
 
 ENDPOINT = 'https://fisheye-data-eo7kc0704vn.qoder.zone/functions/v1/app/api/collect'

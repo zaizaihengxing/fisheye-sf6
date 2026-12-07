@@ -164,6 +164,8 @@ def maybe_contribute():
                     print(lang.t('匿名贡献已自动发送（本机 contrib 文件夹留底）'), flush=True)
                 else:
                     print(lang.t('贡献文件已排队（网络恢复后自动补传）：%s') % r['path'], flush=True)
+                if not r.get('situation'):
+                    print(lang.t('本场没算局面分布（采集文件缺失或解析失败），其余汇总照常发送。'), flush=True)
     except Exception as e:
         print('贡献文件生成失败：%s' % e, flush=True)
 
@@ -316,7 +318,7 @@ def dashboard_html():
     con_on = contrib_lib.enabled()
     pend = contrib_lib.pending()
     h.append('<div class="card"><h2>%s</h2>' % t('数据贡献（匿名汇总）'))
-    h.append('<p class="muted">%s</p>' % t('只传汇总数字：角色、确反/防晚/差合统计、反应分布。不含玩家昵称、精确时间、原始录像。'))
+    h.append('<p class="muted">%s</p>' % t('只传汇总数字：角色、确反/防晚/差合统计、反应分布、局面×防守选项计数。不含玩家昵称、精确时间、原始录像。'))
     if con_on:
         h.append('<p>%s <a href="/contribute/off">%s</a></p>' % (
             t('状态：已开启——每场打完自动发送匿名汇总到收集服务'), t('关闭')))
@@ -519,7 +521,7 @@ class Handler(BaseHTTPRequestHandler):
                     '<p><a href="/contribute/on">%s</a> ｜ <a href="/">%s</a></p></body></html>' % (
                         t('开启数据贡献？'),
                         t('开启后，每场打完会自动发送一份匿名汇总到公开收集服务：'),
-                        t('包含：角色、确反/防晚/差合等统计数字、反应分布'),
+                        t('包含：角色、确反/防晚/差合等统计数字、反应分布、局面×防守选项计数'),
                         t('不含：玩家昵称、精确时间、原始录像'),
                         t('收集服务地址与客户端代码全部开源可查，服务端拒收白名单之外的任何字段。'),
                         t('本机 contrib 文件夹留底；断网会排队，恢复后自动补传。随时可关。'),

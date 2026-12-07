@@ -8,11 +8,13 @@
     python community_lib.py --char cammy --show        # 看缓存列表
     python community_lib.py --char cammy --verify      # 下载题目文件并校验
     python community_lib.py --char cammy --suggest punish   # 按处方类型荐连段
+    python community_lib.py --char cammy --install content-97071af6  # 一键装进训练房
 """
 import hashlib
 import io
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -32,6 +34,10 @@ KIND_TAGS = {
     'habit_exploit': ['压制', '打投', '确反'],
     'late_block': ['压制', '确反'],
 }
+
+# 系统动作ID → 操作（实证自社区题目文件 motion 字段，2026-12-07，非猜测）
+SYSTEM_MOTIONS = {17: '66（前冲）', 500: 'RAW DR（裸斗气冲刺）',
+                  501: 'DRC（冲刺取消）', 855: 'DI（斗气迸发）'}
 
 
 def _get(url):
@@ -105,7 +111,7 @@ def fetch_artifact(item):
         raise ValueError('sha256 不符：%s（期望 %s，实得 %s）' % (item['slug'], item['sha256'], got))
     os.makedirs(ART_DIR, exist_ok=True)
     p = os.path.join(ART_DIR, item['slug'] + '.json')
-    io.open(p, 'w', encoding='utf-8').write(b.decode('utf-8'))
+    open(p, 'wb').write(b)  # 原样落盘，保证字节级一致
     return p
 
 
@@ -131,13 +137,19 @@ def verify(char, control='classic', limit=None):
             r['checks'].append(('✅' if ok else '❌') + ' 伤害口径 %s/%s' % (cs.get('damage'), it['damage']))
             ok = cs.get('drive_used') == (it['drive_bars'] or 0) * 10000
             r['checks'].append(('✅' if ok else '⚠') + ' 斗气消耗 %s/%s bars' % (cs.get('drive_used'), it['drive_bars']))
-            known, unknown = 0, []
+            known, empirical, unknown = 0, [], []
             for s in d:
-                if sf6db.move(char, s.get('id')):
+                aid = s.get('id')
+                if sf6db.move(char, aid):
                     known += 1
+                elif aid in SYSTEM_MOTIONS or s.get('motion'):
+                    empirical.append('%s=%s' % (aid, SYSTEM_MOTIONS.get(aid) or s.get('motion')))
                 else:
-                    unknown.append(s.get('id'))
-            r['checks'].append('动作ID覆盖 %d/%d%s' % (known, n, ('（未知:%s）' % unknown) if unknown else ''))
+                    unknown.append(aid)
+            r['checks'].append('动作ID：库内 %d/%d，库外实证 %d%s%s' % (
+                known, n, len(empirical),
+                ('（%s）' % ', '.join(empirical)) if empirical else '',
+                ('，❌未知:%s' % unknown) if unknown else ''))
             r['checks'].append('⏳ 帧数合法性（取消窗口/衔接）未查')
         except Exception as e:
             r['checks'].append('❌ %s' % e)
@@ -161,10 +173,81 @@ def cite(it):
         it['title'], it['damage'], it['author'], it['url'])
 
 
+GAME_CANDIDATES = [
+    r'D:\Program Files (x86)\Steam\steamapps\common\Street Fighter 6',
+    r'C:\Program Files (x86)\Steam\steamapps\common\Street Fighter 6',
+    r'C:\Program Files\Steam\steamapps\common\Street Fighter 6',
+]
+
+
+def _find_game():
+    for p in GAME_CANDIDATES:
+        if os.path.exists(os.path.join(p, 'StreetFighter6.exe')):
+            return p
+    try:
+        import winreg
+        k = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,
+                           r'SOFTWARE\WOW6432Node\Valve\Steam')
+        steam = winreg.QueryValueEx(k, 'InstallPath')[0]
+        p = os.path.join(steam, 'steamapps', 'common', 'Street Fighter 6')
+        if os.path.exists(os.path.join(p, 'StreetFighter6.exe')):
+            return p
+    except Exception:
+        pass
+    return None
+
+
+def install(slug, char, control='classic', game_dir=None):
+    """把社区题目文件原样装进小吞训练MOD的自定义连段目录。
+
+    字节级原样（sha256 校验过），作者署名/标题在文件里自带；
+    另附 .source.txt 回链。只加 FISHEYE_ 前缀的新文件，不碰任何已有文件。
+    """
+    if not re.match(r'^[A-Za-z0-9_-]+$', slug or ''):
+        raise ValueError('非法 slug：%r' % slug)
+    doc = load(char, control)
+    if not doc:
+        raise SystemExit('没有缓存，先跑 --refresh')
+    item = next((it for it in doc['items'] if it['slug'] == slug), None)
+    if not item:
+        raise SystemExit('缓存里没有 %s，先跑 --refresh 或 --show 核对' % slug)
+    art = fetch_artifact(item)
+    raw = open(art, 'rb').read()
+    steps = json.loads(raw)
+    meta = (steps[0].get('_xt_meta') or {}) if steps else {}
+    char_name = meta.get('character') or ''
+    if not re.match(r'^[A-Za-z0-9_-]+$', char_name):
+        raise ValueError('题目文件角色名异常：%r，不装' % char_name)
+    if char_name.lower() != char.lower():
+        raise ValueError('角色不符：题目是 %s，你要装到 %s，不装' % (char_name, char))
+    game = game_dir or _find_game()
+    if not game:
+        raise SystemExit('找不到街霸6目录，用 --game-dir 指定')
+    dest_dir = os.path.join(game, 'reframework', 'data',
+                            'TrainingComboTrials_data', 'CustomCombos', char_name)
+    os.makedirs(dest_dir, exist_ok=True)
+    dest = os.path.join(dest_dir, '%s_FISHEYE_%s.json' % (char_name, slug))
+    updated = False
+    if os.path.exists(dest):
+        if open(dest, 'rb').read() == raw:
+            return {'dest': dest, 'title': item['title'], 'author': item['author'],
+                    'url': item['url'], 'changed': False}
+        updated = True
+    open(dest, 'wb').write(raw)
+    io.open(dest + '.source.txt', 'w', encoding='utf-8').write(
+        '鱼眼一键安装 · 内容原样来自小吞社区库\n标题：%s\n作者：%s\n来源：%s\n'
+        'sha256：%s\n安装时间：%s\n删除本 json 与本文本即可完全卸载。\n' % (
+            item['title'], item['author'], item['url'],
+            hashlib.sha256(raw).hexdigest(), time.strftime('%Y-%m-%d %H:%M:%S')))
+    return {'dest': dest, 'title': item['title'], 'author': item['author'],
+            'url': item['url'], 'changed': True, 'updated': updated}
+
+
 def main():
     # GBK 控制台不能把工具搞崩（同 lang.py 的教训）
     try:
         sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+        sys.stderr.reconfigure(encoding='utf-8', errors='replace')
     except Exception:
         pass
     import argparse
@@ -176,6 +259,8 @@ def main():
     ap.add_argument('--verify', action='store_true')
     ap.add_argument('--limit', type=int, default=None)
     ap.add_argument('--suggest', metavar='KIND', default=None)
+    ap.add_argument('--install', metavar='SLUG', default=None)
+    ap.add_argument('--game-dir', default=None)
     a = ap.parse_args()
     if a.refresh:
         d = refresh(a.char, a.control)
@@ -196,6 +281,17 @@ def main():
     if a.suggest:
         for it in suggest(a.char, a.suggest, a.control, n=3):
             print(cite(it))
+    if a.install:
+        r = install(a.install, a.char, a.control, a.game_dir)
+        if not r['changed']:
+            print('已装过，文件一致：%s' % r['dest'])
+        else:
+            print('%s「%s」（作者 %s）' % ('已更新' if r.get('updated') else '已装进训练房',
+                                          r['title'], r['author']))
+            print('  %s' % r['dest'])
+            print('  来源：%s' % r['url'])
+            print('  进训练房 → 小吞连段试炼 → 自定义连段，选 [%s] 那条。' % r['title'])
+            print('  ⏳ 旧版MOD会忽略题目里的木人环境设置（拆投/起身等），连段本身照常可练。')
 
 
 if __name__ == '__main__':

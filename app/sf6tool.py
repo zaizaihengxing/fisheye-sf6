@@ -7,11 +7,13 @@
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
 import time
 import webbrowser
+import html as html_mod
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -229,6 +231,37 @@ def dashboard_html():
                 r.get('n', 0), t(zh.get(r.get('dominant'), r.get('dominant', ''))),
                 r.get('share', 0) * 100, t(r.get('confidence', ''))))
         h.append('</table></div>')
+    # 社区连段库（小吞 · 内容只在本机缓存，署名回链齐全）
+    try:
+        import community_lib
+        cdir = community_lib.CACHE_DIR
+        caches = []
+        if os.path.isdir(cdir):
+            for f in sorted(os.listdir(cdir)):
+                m = re.match(r'^(classic|modern)_([a-z][a-z_]*)\.json$', f)
+                if m:
+                    caches.append((m.group(2), m.group(1)))
+        h.append('<div class="card"><h2>%s</h2>' % t('社区连段库（小吞）'))
+        h.append('<p class="muted">%s</p>' % t('社区高手的连段题目，一键装进训练房照着练。内容只缓存在本机，每条带作者署名和来源链接。'))
+        if caches:
+            for ch, ct in caches:
+                d = community_lib.load(ch, ct) or {}
+                h.append('<p><b>%s</b>（%s）· %s · %s ｜ <a href="/community/refresh?char=%s&control=%s">%s</a> ｜ <a href="/community/list?char=%s&control=%s">%s</a></p>' % (
+                    ch, ct, t('共 %d 条') % len(d.get('items') or []), d.get('fetched_at', ''),
+                    ch, ct, t('更新库'), ch, ct, t('浏览 / 装进训练房')))
+                if p:
+                    cs = community_lib.suggest(ch, p.get('kind'), ct, n=1)
+                    if cs:
+                        it = cs[0]
+                        h.append('<p class="muted">%s %s ｜ <a href="/community/install?char=%s&control=%s&slug=%s">%s</a></p>' % (
+                            t('配当前处方：'), html_mod.escape(lang.tr(community_lib.cite(it), warn=False)),
+                            ch, ct, it['slug'], t('一键装进训练房')))
+        else:
+            h.append('<p class="muted">%s</p>' % t('还没有缓存。命令行跑：python community_lib.py --char 你的角色 --refresh（比如 cammy）'))
+        h.append('</div>')
+    except Exception as e:
+        h.append('<div class="card"><h2>%s</h2><p class="muted">%s</p></div>' % (
+            t('社区连段库（小吞）'), html_mod.escape(str(e))))
     # 数据贡献（默认关）
     import contrib_lib
     con_on = contrib_lib.enabled()
@@ -265,6 +298,71 @@ def dashboard_html():
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
+
+    def _send_html(self, body, code=200):
+        self.send_response(code)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(body.encode('utf-8'))
+
+    def community_page(self, title, lines):
+        t = lang.t
+        self._send_html('<html><head><meta charset="utf-8"></head><body style="font-family:Microsoft YaHei,sans-serif;max-width:680px;margin:40px auto">'
+                        '<h2>%s</h2>%s<p><a href="/">%s</a></p></body></html>' % (
+                            html_mod.escape(title),
+                            ''.join('<p>%s</p>' % l for l in lines), t('返回面板')))
+
+    def do_community(self):
+        import community_lib
+        from urllib.parse import urlsplit, parse_qs
+        t = lang.t
+        u = urlsplit(self.path)
+        q = parse_qs(u.query)
+        act = u.path.rsplit('/', 1)[1]
+        char = (q.get('char') or [''])[0]
+        control = (q.get('control') or ['classic'])[0]
+        slug = (q.get('slug') or [''])[0]
+        if not re.match(r'^[a-z][a-z_]*$', char) or control not in ('classic', 'modern'):
+            self.community_page(t('参数不对'), [t('角色或操作类型不合法。')])
+            return
+        try:
+            if act == 'refresh':
+                d = community_lib.refresh(char, control)
+                self.community_page(t('社区连段库已更新'), [
+                    '%s / %s：%s' % (char, control, t('共 %d 条') % len(d['items'])),
+                    t('内容只缓存在本机，每条保留作者署名与来源链接。')])
+            elif act == 'list':
+                d = community_lib.load(char, control)
+                if not d:
+                    self.community_page(t('没有缓存'), [
+                        '<a href="/community/refresh?char=%s&control=%s">%s</a>' % (char, control, t('先点这里更新'))])
+                    return
+                rows = ['<table style="border-collapse:collapse;width:100%%"><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr>' % (
+                    t('标题'), t('伤害'), t('作者'), t('下载量'), t('一键安装'))]
+                for it in d['items']:
+                    rows.append('<tr><td style="border:1px solid #eee;padding:6px">%s</td><td style="border:1px solid #eee;padding:6px">%s</td><td style="border:1px solid #eee;padding:6px">%s</td><td style="border:1px solid #eee;padding:6px">%s</td><td style="border:1px solid #eee;padding:6px"><a href="/community/install?char=%s&control=%s&slug=%s">%s</a></td></tr>' % (
+                        html_mod.escape(str(it['title'])), it['damage'],
+                        html_mod.escape(str(it['author'])), it['downloads'],
+                        char, control, it['slug'], t('装进训练房')))
+                rows.append('</table>')
+                self.community_page('%s / %s（%s）' % (char, control, t('共 %d 条') % len(d['items'])), rows)
+            elif act == 'install':
+                r = community_lib.install(slug, char, control, STATE.get('game_dir'))
+                if r['changed']:
+                    self.community_page(t('已装进训练房'), [
+                        '%s「%s」（%s %s）' % (t('已更新') if r.get('updated') else t('已安装'),
+                                              html_mod.escape(str(r['title'])), t('作者'), html_mod.escape(str(r['author']))),
+                        html_mod.escape(r['dest']),
+                        '%s <a href="%s">%s</a>' % (t('来源：'), html_mod.escape(r['url']), t('小吞社区库')),
+                        t('进训练房 → 小吞连段试炼 → 自定义连段，选这条标题即可开练。'),
+                        t('注意：旧版小吞MOD会忽略题目里的木人环境设置（拆投/起身等），连段本身照常可练。')])
+                else:
+                    self.community_page(t('已装过'), [t('训练房里已有这条，文件一致，没动它。'), html_mod.escape(r['dest'])])
+            else:
+                self.send_response(404)
+                self.end_headers()
+        except Exception as e:
+            self.community_page(t('没做成'), [html_mod.escape(str(e))])
 
     def do_GET(self):
         if self.path == '/':
@@ -312,6 +410,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.end_headers()
             self.wfile.write(b'ok')
+        elif self.path.startswith('/community/'):
+            self.do_community()
         elif self.path.startswith('/report/'):
             name = os.path.basename(self.path[len('/report/'):])
             p = os.path.join(desk_dir(), name)

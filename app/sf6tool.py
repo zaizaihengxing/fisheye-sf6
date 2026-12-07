@@ -232,7 +232,17 @@ def dashboard_html():
                 r.get('opp', '?'), t(sk.get(r.get('situation'), r.get('situation', ''))),
                 r.get('n', 0), t(zh.get(r.get('dominant'), r.get('dominant', ''))),
                 r.get('share', 0) * 100, t(r.get('confidence', ''))))
-        h.append('</table></div>')
+        h.append('</table>')
+        try:
+            import scout_lib
+            opps = scout_lib.known_opps()
+            if opps:
+                links = ' ｜ '.join('<a href="/scout?opp=%s">%s</a>' % (
+                    o, html_mod.escape(scout_lib._zh_name(o))) for o in opps)
+                h.append('<p class="muted">%s %s</p>' % (t('赛前侦察（打前先看这个对手爱怎么动）：'), links))
+        except Exception:
+            pass
+        h.append('</div>')
     # 社区连段库（小吞 · 内容只在本机缓存，署名回链齐全）
     try:
         import community_lib
@@ -461,6 +471,34 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:
             self.community_page(t('没做成'), [html_mod.escape(str(e))])
 
+    def do_scout(self):
+        import scout_lib
+        from urllib.parse import urlsplit, parse_qs
+        t = lang.t
+        u = urlsplit(self.path)
+        opp = (parse_qs(u.query).get('opp') or [''])[0]
+        try:
+            if not opp:
+                opps = scout_lib.known_opps()
+                if not opps:
+                    self.community_page(t('赛前侦察'), [t('还没有习惯数据。先喂回放，打完自动累积。')])
+                    return
+                links = ' ｜ '.join('<a href="/scout?opp=%s">%s</a>' % (
+                    o, html_mod.escape(scout_lib._zh_name(o))) for o in opps)
+                self.community_page(t('赛前侦察：选对手'), [
+                    links, t('依据你喂过的回放累积，样本越多越准；置信度低的别全押。')])
+                return
+            s = scout_lib.sheet(opp)
+            if not s:
+                self.community_page(t('赛前侦察'), [t('还没有这个对手的数据——先喂他的回放。')])
+                return
+            md = lang.tr('\n'.join(scout_lib.render(opp)), warn=False)
+            self.community_page('%s：%s' % (t('赛前侦察'), html_mod.escape(s['name'])), [
+                '<pre style="white-space:pre-wrap;font-family:Microsoft YaHei,sans-serif">%s</pre>'
+                % html_mod.escape(md)])
+        except Exception as e:
+            self.community_page(t('没做成'), [html_mod.escape(str(e))])
+
     def do_GET(self):
         if self.path == '/':
             body = dashboard_html().encode('utf-8')
@@ -511,6 +549,8 @@ class Handler(BaseHTTPRequestHandler):
             self.do_community()
         elif self.path.startswith('/dummy/'):
             self.do_dummy()
+        elif self.path.startswith('/scout'):
+            self.do_scout()
         elif self.path.startswith('/report/'):
             name = os.path.basename(self.path[len('/report/'):])
             p = os.path.join(desk_dir(), name)

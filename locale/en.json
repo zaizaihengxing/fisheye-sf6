@@ -735,6 +735,36 @@
    "zh": "出招/收招中被打",
    "re": "出招/收招中被打",
    "en": "got hit mid-attack/recovery"
+  },
+  {
+   "zh": "# 赛前侦察：%s",
+   "re": "# 赛前侦察：(.+)",
+   "en": "# Pre-match scouting: \\1"
+  },
+  {
+   "zh": "> 依据：你喂过的 **%d 场**回放累积、共 %d 个局面样本。不是猜，样本越多越准；置信度低的别全押。",
+   "re": "> 依据：你喂过的 \\*\\*(\\d+) 场\\*\\*回放累积、共 (\\d+) 个局面样本。不是猜，样本越多越准；置信度低的别全押。",
+   "en": "> Based on **\\1 fed replays**, \\2 situation samples accumulated. Not guesswork — more samples, sharper; don't over-commit on low confidence."
+  },
+  {
+   "zh": "  - 练法：%s",
+   "re": "  - 练法：(.+)",
+   "en": "  - Drill: \\1"
+  },
+  {
+   "zh": "  - 收益口径：%s",
+   "re": "  - 收益口径：(.+)",
+   "en": "  - Payoff source: \\1"
+  },
+  {
+   "zh": "（还没有 %s 的习惯数据——先把他的回放喂给鱼眼，打完自动累积）",
+   "re": "（还没有 (.+?) 的习惯数据——先把他的回放喂给鱼眼，打完自动累积）",
+   "en": "(No habit data for \\1 yet — feed their replays to FishEye; it accumulates after each match)"
+  },
+  {
+   "zh": "- **%s**：%s",
+   "re": "- \\*\\*(.+?)\\*\\*：(.+)",
+   "en": "- **\\1**: \\2"
   }
  ],
  "phrases": {
@@ -970,7 +1000,25 @@
   "进训练房选这个木人角色 → 暂停菜单 → 木人库 → 切换配置 → 刷新配置列表，对这条连续确认两次导入。": "In Training Mode, pick this dummy character -> Pause Menu -> Dummy Library -> Switch Config -> Refresh list, then confirm this entry twice in a row to import.",
   "注意：导入会替换当前录像和反击设置，未保存的内容先保存或另存。": "Note: importing replaces your current recordings and reversal settings — save or save-as unsaved content first.",
   "木人库里已有这条，文件一致，没动它。": "This config is already in the dummy library, byte-identical — left untouched.",
-  "收益：": "Payoff: "
+  "收益：": "Payoff: ",
+  "## 他在这些局面爱怎么动": "## What they love to do in these situations",
+  "| 局面 | 样本 | 最爱 | 占比 | 置信 | 完整分布 |": "| Situation | Samples | Favorite | Share | Confidence | Full distribution |",
+  "## 对策（只给置信度够的，样本不足不下结论）": "## Counters (only confident ones; no conclusions from tiny samples)",
+  "（暂无置信度够的对策——多喂几场他的回放，「倾向」攒成「癖」再下结论）": "(No confident counter yet — feed more of their replays; let a \"tendency\" build into a \"habit\" before concluding)",
+  "> 置信度口径：样本 ≥5 且占比 ≥60% 记「癖」；样本 ≥3 记「倾向」；否则「样本不足」。": "> Confidence: n≥5 and share≥60% = \"habit\"; n≥3 = \"tendency\"; else \"insufficient sample\".",
+  "投择局面（你投/被拆）": "Throw mixup (you throw / get teched)",
+  "贴身压制（距离 ≤ 0.9 米）": "Close pressure (distance ≤ 0.9m)",
+  "你出手被防后": "After your move is blocked",
+  "击倒起攻": "Knockdown okizeme",
+  "确反伤害按原生帧表选招；拆投挥空硬直未实测，窗口暂按可确反处理": "Punish damage picked from native frame data; whiffed-tech recovery unmeasured, window treated as punishable for now",
+  "确反伤害走 punish_window 原生数据": "Punish damage uses punish_window native data",
+  "投伤害未接入（idmap 缺投技），收益暂不量化": "Throw damage not wired (idmap lacks throws); payoff not quantified yet",
+  "赛前侦察": "Pre-match scouting",
+  "赛前侦察：选对手": "Pre-match scouting: pick opponent",
+  "还没有习惯数据。先喂回放，打完自动累积。": "No habit data yet. Feed replays; it accumulates after each match.",
+  "依据你喂过的回放累积，样本越多越准；置信度低的别全押。": "Based on your fed replays; more samples, sharper. Don't over-commit on low confidence.",
+  "还没有这个对手的数据——先喂他的回放。": "No data for this opponent yet — feed their replays first.",
+  "赛前侦察（打前先看这个对手爱怎么动）：": "Pre-match scouting (see what this opponent loves before you play):"
  },
  "terms": {
   "嘉米": "Cammy",

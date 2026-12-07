@@ -12,6 +12,7 @@ The report tells you: one thing to fix next match, what your opponent's habits a
 - **Auto capture**: reads game memory for per-frame data (health / Drive gauge / actions / inputs / hitstop / positions). No record button.
 - **One prescription per match**: what happened, how to drill it, how to verify it next match — a closed improvement loop.
 - **Opponent habits**: do they delay-tech, mash, Drive Parry, or Drive Impact? Conclusions only when samples support them.
+- **Pre-match scouting**: aggregates those habits into a scouting sheet — how they tend to act in throw mixups, close pressure, and after blocking you, with sample counts and confidence. Read it before the match.
 - **Progress curves**: punish rate, late-block rate, missed whiff punishes — accumulated match by match.
 - **Reports in two formats**: Markdown + Word (.docx), ready to forward.
 - **Fighting model + knowledge base**: character counters, punish routes, whiff punishes, shimmy payoff, pressure counters — all built on measured frame data. One unified database with per-entry source tags (measured > native > frame tables); numbers match the in-game display.
@@ -64,7 +65,7 @@ Personal match data (`captures/`, `data/*.jsonl`) is gitignored and never commit
 - `app/bundle/` — bundled components (see THIRD-PARTY.md)
 - `yuyan.py` capture; `_build_report.py` report generation; `md2word.py` MD→Word
 - `sf6db.py` + `data/sf6db.json` — unified database (measured > native > frame table, every record source-labeled)
-- `timeline_lib.py` timeline / input reconstruction / defense reads; `habit_lib.py` habit profiles
+- `timeline_lib.py` timeline / input reconstruction / defense reads; `habit_lib.py` habit profiles; `scout_lib.py` pre-match scouting sheet (cross-match habit aggregation)
 - `kpi_lib.py` / `prescription_lib.py` / `counter_lib.py` / `mixup_lib.py` — fighting model
 - `contrib_lib.py` — opt-in anonymous contribution export
 - `community_lib.py` — Tunjinshou community combo library (local cache + one-click install; content never in this repo)

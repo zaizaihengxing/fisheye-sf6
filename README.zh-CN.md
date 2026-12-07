@@ -12,6 +12,7 @@
 - **自动采集**：读游戏内存拿每帧数据（血量/斗气/动作/输入/顿帧/坐标），不用手动点录制
 - **本场处方**：每场只给一条建议——现象、怎么练、下一场怎么验收，达成闭环
 - **对手习惯**：他爱延迟拆还是爱抢招、爱蓝防还是爱迸发，样本多了才下结论
+- **赛前侦察**：把攒下的习惯汇成一张侦察表——他在投择、贴身压制、被防后各爱怎么动，样本多少、置信几成，打前先看一眼
 - **进步曲线**：确反率、防晚率、漏差合，一场场攒
 - **报告双格式**：Markdown + Word（.docx），Word 版可直接转发
 - **格斗模型＋知识库**：角色对策、确反路线、差合、晃拆收益、压制对策，全部基于实测帧数据；统一数据库逐条带来源标签（实测 > 原生 > 帧表），数据以游戏内显示为准
@@ -64,7 +65,7 @@ pyinstaller sf6tool.spec --noconfirm
 - `app/bundle/` 随包组件（见 THIRD-PARTY.md）
 - `yuyan.py` 采集器；`_build_report.py` 报告生成；`md2word.py` MD转Word
 - `sf6db.py` + `data/sf6db.json` 统一数据库（实测 > 原生 > 帧表，逐条带来源标签）
-- `timeline_lib.py` 时间轴/输入重建/防御判定；`habit_lib.py` 习惯画像
+- `timeline_lib.py` 时间轴/输入重建/防御判定；`habit_lib.py` 习惯画像；`scout_lib.py` 赛前侦察表（习惯跨场汇总）
 - `kpi_lib.py` / `prescription_lib.py` / `counter_lib.py` / `mixup_lib.py` 等格斗模型
 - `community_lib.py` 吞金兽社区连段库（本机缓存＋一键安装，内容永不入库）
 - `dummy_lib.py` 吞金兽社区木人库（需MOD v1.2.1+，规矩同上）

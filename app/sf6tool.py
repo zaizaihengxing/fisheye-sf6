@@ -243,7 +243,8 @@ def dashboard_html():
                     caches.append((m.group(2), m.group(1)))
         h.append('<div class="card"><h2>%s</h2>' % t('社区连段库（吞金兽小吞）'))
         h.append('<p class="muted">%s</p>' % t('这里的连段全部来自吞金兽全能训练MOD官网，作者是小吞和他的社区玩家，不是鱼眼做的。鱼眼只帮你取回来、一键装进训练房；每条带作者署名和来源链接，内容只缓存在你自己电脑上。'))
-        h.append('<p class="muted"><a href="https://sf6cm.sctrip.asia/">%s</a></p>' % t('去吞金兽官网看看'))
+        h.append('<p class="muted"><a href="https://sf6cm.sctrip.asia/">%s</a> ｜ <a href="https://sf6cm.sctrip.asia/support-author">%s</a></p>' % (
+            t('去吞金兽官网看看'), t('支持作者（赞助小吞）')))
         if caches:
             for ch, ct in caches:
                 d = community_lib.load(ch, ct) or {}

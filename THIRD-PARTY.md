@@ -16,6 +16,7 @@
 
 ## 吞金兽社区连段库（不随包分发，运行时活取）
 - 官网：https://sf6cm.sctrip.asia/（吞金兽全能训练MOD包）
+- 赞助入口：https://sf6cm.sctrip.asia/support-author（觉得好用请支持作者，面板与 README 均附此链接）
 - 作者：小吞（B站 https://space.bilibili.com/263333251）及社区投稿玩家，逐条署名
 - 用途：`community_lib.py` 经公开接口拉取连段题目，sha256 校验后只缓存在本机 `data/community_combos/`（已 gitignore），可一键原样装进小吞训练MOD的自定义连段目录。
 - 边界：**本仓库与发布包不转存任何社区内容**；每条保留作者署名与来源回链；官网声明「保留所有权利」，正式发版前需取得作者许可。

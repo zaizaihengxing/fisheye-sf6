@@ -1,0 +1,84 @@
+FishEye · SF6 Post-Match Review · User Guide
+============================================
+
+[What is this]
+FishEye reviews your Street Fighter 6 matches. It records your games
+(or replays) and automatically tells you: one thing to fix next match,
+your opponent's habits, and whether you're improving.
+All data stays on your own PC. Nothing is uploaded.
+
+[Install]
+1. Extract the WHOLE zip anywhere (e.g. D:\FishEye).
+   Do not copy just the exe — the folder is the program.
+2. You only need SF6 on Steam. Nothing else to install.
+
+[Use]
+1. Double-click sf6tool.exe
+   (Your antivirus may warn on first run — see below.)
+2. The review panel opens in your browser.
+3. If the game isn't running, the tool launches it. Enter Training
+   Mode or play a replay.
+4. No buttons to press: recording starts when the match starts, and
+   the report pops up when it ends. A Word version (.docx) is created
+   next to the .md report, ready to forward.
+   Idling in menus won't trigger recording. Play as many matches as
+   you like — one report per match.
+5. Reports are on the panel and in the "FishEye Reports" folder on
+   your desktop (Chinese mode: "回放分析报告"):
+   - Latest prescription: what to fix, how to drill, how to verify
+   - Progress curves: punish rate, late-block rate, missed whiffs
+   - Opponent habits: tech / mash tendencies, reliable only with samples
+6. Keep the small console window open — closing it exits the tool.
+
+[Language]
+Top of the panel: 中文 / English. Reports follow the panel language.
+All English translations live in locale\en.json — edit that one file
+to improve wording, then restart the tool.
+
+[Data contribution — optional, OFF by default]
+The panel has a "Data contribution" card. Turning it on (after a
+confirmation page) auto-sends an anonymous summary after each match
+to the public collection service: characters + aggregate stats only.
+No nicknames, no exact timestamps, no raw replays. The server rejects
+any field outside the whitelist; client and server code are open.
+Offline matches queue and retry automatically. A local copy stays in
+the contrib folder. Turn it off any time — then nothing leaves your PC.
+
+[Antivirus warnings]
+The tool reads game memory to get frame data, so AV may flag it.
+It's open source: the code (.py files) is right in this folder.
+Windows Defender: Settings → Virus & threat protection → Exclusions
+→ add this folder. If unsure, watch first or try in a VM.
+
+[Boundaries — important]
+- This is a TRAINING / REVIEW tool. Running it in online ranked
+  matches carries a ban risk. Your responsibility.
+- The tool adds two files to the game directory (core component +
+  capture bridge). It never touches your other mods.
+- Uninstall: delete dinput8.dll (only if this tool installed it) and
+  reframework\plugins\sf6-web-bridge.dll from the game directory,
+  then delete this folder. If you already had REFramework, delete
+  only the bridge plugin.
+
+[FAQ]
+- Panel says bridge not connected: enter Training Mode / a match /
+  a replay — the main menu doesn't count. Then refresh the page.
+- Nothing records: make sure you're actually fighting; menus don't record.
+- Some move names are marked "input-reconstructed": derived from
+  your button presses, not the game's own text.
+- Delete my data: remove kpi/habits/prescriptions .jsonl files in
+  the data folder, and capture files in the captures folder.
+
+[Convert reports to Word]
+Reports are .md text files. To get Word versions:
+  Option 1 (nothing to install): type cmd in this folder's address
+  bar, press Enter, then:
+    sf6tool.exe --md2word "full\path\to\report.md"
+  Or convert a whole folder at once:
+    sf6tool.exe --md2word "C:\Users\YOU\Desktop\FishEye Reports"
+  The .docx appears next to the report. Detail files work too.
+  Option 2 (if Python is installed): python md2word.py report.md
+
+[Feedback]
+Open an issue on GitHub, or talk to whoever sent you the package.
+Your match data is never sent anywhere — unless you choose to share it.

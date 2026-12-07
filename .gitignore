@@ -18,3 +18,5 @@ app/dist/
 reports/
 *_明细.md
 自动报告_*.md
+data/settings.json
+contrib/

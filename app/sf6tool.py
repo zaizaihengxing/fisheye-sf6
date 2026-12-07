@@ -24,6 +24,8 @@ else:
 BUNDLE = os.path.join(HERE, 'app', 'bundle')
 DATA = os.path.join(HERE, 'data')
 CAP = os.path.join(HERE, 'captures')
+sys.path.insert(0, HERE)
+import lang
 def get_desktop():
     # 真实桌面（OneDrive 重定向也对）
     try:
@@ -37,7 +39,8 @@ def get_desktop():
     return os.path.join(os.path.expanduser('~'), 'Desktop')
 
 
-DESK = os.path.join(get_desktop(), '回放分析报告')
+def desk_dir():
+    return os.path.join(get_desktop(), 'FishEye Reports' if lang.get_lang() == 'en' else '回放分析报告')
 PORT = 8765
 
 GAME_CANDIDATES = [
@@ -149,13 +152,28 @@ def start_record():
     threading.Thread(target=run, daemon=True).start()
 
 
+def maybe_contribute():
+    try:
+        import contrib_lib
+        if contrib_lib.enabled():
+            r = contrib_lib.export_latest()
+            if r:
+                if r['sent']:
+                    print(lang.t('匿名贡献已自动发送（本机 contrib 文件夹留底）'), flush=True)
+                else:
+                    print(lang.t('贡献文件已排队（网络恢复后自动补传）：%s') % r['path'], flush=True)
+    except Exception as e:
+        print('贡献文件生成失败：%s' % e, flush=True)
+
+
 def dashboard_html():
     pres = jload('prescriptions.jsonl')
     kpis = jload('kpi.jsonl')
     habits = jload('habits.jsonl')
     p = pres[-1] if pres else None
+    t = lang.t
     h = []
-    h.append('<html><head><meta charset="utf-8"><title>鱼眼 · 街霸6复盘</title>')
+    h.append('<html><head><meta charset="utf-8"><title>%s</title>' % t('鱼眼 · 街霸6复盘'))
     h.append('<style>body{font-family:"Microsoft YaHei",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#222}'
              '.card{border:1px solid #ddd;border-radius:8px;padding:16px;margin:12px 0}'
              'h1{font-size:22px}h2{font-size:16px;margin:0 0 8px}'
@@ -163,26 +181,29 @@ def dashboard_html():
              '.ok{color:#0a7d32}.bad{color:#c0392b}.muted{color:#888;font-size:12px}'
              'button{padding:8px 18px;font-size:14px;border-radius:6px;border:1px solid #888;background:#f5f5f5;cursor:pointer}'
              '</style></head><body>')
-    h.append('<h1>鱼眼 · 街霸6复盘</h1>')
-    status = '游戏运行中' if game_running() else '游戏未启动'
-    bridge = '采集桥已连接' if STATE['bridge_ok'] else '采集桥未连接（开游戏后自动连）'
-    h.append('<p class="muted">%s ｜ %s ｜ 数据只在本机</p>' % (status, bridge))
-    auto = '自动监听中：开打即录，打完自动出报告' if STATE.get('auto_on') else '等游戏进训练房/对局后自动开始监听'
-    h.append('<div class="card"><h2>%s</h2><p class="muted">不用点任何按钮。正常打或播回放就行，打完报告自动弹出来。</p></div>' % auto)
+    h.append('<h1>%s</h1>' % t('鱼眼 · 街霸6复盘'))
+    h.append('<p class="muted"><a href="/lang/zh">中文</a> ｜ <a href="/lang/en">English</a></p>')
+    status = t('游戏运行中') if game_running() else t('游戏未启动')
+    bridge = t('采集桥已连接') if STATE['bridge_ok'] else t('采集桥未连接（开游戏后自动连）')
+    h.append('<p class="muted">%s ｜ %s ｜ %s</p>' % (status, bridge, t('数据只在本机')))
+    auto = t('自动监听中：开打即录，打完自动出报告') if STATE.get('auto_on') else t('等游戏进训练房/对局后自动开始监听')
+    h.append('<div class="card"><h2>%s</h2><p class="muted">%s</p></div>' % (
+        auto, t('不用点任何按钮。正常打或播回放就行，打完报告自动弹出来。')))
     # 处方卡
-    h.append('<div class="card"><h2>最近一条处方</h2>')
+    h.append('<div class="card"><h2>%s</h2>' % t('最近一条处方'))
     if p:
-        h.append('<p><b>现象：</b>%s</p>' % p.get('phenomenon', ''))
-        h.append('<p><b>练法：</b>%s</p>' % p.get('drill', ''))
-        h.append('<p><b>验收：</b>%s</p>' % p.get('accept_text', ''))
-        h.append('<p class="muted">%s ｜ 对手 %s</p>' % (p.get('time', ''), p.get('opp', '?')))
+        h.append('<p><b>%s</b>%s</p>' % (t('现象：'), lang.tr(p.get('phenomenon', ''), warn=False)))
+        h.append('<p><b>%s</b>%s</p>' % (t('练法：'), lang.tr(p.get('drill', ''), warn=False)))
+        h.append('<p><b>%s</b>%s</p>' % (t('验收：'), lang.tr(p.get('accept_text', ''), warn=False)))
+        h.append('<p class="muted">%s ｜ %s %s</p>' % (p.get('time', ''), t('对手'), p.get('opp', '?')))
     else:
-        h.append('<p class="muted">还没有处方，录一场就有了</p>')
+        h.append('<p class="muted">%s</p>' % t('还没有处方，录一场就有了'))
     h.append('</div>')
     # KPI
-    h.append('<div class="card"><h2>进步曲线（最近 8 场）</h2>')
+    h.append('<div class="card"><h2>%s</h2>' % t('进步曲线（最近 8 场）'))
     if kpis:
-        h.append('<table><tr><th>时间</th><th>对手</th><th>交手</th><th>确反</th><th>防晚率</th><th>漏差合</th></tr>')
+        h.append('<table><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr>' % (
+            t('时间'), t('对手'), t('交手'), t('确反'), t('防晚率'), t('漏差合')))
         for r in kpis[-8:]:
             lb = r.get('late_block_rate')
             h.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s/%s</td><td>%s</td><td>%s</td></tr>' % (
@@ -192,32 +213,51 @@ def dashboard_html():
                 r.get('missed_whiffs', '—')))
         h.append('</table>')
     else:
-        h.append('<p class="muted">还没有对局数据</p>')
+        h.append('<p class="muted">%s</p>' % t('还没有对局数据'))
     h.append('</div>')
     # 习惯
     if habits:
-        h.append('<div class="card"><h2>对手习惯</h2><table><tr><th>对手</th><th>局面</th><th>样本</th><th>主导</th><th>置信</th></tr>')
+        h.append('<div class="card"><h2>%s</h2><table><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr>' % (
+            t('对手习惯'), t('对手'), t('局面'), t('样本'), t('主导'), t('置信')))
         zh = {'tech_delayed': '延迟拆投', 'tech_instant': '即时拆投', 'mash': '抢招',
               'block': '按住后退', 'block_late': '防晚', 'parry': '蓝防', 'impact': '迸发',
               'jump': '跳', 'reversal': '凹', 'multi': '多键'}
         sk = {'throw_mixup': '投择', 'close_pressure': '贴身压制', 'my_blocked': '我被防后'}
         for r in habits:
             h.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s %.0f%%</td><td>%s</td></tr>' % (
-                r.get('opp', '?'), sk.get(r.get('situation'), r.get('situation', '')),
-                r.get('n', 0), zh.get(r.get('dominant'), r.get('dominant', '')),
-                r.get('share', 0) * 100, r.get('confidence', '')))
+                r.get('opp', '?'), t(sk.get(r.get('situation'), r.get('situation', ''))),
+                r.get('n', 0), t(zh.get(r.get('dominant'), r.get('dominant', ''))),
+                r.get('share', 0) * 100, t(r.get('confidence', ''))))
         h.append('</table></div>')
+    # 数据贡献（默认关）
+    import contrib_lib
+    con_on = contrib_lib.enabled()
+    pend = contrib_lib.pending()
+    h.append('<div class="card"><h2>%s</h2>' % t('数据贡献（匿名汇总）'))
+    h.append('<p class="muted">%s</p>' % t('只传汇总数字：角色、确反/防晚/差合统计、反应分布。不含玩家昵称、精确时间、原始录像。'))
+    if con_on:
+        h.append('<p>%s <a href="/contribute/off">%s</a></p>' % (
+            t('状态：已开启——每场打完自动发送匿名汇总到收集服务'), t('关闭')))
+        h.append('<p class="muted">%s</p>' % (
+            t('已自动传 %d 份，排队待传 %d 份（断网会排队，恢复后自动补传）') % (contrib_lib.sent_count(), len(pend))))
+        if pend:
+            h.append('<p><a href="/contribute/retry">%s</a></p>' % t('立即补传排队文件'))
+    else:
+        h.append('<p>%s <a href="/contribute/ask">%s</a></p>' % (
+            t('状态：已关闭——数据不出本机'), t('开启')))
+    h.append('</div>')
     # 报告列表
-    h.append('<div class="card"><h2>复盘报告</h2>')
-    if os.path.isdir(DESK):
-        reps = sorted([f for f in os.listdir(DESK) if f.endswith('.md') and '明细' not in f],
+    h.append('<div class="card"><h2>%s</h2>' % t('复盘报告'))
+    if os.path.isdir(desk_dir()):
+        reps = sorted([f for f in os.listdir(desk_dir())
+                       if f.endswith('.md') and '明细' not in f and '_detail' not in f],
                       reverse=True)[:10]
         for f in reps:
             h.append('<p><a href="/report/%s">%s</a></p>' % (f, f))
     else:
-        h.append('<p class="muted">还没有报告</p>')
+        h.append('<p class="muted">%s</p>' % t('还没有报告'))
     h.append('</div>')
-    h.append('<p class="muted">训练/复盘工具 · 线上使用风险自负 · 数据不出本机</p>')
+    h.append('<p class="muted">%s</p>' % t('训练/复盘工具 · 线上使用风险自负 · 数据不出本机'))
     h.append('</body></html>')
     return ''.join(h)
 
@@ -233,6 +273,40 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.end_headers()
             self.wfile.write(body)
+        elif self.path in ('/lang/zh', '/lang/en'):
+            lang.set_lang(self.path.rsplit('/', 1)[1])
+            self.send_response(302)
+            self.send_header('Location', '/')
+            self.end_headers()
+        elif self.path == '/contribute/ask':
+            t = lang.t
+            body = ('<html><head><meta charset="utf-8"></head><body style="font-family:Microsoft YaHei,sans-serif;max-width:640px;margin:40px auto">'
+                    '<h2>%s</h2><p>%s</p><ul><li>%s</li><li>%s</li><li>%s</li></ul>'
+                    '<p>%s</p>'
+                    '<p><a href="/contribute/on">%s</a> ｜ <a href="/">%s</a></p></body></html>' % (
+                        t('开启数据贡献？'),
+                        t('开启后，每场打完会自动发送一份匿名汇总到公开收集服务：'),
+                        t('包含：角色、确反/防晚/差合等统计数字、反应分布'),
+                        t('不含：玩家昵称、精确时间、原始录像'),
+                        t('收集服务地址与客户端代码全部开源可查，服务端拒收白名单之外的任何字段。'),
+                        t('本机 contrib 文件夹留底；断网会排队，恢复后自动补传。随时可关。'),
+                        t('确认开启'), t('取消'))).encode('utf-8')
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(body)
+        elif self.path in ('/contribute/on', '/contribute/off'):
+            import contrib_lib
+            contrib_lib.set_enabled(self.path.endswith('/on'))
+            self.send_response(302)
+            self.send_header('Location', '/')
+            self.end_headers()
+        elif self.path == '/contribute/retry':
+            import contrib_lib
+            contrib_lib.retry_pending()
+            self.send_response(302)
+            self.send_header('Location', '/')
+            self.end_headers()
         elif self.path == '/record':
             start_record()
             self.send_response(200)
@@ -240,7 +314,7 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(b'ok')
         elif self.path.startswith('/report/'):
             name = os.path.basename(self.path[len('/report/'):])
-            p = os.path.join(DESK, name)
+            p = os.path.join(desk_dir(), name)
             if os.path.exists(p):
                 txt = io.open(p, encoding='utf-8').read()
                 body = ('<html><head><meta charset="utf-8"></head><body><pre style="white-space:pre-wrap;font-family:Microsoft YaHei">%s</pre></body></html>'
@@ -260,21 +334,21 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     game = find_game()
     if not game:
-        print('没找到街霸6安装目录。装了 Steam 版应该能自动找到。')
-        input('按回车退出')
+        print(lang.t('没找到街霸6安装目录。装了 Steam 版应该能自动找到。'))
+        input(lang.t('按回车退出'))
         return 1
     STATE['game_dir'] = game
     added = ensure_components(game)
     if added:
-        print('已自动补装：%s（你原有的文件一个没动）' % '、'.join(added))
+        print(lang.t('已自动补装：%s（你原有的文件一个没动）') % '、'.join(added))
     if not game_running():
-        print('正在启动游戏…')
+        print(lang.t('正在启动游戏…'))
         launch_game()
     # 面板先起，桥后台连
     srv = HTTPServer(('127.0.0.1', PORT), Handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     url = 'http://127.0.0.1:%d' % PORT
-    print('复盘面板：%s' % url)
+    print(lang.t('复盘面板：%s') % url)
     webbrowser.open(url)
 
     def bridge_loop():
@@ -296,17 +370,17 @@ def main():
                     cmd = [sys.executable, os.path.abspath(__file__), '--auto-worker']
                 subprocess.Popen(cmd, cwd=HERE)
                 STATE['auto_on'] = True
-                print('自动监听已启动：开打即录，打完出报告', flush=True)
+                print(lang.t('自动监听已启动：开打即录，打完出报告'), flush=True)
     threading.Thread(target=bridge_loop, daemon=True).start()
-    print('保持本窗口开着。关掉即退出。')
+    print(lang.t('保持本窗口开着。关掉即退出。'))
     last_rep = None
     try:
         while True:
             time.sleep(5)
             # 新报告自动弹出
-            if os.path.isdir(DESK):
-                reps = [os.path.join(DESK, f) for f in os.listdir(DESK)
-                        if f.endswith('.md') and '明细' not in f]
+            if os.path.isdir(desk_dir()):
+                reps = [os.path.join(desk_dir(), f) for f in os.listdir(desk_dir())
+                        if f.endswith('.md') and '明细' not in f and '_detail' not in f]
                 if reps:
                     newest = max(reps, key=os.path.getmtime)
                     if last_rep is None:
@@ -332,14 +406,15 @@ if __name__ == '__main__':
                 rc = yuyan.cmd_record(['--out', out, '--smart'])
                 if rc == 0:
                     n += 1
-                    os.makedirs(DESK, exist_ok=True)
-                    rep = os.path.join(DESK, '自动报告_%s.md' % time.strftime('%m%d_%H%M'))
+                    os.makedirs(desk_dir(), exist_ok=True)
+                    rep = os.path.join(desk_dir(), ('FishEye_Report_%s.md' if lang.get_lang() == 'en' else '自动报告_%s.md') % time.strftime('%m%d_%H%M'))
                     _build_report.build(out, rep)
                     try:
                         import md2word
                         md2word.convert(rep)
                     except Exception as e:
                         print('Word 版转换失败（md 报告不受影响）：%s' % e, flush=True)
+                    maybe_contribute()
                     print('第 %d 场报告完成：%s' % (n, rep), flush=True)
             except Exception as e:
                 print('自动录制异常：%s' % e, flush=True)
@@ -353,14 +428,15 @@ if __name__ == '__main__':
         rc = yuyan.cmd_record([a for a in args if a != '--report'])
         if rc == 0 and out and '--report' in args:
             import _build_report
-            rep = os.path.join(DESK, '自动报告_%s.md' % time.strftime('%m%d_%H%M'))
-            os.makedirs(DESK, exist_ok=True)
+            rep = os.path.join(desk_dir(), ('FishEye_Report_%s.md' if lang.get_lang() == 'en' else '自动报告_%s.md') % time.strftime('%m%d_%H%M'))
+            os.makedirs(desk_dir(), exist_ok=True)
             _build_report.build(out, rep)
             try:
                 import md2word
                 md2word.convert(rep)
             except Exception as e:
                 print('Word 版转换失败（md 报告不受影响）：%s' % e, flush=True)
+            maybe_contribute()
         sys.exit(rc)
     if '--md2word' in sys.argv:
         sys.path.insert(0, HERE)

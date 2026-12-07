@@ -1,0 +1,1189 @@
+{
+ "_comment": "鱼眼 SF6 报告英文本地化对照表草稿。应用顺序：patterns（正则，按列表顺序，长模板在前、通用短模板如 '%s %d 次' 在最后）→ phrases（整句字面替换，必须按 key 最长优先，否则 '下段'、'投技' 等短词条会先撕碎长句）→ terms（最长优先字面替换）。只作用于最终渲染出的 markdown 文本，不改任何 .py。玩家 ID 属数据不翻译；文件名 *_明细.md 中的 '明细' 会被 terms 兜底译为 details，翻译层如需保持文件引用一致应豁免反引号内文件名。",
+ "patterns": [
+  {
+   "zh": "> 采集文件：`%s`",
+   "re": "> 采集文件：`(.+?)`",
+   "en": "> Capture file: `\\1`"
+  },
+  {
+   "zh": "> 对局：**我方（%s）** vs **对方（%s）**",
+   "re": "> 对局：\\*\\*我方（(.+?)）\\*\\* vs \\*\\*对方（(.+?)）\\*\\*",
+   "en": "> Match: **Me (\\1)** vs **Opponent (\\2)**"
+  },
+  {
+   "zh": "> 总帧数：%d（%.1f 秒）",
+   "re": "> 总帧数：(\\d+)（([\\d.]+) 秒）",
+   "en": "> Total frames: \\1 (\\2 s)"
+  },
+  {
+   "zh": "> 命中的数据源：**%s**（%d 条）",
+   "re": "> 命中的数据源：\\*\\*(.+?)\\*\\*（(\\d+) 条）",
+   "en": "> Hit data source: **\\1** (\\2 records)"
+  },
+  {
+   "zh": "> ⚠ 命中数据：%s",
+   "re": "> ⚠ 命中数据：(.+)",
+   "en": "> ⚠ Hit data: \\1"
+  },
+  {
+   "zh": "%s 解析失败：%s",
+   "re": "(.+?) 解析失败：(.+)",
+   "en": "\\1 parse failed: \\2"
+  },
+  {
+   "zh": "| **我出手** | **%d** |",
+   "re": "\\| \\*\\*我出手\\*\\* \\| \\*\\*(\\d+)\\*\\* \\|",
+   "en": "| **My attacks** | **\\1** |"
+  },
+  {
+   "zh": "| 　破防| %d |",
+   "re": "\\| 　破防\\| (\\d+) \\|",
+   "en": "| Guard broken | \\1 |"
+  },
+  {
+   "zh": "| 　打防 | %d |",
+   "re": "\\| 　打防 \\| (\\d+) \\|",
+   "en": "| Blocked | \\1 |"
+  },
+  {
+   "zh": "| **对手出手** | **%d** |",
+   "re": "\\| \\*\\*对手出手\\*\\* \\| \\*\\*(\\d+)\\*\\* \\|",
+   "en": "| **Opponent attacks** | **\\1** |"
+  },
+  {
+   "zh": "| 　我防住 | %d |",
+   "re": "\\| 　我防住 \\| (\\d+) \\|",
+   "en": "| I blocked | \\1 |"
+  },
+  {
+   "zh": "| 　我被破防 | %d |",
+   "re": "\\| 　我被破防 \\| (\\d+) \\|",
+   "en": "| My guard broken | \\1 |"
+  },
+  {
+   "zh": "| 挥空 | %d 次 |",
+   "re": "\\| 挥空 \\| (\\d+) 次 \\|",
+   "en": "| Whiffs | \\1 |"
+  },
+  {
+   "zh": "**我造成的伤害：%d** ｜ **我受到的伤害：%d**",
+   "re": "\\*\\*我造成的伤害：(\\d+)\\*\\* ｜ \\*\\*我受到的伤害：(\\d+)\\*\\*",
+   "en": "**Damage dealt: \\1** | **Damage taken: \\2**"
+  },
+  {
+   "zh": "**我造成的总伤害：%d** ｜ **我受到的伤害：%d**",
+   "re": "\\*\\*我造成的总伤害：(\\d+)\\*\\* ｜ \\*\\*我受到的伤害：(\\d+)\\*\\*",
+   "en": "**Total damage dealt: \\1** | **Damage taken: \\2**"
+  },
+  {
+   "zh": "> （猜拳分析不可用：%s）",
+   "re": "> （猜拳分析不可用：(.+?)）",
+   "en": "> (Mixup analysis unavailable: \\1)"
+  },
+  {
+   "zh": "**%+d 帧**（实测）",
+   "re": "\\*\\*([+-]?\\d+) 帧\\*\\*（实测）",
+   "en": "**\\1f** (measured)"
+  },
+  {
+   "zh": "**%+d 帧**（采集 %d 次）",
+   "re": "\\*\\*([+-]?\\d+) 帧\\*\\*（采集 (\\d+) 次）",
+   "en": "**\\1f** (from \\2 captures)"
+  },
+  {
+   "zh": "绿冲取消 **%+d 帧**（%s）",
+   "re": "绿冲取消 \\*\\*([+-]?\\d+) 帧\\*\\*（(.+?)）",
+   "en": "DR cancel **\\1f** (\\2)"
+  },
+  {
+   "zh": "我方（%s）",
+   "re": "我方（(.+?)）",
+   "en": "Me (\\1)"
+  },
+  {
+   "zh": "对方（%s）",
+   "re": "对方（(.+?)）",
+   "en": "Opponent (\\1)"
+  },
+  {
+   "zh": "是（%s +%s）",
+   "re": "是（(.+?) \\+(.+?)）",
+   "en": "Yes (\\1 +\\2)"
+  },
+  {
+   "zh": "（差 %d 帧，仅参考）",
+   "re": "（差 (\\d+) 帧，仅参考）",
+   "en": " (\\1f off, reference only)"
+  },
+  {
+   "zh": "打 %s ｜ 投 %s ｜ 三择 %s",
+   "re": "打 (.+?) ｜ 投 (.+?) ｜ 三择 ([^|\\n]+)",
+   "en": "Strike \\1 | Throw \\2 | 3-way \\3"
+  },
+  {
+   "zh": "（清理：库投择单元格自带 Throw/Neutral Throw 前缀，去掉重复标签）",
+   "re": "Throw (Neutral Throw|Throw)",
+   "en": "\\1"
+  },
+  {
+   "zh": "库里没有 +%s 的方案",
+   "re": "库里没有 \\+(.+?) 的方案",
+   "en": "No library plan for +\\1"
+  },
+  {
+   "zh": "### 1.3b 猜拳局面（%d 次击倒）",
+   "re": "### 1\\.3b 猜拳局面（(\\d+) 次击倒）",
+   "en": "### 1.3b Mixup situations (\\1 knockdowns)"
+  },
+  {
+   "zh": "### 1.4 我被破防的 %d 次（原因）",
+   "re": "### 1\\.4 我被破防的 (\\d+) 次（原因）",
+   "en": "### 1.4 The \\1 times my guard was broken (why)"
+  },
+  {
+   "zh": "%d 帧后继续压",
+   "re": "(\\d+) 帧后继续压",
+   "en": "pressure resumes \\1f later"
+  },
+  {
+   "zh": "### 1.5 我防住的 %d 次（防御节点 + 帧数 + 反打建议）",
+   "re": "### 1\\.5 我防住的 (\\d+) 次（防御节点 \\+ 帧数 \\+ 反打建议）",
+   "en": "### 1.5 The \\1 times I blocked (block point + frames + punish advice)"
+  },
+  {
+   "zh": "%+d 帧（实测）",
+   "re": "([+-]?\\d+) 帧（实测）",
+   "en": "\\1f (measured)"
+  },
+  {
+   "zh": "%s（%s 伤害，%s 帧）",
+   "re": "(.+?)（(.+?) 伤害，(.+?) 帧）",
+   "en": "\\1 (\\2 dmg, \\3f)"
+  },
+  {
+   "zh": "%s（%s 伤害）",
+   "re": "(.+?)（(.+?) 伤害）",
+   "en": "\\1 (\\2 dmg)"
+  },
+  {
+   "zh": "%s×%d",
+   "re": "(.+?)×(\\d+)",
+   "en": "\\1 ×\\2"
+  },
+  {
+   "zh": "> **对策建议：%s** — %s",
+   "re": "> \\*\\*对策建议：(.+?)\\*\\* — (.+)",
+   "en": "> **Counter advice: \\1** — \\2"
+  },
+  {
+   "zh": "> 　练法：%s",
+   "re": "> 　练法：(.+)",
+   "en": "> Drill: \\1"
+  },
+  {
+   "zh": "| 交手接触 | %d |",
+   "re": "\\| 交手接触 \\| (\\d+) \\|",
+   "en": "| Contacts | \\1 |"
+  },
+  {
+   "zh": "| 我出手 / 命中 / 被防 | %d / %d / %d |",
+   "re": "\\| 我出手 / 命中 / 被防 \\| (\\d+) / (\\d+) / (\\d+) \\|",
+   "en": "| My attacks / hits / on block | \\1 / \\2 / \\3 |"
+  },
+  {
+   "zh": "| 对手出手 / 我防住 / 我被打中 | %d / %d / %d |",
+   "re": "\\| 对手出手 / 我防住 / 我被打中 \\| (\\d+) / (\\d+) / (\\d+) \\|",
+   "en": "| Opponent attacks / I blocked / I got hit | \\1 / \\2 / \\3 |"
+  },
+  {
+   "zh": "| **可确反 / 实际确反** | %d / %d |",
+   "re": "\\| \\*\\*可确反 / 实际确反\\*\\* \\| (\\d+) / (\\d+) \\|",
+   "en": "| **Punishable / punishes landed** | \\1 / \\2 |"
+  },
+  {
+   "zh": "| **漏掉伤害（估计）** | %d |",
+   "re": "\\| \\*\\*漏掉伤害（估计）\\*\\* \\| (\\d+) \\|",
+   "en": "| **Lost damage (estimate)** | \\1 |"
+  },
+  {
+   "zh": "| 对手挥空 / 我可差合 | %d / %d |",
+   "re": "\\| 对手挥空 / 我可差合 \\| (\\d+) / (\\d+) \\|",
+   "en": "| Opponent whiffs / I can whiff punish | \\1 / \\2 |"
+  },
+  {
+   "zh": "| **实际差合 / 漏掉差合** | %d / %d |",
+   "re": "\\| \\*\\*实际差合 / 漏掉差合\\*\\* \\| (\\d+) / (\\d+) \\|",
+   "en": "| **Whiff punishes landed / missed** | \\1 / \\2 |"
+  },
+  {
+   "zh": "| 对手拆投尝试 / 我确反到 | %d / %d |",
+   "re": "\\| 对手拆投尝试 / 我确反到 \\| (\\d+) / (\\d+) \\|",
+   "en": "| Opponent tech attempts / I punished | \\1 / \\2 |"
+  },
+  {
+   "zh": "> 近 3 场确反率：%s（%s）",
+   "re": "> 近 3 场确反率：(.+?)（(.+?)）",
+   "en": "> Last 3 matches punish rate: \\1 (\\2)"
+  },
+  {
+   "zh": "| 我出手 / 命中 | %d / %d |",
+   "re": "\\| 我出手 / 命中 \\| (\\d+) / (\\d+) \\|",
+   "en": "| My attacks / hits | \\1 / \\2 |"
+  },
+  {
+   "zh": "| 造成 / 受到伤害 | %d / %d |",
+   "re": "\\| 造成 / 受到伤害 \\| (\\d+) / (\\d+) \\|",
+   "en": "| Damage dealt / taken | \\1 / \\2 |"
+  },
+  {
+   "zh": "| 可确反 / 实际确反 | %d / %d |",
+   "re": "\\| 可确反 / 实际确反 \\| (\\d+) / (\\d+) \\|",
+   "en": "| Punishable / punishes landed | \\1 / \\2 |"
+  },
+  {
+   "zh": "| 漏掉差合 | %d |",
+   "re": "\\| 漏掉差合 \\| (\\d+) \\|",
+   "en": "| Missed whiff punishes | \\1 |"
+  },
+  {
+   "zh": "| 对手拆投 / 我确反到 | %d / %d |",
+   "re": "\\| 对手拆投 / 我确反到 \\| (\\d+) / (\\d+) \\|",
+   "en": "| Opponent techs / I punished | \\1 / \\2 |"
+  },
+  {
+   "zh": "| 防晚 | %d 次 |",
+   "re": "\\| 防晚 \\| (\\d+) 次 \\|",
+   "en": "| Late blocks | \\1 |"
+  },
+  {
+   "zh": "- %s（n=%d）：%s %.0f%%，置信「%s」",
+   "re": "- (.+?)（n=(\\d+)）：(.+?) ([\\d.]+)%，置信「(.+?)」",
+   "en": "- \\1 (n=\\2): \\3 \\4%, confidence \"\\5\""
+  },
+  {
+   "zh": "- **对策：%s** — %s",
+   "re": "- \\*\\*对策：(.+?)\\*\\* — (.+)",
+   "en": "- **Counter: \\1** — \\2"
+  },
+  {
+   "zh": "被打最痛 %s：%s %s，%d 伤害（%s）",
+   "re": "被打最痛 (.+?)：(.+?) (.+?)，(\\d+) 伤害（(.+?)）",
+   "en": "Hardest hit \\1: \\2 \\3, \\4 dmg (\\5)"
+  },
+  {
+   "zh": "漏差合 %s：对手 %s 挥空，收招 %d 帧够打",
+   "re": "漏差合 (.+?)：对手 (.+?) 挥空，收招 (\\d+) 帧够打",
+   "en": "Missed whiff punish \\1: opponent \\2 whiffed, \\3 recovery frames to punish"
+  },
+  {
+   "zh": "击倒择 %s：%s 击倒（%s）→ 我选 %s，%s",
+   "re": "击倒择 (.+?)：(.+?) 击倒（(.+?)）→ 我选 (.+?)，(.+)",
+   "en": "Knockdown mixup \\1: \\2 knockdown (\\3) → I chose \\4, \\5"
+  },
+  {
+   "zh": "# %s vs %s · 复盘",
+   "re": "# (.+?) vs (.+?) · 复盘",
+   "en": "# \\1 vs \\2 · Post-match review"
+  },
+  {
+   "zh": "上场处方：**%s**",
+   "re": "上场处方：\\*\\*(.+?)\\*\\*",
+   "en": "Last prescription: **\\1**"
+  },
+  {
+   "zh": "- 现象：%s",
+   "re": "- 现象：(.+)",
+   "en": "- What happened: \\1"
+  },
+  {
+   "zh": "- 损失：%d 伤害",
+   "re": "- 损失：(\\d+) 伤害",
+   "en": "- Loss: \\1 damage"
+  },
+  {
+   "zh": "- **处方：%s**",
+   "re": "- \\*\\*处方：(.+?)\\*\\*",
+   "en": "- **Prescription: \\1**"
+  },
+  {
+   "zh": "- 验收：%s",
+   "re": "- 验收：(.+)",
+   "en": "- Acceptance: \\1"
+  },
+  {
+   "zh": "> 完整时间线 / 招式表 / 数据可信度：`%s`",
+   "re": "> 完整时间线 / 招式表 / 数据可信度：`(.+?)`",
+   "en": "> Full timeline / move list / data reliability: `\\1`"
+  },
+  {
+   "zh": "**上一条处方的验收**：%s",
+   "re": "\\*\\*上一条处方的验收\\*\\*：(.+)",
+   "en": "**Last prescription check**: \\1"
+  },
+  {
+   "zh": "> 上条：%s",
+   "re": "> 上条：(.+)",
+   "en": "> Previous: \\1"
+  },
+  {
+   "zh": "  现象：%s",
+   "re": "  现象：(.+)",
+   "en": "  What happened: \\1"
+  },
+  {
+   "zh": "  损失：%d 伤害",
+   "re": "  损失：(\\d+) 伤害",
+   "en": "  Loss: \\1 damage"
+  },
+  {
+   "zh": "  处方：%s",
+   "re": "  处方：(.+)",
+   "en": "  Prescription: \\1"
+  },
+  {
+   "zh": "  验收：%s",
+   "re": "  验收：(.+)",
+   "en": "  Acceptance: \\1"
+  },
+  {
+   "zh": "**复现命令**：`python yunao.py timeline %s`",
+   "re": "\\*\\*复现命令\\*\\*：`python yunao\\.py timeline (.+?)`",
+   "en": "**Reproduce**: `python yunao.py timeline \\1`"
+  },
+  {
+   "zh": "（归因模块不可用：%s）",
+   "re": "（归因模块不可用：(.+?)）",
+   "en": "(Attribution module unavailable: \\1)"
+  },
+  {
+   "zh": "（习惯画像不可用：%s）",
+   "re": "（习惯画像不可用：(.+?)）",
+   "en": "(Habit profile unavailable: \\1)"
+  },
+  {
+   "zh": "（结论模块不可用：%s）",
+   "re": "（结论模块不可用：(.+?)）",
+   "en": "(Conclusion module unavailable: \\1)"
+  },
+  {
+   "zh": "（KPI 模块不可用：%s）",
+   "re": "（KPI 模块不可用：(.+?)）",
+   "en": "(KPI module unavailable: \\1)"
+  },
+  {
+   "zh": "（习惯累积失败：%s）",
+   "re": "（习惯累积失败：(.+?)）",
+   "en": "(Habit accumulation failed: \\1)"
+  },
+  {
+   "zh": "（处方模块不可用：%s）",
+   "re": "（处方模块不可用：(.+?)）",
+   "en": "(Prescription module unavailable: \\1)"
+  },
+  {
+   "zh": "跳（%d 帧）",
+   "re": "跳（(\\d+) 帧）",
+   "en": "Jump (\\1f)"
+  },
+  {
+   "zh": "拆投（%d 帧）",
+   "re": "拆投（(\\d+) 帧）",
+   "en": "Throw tech (\\1f)"
+  },
+  {
+   "zh": "延迟拆投 %d 帧",
+   "re": "延迟拆投 (\\d+) 帧",
+   "en": "Delayed tech \\1f"
+  },
+  {
+   "zh": "蓝防（%d 帧）",
+   "re": "蓝防（(\\d+) 帧）",
+   "en": "Drive Parry (\\1f)"
+  },
+  {
+   "zh": "迸发（%d 帧）",
+   "re": "迸发（(\\d+) 帧）",
+   "en": "Drive Impact (\\1f)"
+  },
+  {
+   "zh": "多键 %s（%d 帧）",
+   "re": "多键 (.+?)（(\\d+) 帧）",
+   "en": "Multi-button \\1 (\\2f)"
+  },
+  {
+   "zh": "凹（623，%d 帧）",
+   "re": "凹（623，(\\d+) 帧）",
+   "en": "Reversal (623, \\1f)"
+  },
+  {
+   "zh": "按后 %d 帧 + 抢 %s（被打中）",
+   "re": "按后 (\\d+) 帧 \\+ 抢 (.+?)（被打中）",
+   "en": "Back \\1f + mash \\2 (got hit)"
+  },
+  {
+   "zh": "抢 %s（%d 帧）",
+   "re": "抢 (.+?)（(\\d+) 帧）",
+   "en": "Mash \\1 (\\2f)"
+  },
+  {
+   "zh": "按后 %d 帧但被打穿",
+   "re": "按后 (\\d+) 帧但被打穿",
+   "en": "Held back \\1f but got hit anyway"
+  },
+  {
+   "zh": "按后防住（%d 帧）",
+   "re": "按后防住（(\\d+) 帧）",
+   "en": "Held back, blocked (\\1f)"
+  },
+  {
+   "zh": "有输入但非防（%d 帧）",
+   "re": "有输入但非防（(\\d+) 帧）",
+   "en": "Input but not block (\\1f)"
+  },
+  {
+   "zh": "%s（%d 帧后）",
+   "re": "(.+?)（(\\d+) 帧后）",
+   "en": "\\1 (after \\2f)"
+  },
+  {
+   "zh": "打（%s）",
+   "re": "(?<![中被])打（(.+?)）",
+   "en": "Strike (\\1)"
+  },
+  {
+   "zh": "对手最常用「%s」（%d/%d，%d%%），%s",
+   "re": "对手最常用「(.+?)」（(\\d+)/(\\d+)，(\\d+)%），(.+)",
+   "en": "Opponent most often uses \"\\1\" (\\2/\\3, \\4%), \\5"
+  },
+  {
+   "zh": "建议用能打康的中速招；你手上最快且被防安全的是 %s",
+   "re": "建议用能打康的中速招；你手上最快且被防安全的是 (.+)",
+   "en": "Use a mid-speed counter-hit move; your fastest safe-on-block options are \\1"
+  },
+  {
+   "zh": "建议用被防安全的招继续压：%s",
+   "re": "建议用被防安全的招继续压：(.+)",
+   "en": "Keep pressuring with safe-on-block moves: \\1"
+  },
+  {
+   "zh": "建议直接用最快的确反招打他：%s",
+   "re": "建议直接用最快的确反招打他：(.+)",
+   "en": "Hit them with your fastest punish: \\1"
+  },
+  {
+   "zh": "依据：%d 次我出手后的防守选项统计",
+   "re": "依据：(\\d+) 次我出手后的防守选项统计",
+   "en": "Basis: defensive options across \\1 of my attacks"
+  },
+  {
+   "zh": "另有 %d 次打中时我在出招/收招中（防不了，不是防守选择）",
+   "re": "另有 (\\d+) 次打中时我在出招/收招中（防不了，不是防守选择）",
+   "en": "\\1 more hits landed while I was mid-move (unblockable, not a defensive choice)"
+  },
+  {
+   "zh": "%s 被防后被罚最大（%+d 帧），本场被防 %d 次",
+   "re": "(.+?) 被防后被罚最大（([+-]?\\d+) 帧），本场被防 (\\d+) 次",
+   "en": "\\1 is your most punishable move on block (\\2f), blocked \\3 times this match"
+  },
+  {
+   "zh": "⚠ 确反判据模块不可用（%s），本场「可确反」统计不可信",
+   "re": "⚠ 确反判据模块不可用（(.+?)），本场「可确反」统计不可信",
+   "en": "⚠ Punish criteria module unavailable (\\1); this match's \"punishable\" counts are unreliable"
+  },
+  {
+   "zh": "我防住 %d 次，其中可确反 %d 次",
+   "re": "我防住 (\\d+) 次，其中可确反 (\\d+) 次",
+   "en": "I blocked \\1 times; \\2 of them were punishable"
+  },
+  {
+   "zh": "被打最多的是「%s」（%d/%d）",
+   "re": "被打最多的是「(.+?)」（(\\d+)/(\\d+)）",
+   "en": "Most common way I got hit: \"\\1\" (\\2/\\3)"
+  },
+  {
+   "zh": "对手挥空 %d 次，其中 %d 次我可以差合",
+   "re": "对手挥空 (\\d+) 次，其中 (\\d+) 次我可以差合",
+   "en": "Opponent whiffed \\1 times; \\2 were whiff-punishable"
+  },
+  {
+   "zh": "依据：收招 >= 反应 %d 帧（%s）+ 出招 5 帧",
+   "re": "依据：收招 >= 反应 (\\d+) 帧（(.+?)）\\+ 出招 5 帧",
+   "en": "Basis: recovery >= \\1f reaction (\\2) + 5f startup"
+  },
+  {
+   "zh": "实测 %d 次",
+   "re": "实测 (\\d+) 次",
+   "en": "measured \\1 times"
+  },
+  {
+   "zh": "对手 %s 被防，你有 %d 次没还手（可确反）",
+   "re": "对手 (.+?) 被防，你有 (\\d+) 次没还手（可确反）",
+   "en": "Opponent's \\1 was blocked; you failed to punish \\2 times (punishable)"
+  },
+  {
+   "zh": "训练房设「对手出 %s」→ 防住 → 立刻按 %s",
+   "re": "训练房设「对手出 (.+?)」→ 防住 → 立刻按 (.+)",
+   "en": "Training Mode: set dummy to use \\1 → block it → immediately press \\2"
+  },
+  {
+   "zh": "被打 %d 次里有 %d 次是「按了防御但没赶上」（%d%%）",
+   "re": "被打 (\\d+) 次里有 (\\d+) 次是「按了防御但没赶上」（(\\d+)%）",
+   "en": "\\2 of \\1 hits were late blocks — pressed block too late (\\3%)"
+  },
+  {
+   "zh": "训练房设「对手固定出 %s」→ 只练看清起手后立刻按后",
+   "re": "训练房设「对手固定出 (.+?)」→ 只练看清起手后立刻按后",
+   "en": "Training Mode: set dummy to always use \\1 → drill reading the startup and holding back immediately"
+  },
+  {
+   "zh": "下次报告里防晚率低于 %d%%（本场 %d 次样本）",
+   "re": "下次报告里防晚率低于 (\\d+)%（本场 (\\d+) 次样本）",
+   "en": "Next report: late block rate below \\1% (this match: \\2 samples)"
+  },
+  {
+   "zh": "对手挥空 %d 次、可差合 %d 次，你漏掉 %d 次（如 %s 收招 %d 帧）",
+   "re": "对手挥空 (\\d+) 次、可差合 (\\d+) 次，你漏掉 (\\d+) 次（如 (.+?) 收招 (\\d+) 帧）",
+   "en": "Opponent whiffed \\1 times, \\2 whiff-punishable; you missed \\3 (e.g. \\4 with \\5f recovery)"
+  },
+  {
+   "zh": "训练房设「对手出 %s」→ 等他挥空 → 用 5MK 或 2MP 差合",
+   "re": "训练房设「对手出 (.+?)」→ 等他挥空 → 用 5MK 或 2MP 差合",
+   "en": "Training Mode: set dummy to use \\1 → wait for the whiff → whiff punish with 5MK or 2MP"
+  },
+  {
+   "zh": "下次报告里「漏掉的差合」次数下降（本场 %d 次）",
+   "re": "下次报告里「漏掉的差合」次数下降（本场 (\\d+) 次）",
+   "en": "Next report: fewer missed whiff punishes (this match: \\1)"
+  },
+  {
+   "zh": "%s 被防 %+d 帧（本场被防 %d 次），是全表最吃亏的招",
+   "re": "(.+?) 被防 ([+-]?\\d+) 帧（本场被防 (\\d+) 次），是全表最吃亏的招",
+   "en": "\\1 is \\2f on block (blocked \\3 times this match) — your worst move in the table"
+  },
+  {
+   "zh": "训练房反复出 %s 并观察对手反击，改成被防安全的招",
+   "re": "训练房反复出 (.+?) 并观察对手反击，改成被防安全的招",
+   "en": "In Training Mode, throw out \\1 repeatedly, watch the opponent's counter, then switch to a safe-on-block move"
+  },
+  {
+   "zh": "下次报告里 %s 被防次数下降",
+   "re": "下次报告里 (.+?) 被防次数下降",
+   "en": "Next report: fewer blocked \\1"
+  },
+  {
+   "zh": "投择局面对手爱拆投（%s %.0f%%，n=%d）——拆投挥空有硬直，后撤诱拆再确反，收益高于硬投",
+   "re": "投择局面对手爱拆投（(.+?) ([\\d.]+)%，n=(\\d+)）——拆投挥空有硬直，后撤诱拆再确反，收益高于硬投",
+   "en": "In throw mixups the opponent loves to tech (\\1 \\2%, n=\\3) — a whiffed tech has recovery; shimmy then punish beats raw throws"
+  },
+  {
+   "zh": "对手贴身爱抢招（%s %.0f%%，n=%d）——压到一半停手，让他抢在空处，防住即确反",
+   "re": "对手贴身爱抢招（(.+?) ([\\d.]+)%，n=(\\d+)）——压到一半停手，让他抢在空处，防住即确反",
+   "en": "Up close the opponent loves to mash (\\1 \\2%, n=\\3) — stop pressure mid-string, let them mash into nothing, block and punish"
+  },
+  {
+   "zh": "我出手被防后对手全程按住后退（%s %.0f%%，n=%d）——防投择失衡，加投和绿冲",
+   "re": "我出手被防后对手全程按住后退（(.+?) ([\\d.]+)%，n=(\\d+)）——防投择失衡，加投和绿冲",
+   "en": "After my attack is blocked the opponent just holds back (\\1 \\2%, n=\\3) — their throw defense is off balance; add throws and Drive Rush"
+  },
+  {
+   "zh": "下次报告「晃拆成功」次数上升（本场 %d 次）",
+   "re": "下次报告「晃拆成功」次数上升（本场 (\\d+) 次）",
+   "en": "Next report: more successful shimmies (this match: \\1)"
+  },
+  {
+   "zh": "下次报告「我出手被防」次数下降（本场 %d 次）",
+   "re": "下次报告「我出手被防」次数下降（本场 (\\d+) 次）",
+   "en": "Next report: fewer of my attacks blocked (this match: \\1)"
+  },
+  {
+   "zh": "窗口 %d 帧内没有射程够的招",
+   "re": "窗口 (\\d+) 帧内没有射程够的招",
+   "en": "No move with enough range in a \\1f window"
+  },
+  {
+   "zh": "窗口 %d 帧，最佳 %s（%s 伤害，%s 帧）",
+   "re": "窗口 (\\d+) 帧，最佳 (.+?)（(.+?) 伤害，(.+?) 帧）",
+   "en": "\\1f window, best: \\2 (\\3 dmg, \\4f)"
+  },
+  {
+   "zh": "## %s（%d 个可确反招）",
+   "re": "## (.+?)（(\\d+) 个可确反招）",
+   "en": "## \\1 (\\2 punishable moves)"
+  },
+  {
+   "zh": "%s(%d帧)",
+   "re": "(.+?)\\((\\d+)帧\\)",
+   "en": "\\1 (\\2f)"
+  },
+  {
+   "zh": "接 %s",
+   "re": "接 ([^ |\\n]+)",
+   "en": "into \\1"
+  },
+  {
+   "zh": "%.1f秒",
+   "re": "([\\d.]+)秒",
+   "en": "\\1s"
+  },
+  {
+   "zh": "%s %d 次",
+   "re": "(.+?) (\\d+) 次",
+   "en": "\\1 ×\\2"
+  },
+  {
+   "zh": "已自动传 %d 份，排队待传 %d 份（断网会排队，恢复后自动补传）",
+   "re": "已自动传 (\\d+) 份，排队待传 (\\d+) 份（断网会排队，恢复后自动补传）",
+   "en": "\\1 auto-sent, \\2 queued (offline matches queue and retry automatically)"
+  },
+  {
+   "zh": "贡献文件已排队（网络恢复后自动补传）：%s",
+   "re": "贡献文件已排队（网络恢复后自动补传）：(.+)",
+   "en": "Contribution queued (will retry when the network is back): \\1"
+  },
+  {
+   "zh": "已自动补装：%s（你原有的文件一个没动）",
+   "re": "已自动补装：(.+?)（你原有的文件一个没动）",
+   "en": "Auto-installed: \\1 (none of your existing files were touched)"
+  },
+  {
+   "zh": "复盘面板：%s",
+   "re": "复盘面板：(.+)",
+   "en": "Review panel: \\1"
+  },
+  {
+   "zh": "出招/收招中被打",
+   "re": "出招/收招中被打",
+   "en": "got hit mid-attack/recovery"
+  }
+ ],
+ "phrases": {
+  "# 嘉米（Cammy）防守反击全面报告": "# Cammy Defense & Counter — Full Report",
+  "> 生成工具：鱼眼 `yuyan.py` 采集 → 鱼脑 `yunao.py timeline` 分析": "> Generated by: Fisheye `yuyan.py` capture → Fishbrain `yunao.py timeline` analysis",
+  "## 一、实战复盘": "## 1. Match Review",
+  "### 1.1 总览": "### 1.1 Overview",
+  "| 项 | 次数 |": "| Item | Count |",
+  "### 1.2 交手回合": "### 1.2 Exchanges",
+  "| 回合 | 时间戳 | 先攻 | 第一击 | 是否破防 | 后续 | 帧数 | 是否支持猜拳 | 猜拳方式 | 猜拳结果 | 对手是否倒地 |": "| Exchange | Timestamp | First strike | First hit | Guard broken? | Follow-up | Frames | Mixup? | Mixup option | Mixup result | Opponent knocked down? |",
+  "### 1.3 交手明细": "### 1.3 Exchange Details",
+  "| 时间戳 | 先攻 | 第一击 | 是否破防 | 后续 | 双方距离 | 帧数 | 是否支持猜拳 | 猜拳方式 | 对手猜拳反应（采集器采集） | 对手是否倒地 | 猜拳结果 | 经数据库分析建议 |": "| Timestamp | First strike | First hit | Guard broken? | Follow-up | Distance | Frames | Mixup? | Mixup option | Opponent mixup reaction (captured) | Opponent knocked down? | Mixup result | Library advice |",
+  "> 帧数 = 出招方打中/被防后的硬直差（正=有利，负=不利）。": "> Frames = the attacker's frame advantage after hit/block (positive = plus, negative = minus).",
+  "> 部分招名由输入指令重建（方向序列+按键），非招式库原文。": "> Some move names are reconstructed from inputs (direction sequence + button), not the move library's original text.",
+  "> 是否支持猜拳：击倒招（倒地起攻库/收尾选择表）或 命中 +3 帧以上且距离 ≤1.5m。": "> Mixup? = a knockdown move (knockdown oki library / ender choice table), or a hit with +3f or more at distance ≤1.5m.",
+  "> 猜拳方式 = 攻击方之后新按下的键（这一击本身的按键不算）。": "> Mixup option = the attacker's newly pressed button afterwards (the button of this hit itself doesn't count).",
+  "> 对手猜拳反应 = 防守方的应对；「对手是否倒地」也指防守方。先攻是对方时，这两列的角色互换。": "> Opponent mixup reaction = the defender's response; \"opponent knocked down\" also refers to the defender. When the opponent strikes first, these two columns swap roles.",
+  "> 经数据库分析建议 = 打择投库中与有利帧最接近的方案（±3 帧，超出标差距）。": "> Library advice = the strike/throw mixup library plan closest to the plus frames (±3f; gaps are labeled).",
+  "| 时间戳 | 击倒招 | 倒地+ | 我选了 | 对手反应 | 结果 | 库里怎么说 |": "| Timestamp | Knockdown move | KD+ | I chose | Opponent reaction | Result | What the library says |",
+  "> 我选了 = 击倒后的新按键或持续方向（拉后/蹲防算防守选择，不算「等」）。": "> I chose = the new button or held direction after the knockdown (holding back / crouch block counts as a defensive choice, not \"wait\").",
+  "> 库里怎么说 = 打择投库中与倒地帧最接近的方案（±3 帧）。": "> What the library says = the strike/throw mixup library plan closest to the knockdown frames (±3f).",
+  "（本场没有击倒招命中）": "(No knockdown hits this match)",
+  "| 时间戳 | 对手招式 | 距离 | 破防原因 | 后续 |": "| Timestamp | Opponent move | Distance | Guard-break cause | Follow-up |",
+  "| 时间戳 | 对手招式 | 距离 | 被防帧数 | 反打建议 |": "| Timestamp | Opponent move | Distance | On-block frames | Punish advice |",
+  "（未识别）": "(unidentified)",
+  "### 1.6 挥空节点与差合判断": "### 1.6 Whiffs & Whiff-Punish Verdicts",
+  "| 时间戳 | 谁 | 招式 | 距离 | 收招 | 来源 | 判断 |": "| Timestamp | Who | Move | Distance | Recovery | Source | Verdict |",
+  "对手可差合": "Opponent can whiff punish",
+  "对手勉强": "Borderline for opponent",
+  "（可能不准）": "(may be inaccurate)",
+  "> 判断口径：可差合 = 收招 ≥ 反应 13 帧 + 出招 5 帧（18）；勉强 = 13~17 帧（要预判）；超出人体极限 = < 13 帧。": "> Verdict criteria: whiff-punishable = recovery ≥ 13f reaction + 5f startup (18); borderline = 13–17f (needs a read); beyond human reaction = <13f.",
+  "### 1.7 被打归因": "### 1.7 Why I Got Hit",
+  "| 时间戳 | 对手招式 | 起手→命中 | 归因 |": "| Timestamp | Opponent move | Startup→hit | Attribution |",
+  "**归因汇总**：": "**Attribution summary**: ",
+  "### 1.8 对手习惯画像（贴身/被防局面下的防守选项分布）": "### 1.8 Opponent Habit Profile (defensive options under point-blank pressure / on block)",
+  "| 局面 | 样本 | 主导选项 | 占比 | 置信度 | 分布 |": "| Situation | Samples | Dominant option | Share | Confidence | Distribution |",
+  "> 置信口径：n≥5 且占比≥60%=癖；n≥3=倾向；其余=样本不足。只统计防守选项，不含「防不了」.": "> Confidence: n≥5 and share≥60% = strong tendency; n≥3 = lean; otherwise insufficient samples. Defensive options only; excludes \"unblockable\".",
+  "## 二、结论与行动": "## 2. Conclusions & Actions",
+  "## 三、跨场趋势（KPI 累积）": "## 3. Cross-Match Trend (KPI Accumulation)",
+  "| 指标 | 数值 |": "| Metric | Value |",
+  "历次对比：": "Match history:",
+  "| 时间 | 我方 | 对手 | 交手 | 可确反 | 实际确反 | 确反率 | 漏掉伤害 | 防晚率 | 挥空/可差合/漏差合 |": "| Time | Me | Opponent | Contacts | Punishable | Punishes landed | Punish rate | Lost damage | Late block rate | Whiffs/punishable/missed |",
+  "（还没有跨场数据）": "(No cross-match data yet)",
+  " ⚠判据不可用": " ⚠criteria unavailable",
+  "## 四、本场处方（只一条，可执行 + 可验收）": "## 4. This Match's Prescription (one only, actionable + checkable)",
+  "【本场最该改的一件事】": "[The one thing to fix this match]",
+  "（本场没有明显可改进项）": "(No clear improvement found this match)",
+  "## 本场处方": "## This Match's Prescription",
+  "## 关键数字": "## Key Numbers",
+  "| 项 | 值 |": "| Item | Value |",
+  "## 对手习惯": "## Opponent Habits",
+  "## 最值得看的瞬间": "## Best Moments",
+  "（本场没有突出瞬间）": "(No standout moments this match)",
+  "## 趋势": "## Trend",
+  "绿冲取消（数据不足）": "DR cancel (insufficient data)",
+  "复合绿冲": "Buffered Drive Rush",
+  "实测校准": "measured calibration",
+  "模型": "model",
+  "跳入攻击": "Jump-in attack",
+  "投技": "Throw",
+  "下段": "Low",
+  "中段（overhead）": "Overhead",
+  "中段（站立/蹲下都能打）": "Overhead (hits standing or crouching)",
+  "下段或投（蹲防被破）": "Low or throw (crouch block broken)",
+  "中段或投（站防被破）": "Overhead or throw (stand block broken)",
+  "未防御（出招/收招中被打）": "Not blocking (hit mid-move)",
+  "未防御（没拉防）": "Not blocking (never held back)",
+  "判定不明": "Unclear",
+  "抢招（被打康）": "Mashed (got counter-hit)",
+  "没防住（挨打）": "Failed to block (got hit)",
+  "跳（没防住）": "Jumped (didn't block)",
+  "防住后反击": "Blocked then countered",
+  "防住": "Blocked",
+  "出招抢（没被康）": "Mashed (not counter-hit)",
+  "不动": "Stood still",
+  "被压（防御硬直中被二段/加帧打中）": "Under pressure (hit by a follow-up during blockstun)",
+  "乱动（对面出招时我按了攻击）": "Pressed buttons (attacked while opponent was attacking)",
+  "乱动（对面出招时我跳了）": "Pressed buttons (jumped into the attack)",
+  "防晚了（按了防御但没赶上）": "Late block (pressed block too late)",
+  "乱动（有输入但没防住）": "Pressed buttons (input but no block)",
+  "没动（全程无输入）": "No input (did nothing)",
+  "无输入数据": "No input data",
+  "完全不动": "Completely still",
+  "出招/收招中被打（防不了）": "Hit mid-move (unblockable)",
+  "被投": "Thrown",
+  "投（被拆）": "Throw (teched)",
+  "投（拆投未遂）": "Throw (tech attempt)",
+  "等（没按新键）": "Wait (no new button)",
+  "拉后防": "Hold back to block",
+  "蹲防": "Crouch block",
+  "前走": "Walk forward",
+  "我命中": "I hit",
+  "我被防": "My attack blocked",
+  "对手命中": "Opponent hit",
+  "对手被防": "Opponent blocked",
+  "我出手但落空": "I acted but whiffed",
+  "无事发生": "Nothing happened",
+  "按住后退防守": "Holding back (blocking)",
+  "多键（拆投/特殊）": "Multi-button (tech/special)",
+  "投择局面": "Throw mixup situation",
+  "贴身压制(≤0.9m)": "Point-blank pressure (≤0.9m)",
+  "我出手被防": "My attack on block",
+  "我被防后": "After my attack was blocked",
+  "癖": "Strong tendency",
+  "倾向": "Lean",
+  "样本不足": "Insufficient samples",
+  "达成 ✅": "Met ✅",
+  "未达成 ❌": "Not met ❌",
+  "持平（没改善也没退步）": "Flat (no better, no worse)",
+  "无法比较（指标缺失）": "Cannot compare (metric missing)",
+  "建议用打康的 7~8 帧招，或先防一手罚他的拆": "Use a 7–8f counter-hit move, or block first and punish their tech",
+  "按分布选择对策": "Pick a counter based on the distribution",
+  "（帧表里没有可用招）": "(no usable move in the frame data)",
+  "默认常数（未实测）": "default constant (not measured)",
+  "依据：命中瞬间的动作号不是待机/防御": "Basis: at the hit moment my action was not idle/block",
+  "依据：该招所有被防记录的帧表值": "Basis: frame-data values from all blocked records of this move",
+  "依据：punish_calc 导入或执行失败": "Basis: punish_calc import or execution failed",
+  "依据：被防为负 且 存在射程够、起手够快的招": "Basis: negative on block, and a move exists with enough range and fast enough startup",
+  "依据：逐次被打的输入位归因": "Basis: per-hit attribution from input bits",
+  "下次报告里「可确反 / 实际确反」不低于本场": "Next report: \"punishable / punishes landed\" at least as good as this match",
+  "下次报告确反率不低于本场": "Next report: punish rate at least as good as this match",
+  "晃拆（诱拆确反）": "Shimmy (bait the tech, punish)",
+  "停手陷阱（等抢确反）": "Stop-pressure trap (bait the mash, punish)",
+  "投/绿冲破龟": "Throw / Drive Rush to crack the turtle",
+  "训练房设「dummy 投技拆投」→ 贴身压制中后撤一步 → 看拆投挥空 → 立刻确反（用你窗口够的最重招）": "Training Mode: set dummy to tech throws → step back during point-blank pressure → watch the tech whiff → punish immediately (heaviest move that fits the window)",
+  "训练房设「dummy 受身后抢 LP」→ 贴身 2LP 后停手 → 防住抢招 → 确反": "Training Mode: set dummy to mash LP after wakeup → stop after a point-blank 2LP → block the mash → punish",
+  "训练房设「dummy 全程防御」→ 被防后立刻投 / 绿冲取消压 → 观察投命中与绿冲后续": "Training Mode: set dummy to block everything → throw immediately after your attack is blocked, or DR-cancel into pressure → watch throw hits and DR follow-ups",
+  "未知招式": "Unknown move",
+  "对手的招": "opponent's move",
+  "有利帧未知": "Plus frames unknown",
+  "不可确反": "Not punishable",
+  "被防帧数未知": "On-block frames unknown",
+  "被防非负": "Not minus on block",
+  "判据模块不可用（punish_calc 导入/执行失败）": "Criteria module unavailable (punish_calc import/execution failed)",
+  "可确反：": "Punishable: ",
+  "不可确反：": "Not punishable: ",
+  "勉强（要预判）": "Borderline (needs a read)",
+  "超出人体极限": "Beyond human reaction",
+  "# 全角色「被防后该按什么」（嘉米视角）": "# All Characters: What to Press After They're Blocked (Cammy's perspective)",
+  "> 规则：窗口 = 对手该招的被防负帧；推荐 = 窗口内**单招**伤害最高、同伤害起手最快。": "> Rule: window = the opponent move's minus frames on block; recommendation = highest-damage **single move** in the window, fastest startup on ties.",
+  "> **距离未计入**：长手招远距离可能打不到。": "> **Distance not factored in**: long-range pokes may not reach from far away.",
+  "> **大窗口（≥16 帧）应该走连段**，单招不是最优，表里仅供参考。": "> **Big windows (≥16f) should use combos**; a single move isn't optimal — table is for reference only.",
+  "| 他的招 | 指令 | 被防 | 推荐反打 | 起手 | 伤害 |": "| Their move | Input | On block | Recommended punish | Startup | Damage |",
+  "（我）": "(me) ",
+  "鱼眼 · 街霸6复盘": "FishEye · SF6 Review",
+  "游戏运行中": "Game running",
+  "游戏未启动": "Game not running",
+  "采集桥已连接": "Capture bridge connected",
+  "采集桥未连接（开游戏后自动连）": "Capture bridge not connected (connects automatically in game)",
+  "数据只在本机": "All data stays on this PC",
+  "自动监听中：开打即录，打完自动出报告": "Auto-listening: records when a match starts, report pops up when it ends",
+  "等游戏进训练房/对局后自动开始监听": "Waiting for Training Mode / a match to start listening",
+  "不用点任何按钮。正常打或播回放就行，打完报告自动弹出来。": "No buttons to press. Just play or watch replays — the report pops up after each match.",
+  "最近一条处方": "Latest prescription",
+  "现象：": "What happened: ",
+  "练法：": "Drill: ",
+  "验收：": "Acceptance: ",
+  "还没有处方，录一场就有了": "No prescription yet — play one match to get one",
+  "进步曲线（最近 8 场）": "Progress (last 8 matches)",
+  "还没有对局数据": "No match data yet",
+  "对手习惯": "Opponent habits",
+  "复盘报告": "Reports",
+  "还没有报告": "No reports yet",
+  "训练/复盘工具 · 线上使用风险自负 · 数据不出本机": "Training/review tool · online use at your own risk · data never leaves this PC",
+  "数据贡献（匿名汇总）": "Data contribution (anonymous summaries)",
+  "只传汇总数字：角色、确反/防晚/差合统计、反应分布。不含玩家昵称、精确时间、原始录像。": "Sends aggregate numbers only: characters, punish/late-block/whiff stats, reaction distributions. No player nicknames, exact timestamps, or raw replays.",
+  "状态：已开启——每场打完自动发送匿名汇总到收集服务": "Status: ON — an anonymous summary is auto-sent after each match",
+  "状态：已关闭——数据不出本机": "Status: OFF — data never leaves this PC",
+  "关闭": "Turn off",
+  "开启": "Turn on",
+  "立即补传排队文件": "Retry queued uploads now",
+  "开启数据贡献？": "Enable data contribution?",
+  "开启后，每场打完会自动发送一份匿名汇总到公开收集服务：": "When enabled, each match auto-sends an anonymous summary to the public collection service:",
+  "包含：角色、确反/防晚/差合等统计数字、反应分布": "Included: characters, aggregate stats (punish / late-block / whiff), reaction distributions",
+  "不含：玩家昵称、精确时间、原始录像": "Never included: player nicknames, exact timestamps, raw replays",
+  "收集服务地址与客户端代码全部开源可查，服务端拒收白名单之外的任何字段。": "The service address and all client code are open source; the server rejects any field outside the whitelist.",
+  "本机 contrib 文件夹留底；断网会排队，恢复后自动补传。随时可关。": "A local copy stays in the contrib folder; offline matches queue and retry automatically. Turn off any time.",
+  "确认开启": "Confirm: turn on",
+  "取消": "Cancel",
+  "匿名贡献已自动发送（本机 contrib 文件夹留底）": "Anonymous contribution sent (local copy in the contrib folder)",
+  "没找到街霸6安装目录。装了 Steam 版应该能自动找到。": "SF6 install not found. The Steam version should be detected automatically.",
+  "按回车退出": "Press Enter to exit",
+  "正在启动游戏…": "Launching the game…",
+  "自动监听已启动：开打即录，打完出报告": "Auto-listen started: records when a match starts, report when it ends",
+  "保持本窗口开着。关掉即退出。": "Keep this window open. Closing it exits the tool."
+ },
+ "terms": {
+  "嘉米": "Cammy",
+  "隆": "Ryu",
+  "肯": "Ken",
+  "春丽": "Chun-Li",
+  "布兰卡": "Blanka",
+  "古烈": "Guile",
+  "拉希德": "Rashid",
+  "卢克": "Luke",
+  "杰米": "Jamie",
+  "曼侬": "Manon",
+  "金伯利": "Kimberly",
+  "本田": "E. Honda",
+  "达尔锡": "Dhalsim",
+  "阿鬼": "A.K.I.",
+  "桑吉尔夫": "Zangief",
+  "玛丽莎": "Marisa",
+  "莉莉": "Lily",
+  "韩蛛俐": "Juri",
+  "迪杰": "Dee Jay",
+  "艾德": "Ed",
+  "豪鬼": "Akuma",
+  "维加": "M.Bison",
+  "特瑞": "Terry",
+  "不知火舞": "Mai",
+  "埃琳娜": "Elena",
+  "沙加特": "Sagat",
+  "深红毒蛇": "Viper",
+  "亚历克斯": "Alex",
+  "英格丽德": "Ingrid",
+  "鱼眼": "Fisheye",
+  "鱼脑": "Fishbrain",
+  "不可确反": "not punishable",
+  "可确反": "punishable",
+  "实际确反": "punishes landed",
+  "漏确反": "missed punish",
+  "确反率": "punish rate",
+  "确反": "punish",
+  "漏掉差合": "missed whiff punishes",
+  "漏差合": "missed whiff punish",
+  "实际差合": "whiff punishes landed",
+  "可差合": "whiff-punishable",
+  "差合": "whiff punish",
+  "防晚率": "late block rate",
+  "防晚": "late block",
+  "延迟拆投": "delayed tech",
+  "即时拆投": "instant tech",
+  "拆投尝试": "tech attempts",
+  "拆投未遂": "failed tech",
+  "拆投": "throw tech",
+  "晃拆": "shimmy",
+  "投择局面": "throw mixup situation",
+  "投择": "throw mixup",
+  "贴身压制": "point-blank pressure",
+  "压制": "pressure",
+  "击倒择": "knockdown mixup",
+  "击倒招": "knockdown move",
+  "击倒": "knockdown",
+  "倒地起攻库": "knockdown oki library",
+  "收尾选择表": "ender choice table",
+  "打择投库": "strike/throw mixup library",
+  "招式总表": "master move table",
+  "倒地": "knockdown",
+  "三择": "3-way mixup",
+  "猜拳局面": "mixup situation",
+  "猜拳方式": "mixup option",
+  "猜拳结果": "mixup result",
+  "猜拳": "mixup",
+  "择": "mixup",
+  "有利帧未知": "plus frames unknown",
+  "有利帧": "plus frames",
+  "有利": "plus",
+  "不利": "minus",
+  "硬直差": "frame advantage",
+  "防御硬直": "blockstun",
+  "硬直": "stun",
+  "顿帧": "hitstop",
+  "帧表": "frame data",
+  "帧数": "frames",
+  "帧": "f",
+  "收招": "recovery",
+  "挥空": "whiff",
+  "起手": "startup",
+  "持续": "active",
+  "防住": "blocked",
+  "命中": "hit",
+  "被防": "on block",
+  "打康": "counter hit",
+  "被打康": "got counter-hit",
+  "没被康": "not counter-hit",
+  "康": "counter hit",
+  "训练房": "Training Mode",
+  "复盘": "post-match review",
+  "处方": "prescription",
+  "练法": "drill",
+  "验收": "acceptance",
+  "现象": "what happened",
+  "对手习惯": "opponent habits",
+  "习惯画像": "habit profile",
+  "习惯": "habits",
+  "局面": "situation",
+  "置信度": "confidence",
+  "置信口径": "confidence criteria",
+  "置信": "confidence",
+  "样本不足": "insufficient samples",
+  "样本": "samples",
+  "癖": "strong tendency",
+  "倾向": "lean",
+  "我方": "me",
+  "对手": "opponent",
+  "对方": "opponent",
+  "我": "me",
+  "破防原因": "guard-break cause",
+  "破防": "guard broken",
+  "打防": "blocked",
+  "我出手": "my attacks",
+  "我防住": "I blocked",
+  "我被破防": "my guard broken",
+  "被打中": "got hit",
+  "被打穿": "got hit through",
+  "被打": "got hit",
+  "打中": "hit",
+  "打停": "pressure ended",
+  "打": "strike",
+  "抢招": "mash",
+  "抢": "mash",
+  "迸发": "Drive Impact",
+  "蓝防": "Drive Parry",
+  "凹": "reversal",
+  "多键": "multi-button",
+  "按住后退防守": "holding back (blocking)",
+  "按住后退": "holding back",
+  "按后": "hold back",
+  "拉后": "hold back",
+  "蹲防": "crouch block",
+  "站防": "stand block",
+  "蹲": "crouch",
+  "跳": "jump",
+  "完全不动": "completely still",
+  "不动": "still",
+  "防不了": "unblockable",
+  "没防住": "failed to block",
+  "未防御": "not blocking",
+  "没拉防": "never held back",
+  "判定不明": "unclear",
+  "跳入攻击": "jump-in attack",
+  "投技": "throw",
+  "被投": "thrown",
+  "被拆": "teched",
+  "投": "throw",
+  "拆": "tech",
+  "下段": "low",
+  "中段": "overhead",
+  "上段": "high",
+  "乱动": "pressed buttons",
+  "没动": "no input",
+  "被压": "under pressure",
+  "挨打": "got hit",
+  "出招": "attacking",
+  "防御": "block",
+  "防守": "defense",
+  "防": "block",
+  "绿冲取消": "DR cancel",
+  "复合绿冲": "buffered Drive Rush",
+  "绿冲": "Drive Rush",
+  "实测校准": "measured calibration",
+  "实测": "measured",
+  "估算": "estimated",
+  "输入重建": "input reconstruction",
+  "校准": "calibration",
+  "模型": "model",
+  "数据不足": "insufficient data",
+  "数据可信度": "data reliability",
+  "数据": "data",
+  "不足": "insufficient",
+  "未知招式": "unknown move",
+  "未知": "unknown",
+  "未识别": "unidentified",
+  "安全": "safe",
+  "勉强": "borderline",
+  "要预判": "needs a read",
+  "预判": "read",
+  "超出人体极限": "beyond human reaction",
+  "人体": "human",
+  "极限": "limit",
+  "超出": "beyond",
+  "可能不准": "may be inaccurate",
+  "仅参考": "reference only",
+  "是": "Yes",
+  "否": "No",
+  "上升": "up",
+  "下降": "down",
+  "持平": "flat",
+  "达成": "met",
+  "未达成": "not met",
+  "无法比较": "cannot compare",
+  "指标缺失": "metric missing",
+  "归因汇总": "attribution summary",
+  "归因": "attribution",
+  "汇总": "summary",
+  "反打建议": "punish advice",
+  "经数据库分析建议": "library advice",
+  "库里怎么说": "what the library says",
+  "建议": "advice",
+  "方案": "plan",
+  "库": "library",
+  "对策建议": "counter advice",
+  "对策": "counter",
+  "主导选项": "dominant option",
+  "主导": "dominant",
+  "占比": "share",
+  "分布": "distribution",
+  "选项": "option",
+  "反应": "reaction",
+  "结果": "result",
+  "我选了": "I chose",
+  "我选": "I chose",
+  "支持": "supports",
+  "方式": "option",
+  "双方距离": "distance",
+  "距离": "distance",
+  "射程": "range",
+  "伤害": "damage",
+  "血量": "HP",
+  "时间戳": "timestamp",
+  "招式": "move",
+  "招": "move",
+  "先攻": "first strike",
+  "第一击": "first hit",
+  "后续": "follow-up",
+  "回合": "exchange",
+  "交手接触": "contacts",
+  "交手": "exchange",
+  "来源": "source",
+  "判断口径": "verdict criteria",
+  "判断": "verdict",
+  "口径": "criteria",
+  "原因": "cause",
+  "趋势": "trend",
+  "跨场趋势": "cross-match trend",
+  "历次对比": "match history",
+  "关键数字": "key numbers",
+  "最值得看的瞬间": "best moments",
+  "瞬间": "moments",
+  "本场处方": "this match's prescription",
+  "上场处方": "last prescription",
+  "上一条处方": "last prescription",
+  "上条": "previous",
+  "下次报告": "next report",
+  "本场": "this match",
+  "损失": "loss",
+  "指标": "metric",
+  "数值": "value",
+  "值": "value",
+  "项": "item",
+  "次数": "count",
+  "次": "times",
+  "时间": "time",
+  "谁": "who",
+  "总览": "overview",
+  "明细": "details",
+  "漏掉伤害": "lost damage",
+  "漏掉": "missed",
+  "估计": "estimate",
+  "我造成的伤害": "damage dealt",
+  "我受到的伤害": "damage taken",
+  "造成": "dealt",
+  "受到": "taken",
+  "出手": "attacks",
+  "我确反到": "I punished",
+  "我可差合": "I can whiff punish",
+  "对手挥空": "opponent whiffs",
+  "对手拆投": "opponent techs",
+  "采集文件": "capture file",
+  "采集器采集": "captured",
+  "采集": "capture",
+  "总帧数": "total frames",
+  "生成工具": "generated by",
+  "命中的数据源": "hit data source",
+  "命中数据": "hit data",
+  "解析失败": "parse failed",
+  "判据模块不可用": "criteria module unavailable",
+  "判据不可用": "criteria unavailable",
+  "不可用": "unavailable",
+  "失败": "failed",
+  "模块": "module",
+  "完整时间线": "full timeline",
+  "招式表": "move list",
+  "复现命令": "reproduce command",
+  "没有明显可改进项": "no clear improvement found",
+  "没有突出瞬间": "no standout moments",
+  "没有击倒招命中": "no knockdown hits",
+  "还没有跨场数据": "no cross-match data yet",
+  "窗口": "window",
+  "最佳": "best",
+  "够打": "enough to punish",
+  "够": "enough",
+  "还手": "fight back",
+  "最吃亏": "worst",
+  "被罚最大": "most punished",
+  "全表": "whole table",
+  "依据": "basis",
+  "一直防": "always blocking",
+  "爱拆投": "loves to tech",
+  "能": "can",
+  "不能": "cannot",
+  "或": "or",
+  "被破": "broken",
+  "其中": "of which",
+  "可以": "can",
+  "不低于": "at least",
+  "低于": "below",
+  "立刻": "immediately",
+  "你有": "you had",
+  "但没赶上": "too late",
+  "按了": "pressed",
+  "中后撤一步": "step back",
+  "的最重": "heaviest",
+  "用你": "use your",
+  "设": "set",
+  "看": "watch",
+  "后": "after",
+  "里": "in",
+  "没": "not",
+  "无": "none",
+  "气": "meter",
+  "米": "m",
+  "秒": "s",
+  "等": "wait",
+  "前走": "walk forward",
+  "：": ": ",
+  "，": ", ",
+  "。": ". ",
+  "；": "; ",
+  "、": ", ",
+  "（": " (",
+  "）": ")",
+  "「": "\"",
+  "」": "\"",
+  "｜": " | ",
+  "　": " ",
+  "核心组件": "core component",
+  "采集桥": "capture bridge",
+  "分析": "analysis"
+ }
+}

@@ -455,8 +455,9 @@ def build(cap_path, out_path):
     L.append('**复现命令**：`python yunao.py timeline %s`' % os.path.basename(cap_path))
 
     # 全量明细 → 副文件；主报告 = 一屏 slim
-    detail_path = os.path.splitext(out_path)[0] + '_明细.md'
-    io.open(detail_path, 'w', encoding='utf-8').write('\n'.join(L))
+    import lang
+    detail_path = os.path.splitext(out_path)[0] + ('_detail.md' if lang.get_lang() == 'en' else '_明细.md')
+    io.open(detail_path, 'w', encoding='utf-8').write(lang.tr('\n'.join(L)))
 
     S = []
     S.append('# %s vs %s · 复盘' % (me_cn, opp_cn))
@@ -551,7 +552,7 @@ def build(cap_path, out_path):
         pass
     S.append('> 完整时间线 / 招式表 / 数据可信度：`%s`' % os.path.basename(detail_path))
 
-    io.open(out_path, 'w', encoding='utf-8').write('\n'.join(S))
+    io.open(out_path, 'w', encoding='utf-8').write(lang.tr('\n'.join(S)))
     print('已写 %s（%d 行）+ 明细 %d 行' % (out_path, len(S), len(L)))
     return 0
 

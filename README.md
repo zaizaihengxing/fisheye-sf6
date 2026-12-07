@@ -1,47 +1,51 @@
-# 鱼眼 · 街霸6复盘（FishEye）
+# FishEye · Street Fighter 6 Post-Match Review
 
-打开程序，正常打训练房或播回放——**开打自动录，打完自动出报告**。
-报告告诉你：下一场该改的一件事、对手有什么习惯、你有没有变强。
+[中文版 README](README.zh-CN.md)
 
-**数据全部在你自己电脑上，不上传。**
+Run the app, then just play Training Mode or watch replays — **recording starts automatically when a match starts, and a report pops up when it ends**.
+The report tells you: one thing to fix next match, what your opponent's habits are, and whether you're actually improving.
 
-## 功能
+**All data stays on your own PC. Nothing is uploaded.**
 
-- **自动采集**：读游戏内存拿每帧数据（血量/斗气/动作/输入/顿帧/坐标），不用手动点录制
-- **本场处方**：每场只给一条建议——现象、怎么练、下一场怎么验收，达成闭环
-- **对手习惯**：他爱延迟拆还是爱抢招、爱蓝防还是爱迸发，样本多了才下结论
-- **进步曲线**：确反率、防晚率、漏差合，一场场攒
-- **报告双格式**：Markdown + Word（.docx），Word 版可直接转发
-- **格斗模型**：基于实测帧数据的猜拳分析（确反窗口/晃拆收益/压制对策），数据以游戏内显示为准
+## Features
 
-## 安装（玩家）
+- **Auto capture**: reads game memory for per-frame data (health / Drive gauge / actions / inputs / hitstop / positions). No record button.
+- **One prescription per match**: what happened, how to drill it, how to verify it next match — a closed improvement loop.
+- **Opponent habits**: do they delay-tech, mash, Drive Parry, or Drive Impact? Conclusions only when samples support them.
+- **Progress curves**: punish rate, late-block rate, missed whiff punishes — accumulated match by match.
+- **Reports in two formats**: Markdown + Word (.docx), ready to forward.
+- **Fighting model**: mixup analysis built on measured frame data (punish windows / shimmy payoff / pressure counters). Numbers match the in-game display.
+- **Opt-in data contribution** (OFF by default): when enabled, each match auto-sends an anonymous summary to the public collection service ([fisheye-data](https://fisheye-data-eo7kc0704vn.qoder.zone)). No nicknames, no exact timestamps, no raw replays; the server rejects any field outside the whitelist. Offline matches queue and retry. A local copy stays in `contrib/`.
+- **中文 / English**: toggle on the panel; reports follow the panel language. All translations live in one editable file (`locale/en.json`) — PRs welcome.
 
-1. 从 [Releases](../../releases) 下载 zip，**整个解压**到任意位置（不能只拷 exe）
-2. 电脑上有 Steam 版街霸6即可，别的不用装
-3. 双击 `sf6tool.exe`，浏览器自动打开面板
-4. 进训练房或播回放，开打即录，打完报告自动弹出
+## Install (players)
 
-详细说明见包内 `使用说明.txt`。
+1. Download the zip from [Releases](../../releases) and **extract the whole folder** anywhere (don't copy just the exe).
+2. You only need SF6 on Steam. Nothing else to install.
+3. Double-click `sf6tool.exe`; the panel opens in your browser.
+4. Enter Training Mode or play a replay. Recording is automatic; the report pops up when the match ends.
 
-### 关于杀毒误报
+Details in `USAGE.txt` (English) / `使用说明.txt` (Chinese) inside the package.
 
-程序要读游戏内存，杀毒软件会误报。全部分析逻辑是开源 Python（就在文件夹里，可查可改）。
-Windows Defender：设置 → 病毒防护 → 排除项 → 添加本文件夹。
+### Antivirus false positives
 
-### 边界（重要）
+The tool reads game memory, so AV software may flag it. All analysis logic is open-source Python sitting right in the folder — inspect it yourself.
+Windows Defender: Settings → Virus & threat protection → Exclusions → add this folder.
 
-- 这是**训练/复盘工具**。开着它打线上排位有封号风险，请自负。
-- 程序只往游戏目录**添加**两个文件（REFramework 核心 + 采集桥），你已装的其他 MOD 一个不碰。
-- 卸载：删掉游戏目录的 `dinput8.dll`（若是本工具装的）和 `reframework\plugins\sf6-web-bridge.dll`，再删本文件夹。本来就装了 REFramework 的，只删桥插件即可。
+### Boundaries (important)
 
-## 从源码运行 / 构建
+- This is a **training / review tool**. Running it during online ranked matches carries a ban risk — your call, your responsibility.
+- The app only **adds** two files to the game directory (REFramework core + capture bridge). Your existing mods are never touched.
+- Uninstall: delete `dinput8.dll` (only if this tool installed it) and `reframework\plugins\sf6-web-bridge.dll` from the game directory, then delete this folder. If you already had REFramework, just delete the bridge plugin.
+
+## Run from source / build
 
 ```
 pip install -r requirements.txt
-python app/sf6tool.py            # 直接跑（逻辑模块外置，改完重启生效）
+python app/sf6tool.py            # logic modules are external; edit and restart
 ```
 
-打包 exe（可选）：
+Build the exe (optional):
 
 ```
 pip install pyinstaller
@@ -49,23 +53,26 @@ cd app
 pyinstaller sf6tool.spec --noconfirm
 ```
 
- exe 只是壳；分析逻辑在根目录 `.py`，数据库在 `data/`，知识库在 `LIBRARIES/`。
- 个人对局数据（`captures/`、`data/*.jsonl`）已被 .gitignore 排除，永不入库。
+The exe is just a shell; analysis logic lives in root `.py` files, the database in `data/`, the knowledge base in `LIBRARIES/`.
+Personal match data (`captures/`, `data/*.jsonl`) is gitignored and never committed.
 
-## 目录
+## Layout
 
-- `app/sf6tool.py` 主程序壳（面板/自动监听/组件安装）
-- `app/bundle/` 随包组件（见 THIRD-PARTY.md）
-- `yuyan.py` 采集器；`_build_report.py` 报告生成；`md2word.py` MD转Word
-- `sf6db.py` + `data/sf6db.json` 统一数据库（实测 > 原生 > 帧表，逐条带来源标签）
-- `timeline_lib.py` 时间轴/输入重建/防御判定；`habit_lib.py` 习惯画像
-- `kpi_lib.py` / `prescription_lib.py` / `counter_lib.py` / `mixup_lib.py` 等格斗模型
-- `LIBRARIES/` 格斗知识库（角色库/确反库/差合库/对策矩阵…）
+- `app/sf6tool.py` — app shell (panel / auto-listen / component install)
+- `app/bundle/` — bundled components (see THIRD-PARTY.md)
+- `yuyan.py` capture; `_build_report.py` report generation; `md2word.py` MD→Word
+- `sf6db.py` + `data/sf6db.json` — unified database (measured > native > frame table, every record source-labeled)
+- `timeline_lib.py` timeline / input reconstruction / defense reads; `habit_lib.py` habit profiles
+- `kpi_lib.py` / `prescription_lib.py` / `counter_lib.py` / `mixup_lib.py` — fighting model
+- `contrib_lib.py` — opt-in anonymous contribution export
+- `lang.py` + `locale/en.json` — translation layer (edit this one file to improve English)
+- `LIBRARIES/` — fighting knowledge base (character libraries / punish routes / whiff-punish library / counter matrix…)
 
-## 第三方组件
+## Third-party components
 
-见 [THIRD-PARTY.md](THIRD-PARTY.md)。核心组件均为 MIT 许可。
+See [THIRD-PARTY.md](THIRD-PARTY.md). Core components are MIT-licensed.
 
-## 许可
+## License
 
-**代码 MIT**（见 [LICENSE](LICENSE)）；**借用的帧数据层 CC-BY-SA-4.0**（来自 SuperCombo Wiki，署名与义务逐笔账见 [DATA-SOURCES.md](DATA-SOURCES.md)）。欢迎提 Issue 和 PR——尤其是角色对策库、确反路线、习惯规则的贡献。
+**Code: MIT** (see [LICENSE](LICENSE)). **Borrowed frame-data layer: CC-BY-SA-4.0** (from SuperCombo Wiki; full attribution and obligations in [DATA-SOURCES.md](DATA-SOURCES.md)).
+Issues and PRs welcome — especially character counter rules, punish routes, and habit rules.

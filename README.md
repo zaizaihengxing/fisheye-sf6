@@ -20,7 +20,7 @@ The report tells you: one thing to fix next match, what your opponent's habits a
 
 ## Install (players)
 
-1. Download the zip from [Releases](../../releases) and **extract the whole folder** anywhere (don't copy just the exe).
+1. Download the zip from [Releases](https://github.com/zaizaihengxing/fisheye-sf6/releases) and **extract the whole folder** anywhere (don't copy just the exe).
 2. You only need SF6 on Steam. Nothing else to install.
 3. Double-click `sf6tool.exe`; the panel opens in your browser.
 4. Enter Training Mode or play a replay. Recording is automatic; the report pops up when the match ends.

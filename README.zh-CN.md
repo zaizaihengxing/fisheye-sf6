@@ -20,7 +20,7 @@
 
 ## 安装（玩家）
 
-1. 从 [Releases](../../releases) 下载 zip，**整个解压**到任意位置（不能只拷 exe）
+1. 从 [Releases](https://github.com/zaizaihengxing/fisheye-sf6/releases) 下载 zip，**整个解压**到任意位置（不能只拷 exe）
 2. 电脑上有 Steam 版街霸6即可，别的不用装
 3. 双击 `sf6tool.exe`，浏览器自动打开面板
 4. 进训练房或播回放，开打即录，打完报告自动弹出

@@ -437,11 +437,21 @@ def build(cap_path, out_path):
         if p:
             try:
                 import community_lib
-                cs = community_lib.suggest(a['me'], p.get('kind'), n=1)
-                if cs:
-                    comm = community_lib.cite(cs[0])
+                if p.get('route'):
+                    comm = community_lib.cite(p['route'])
+                else:
+                    cs = community_lib.suggest(a['me'], p.get('kind'), n=1)
+                    if cs:
+                        comm = community_lib.cite(cs[0])
             except Exception as e:
                 print('[warn] community combo reference unavailable: %s' % e)
+        dummy_cite = None
+        if p and p.get('dummy'):
+            try:
+                import dummy_lib
+                dummy_cite = dummy_lib.cite(p['dummy'])
+            except Exception as e:
+                print('[warn] dummy reference unavailable: %s' % e)
         if p:
             L.append('```')
             L.append('【本场最该改的一件事】')
@@ -449,9 +459,13 @@ def build(cap_path, out_path):
             if p.get('loss'):
                 L.append('  损失：%d 伤害' % p['loss'])
             L.append('  处方：%s' % p['drill'])
+            if p.get('route_note'):
+                L.append('  收益：%s' % p['route_note'])
             L.append('  验收：%s' % p['accept_text'])
             if comm:
                 L.append('  参考连段：%s' % comm)
+            if dummy_cite:
+                L.append('  参考木人：%s' % dummy_cite)
             L.append('```')
             prescription_lib.record(p, extra={'capture': cap_name,
                                               'match_id': match_id,
@@ -483,9 +497,13 @@ def build(cap_path, out_path):
         if p.get('loss'):
             S.append('- 损失：%d 伤害' % p['loss'])
         S.append('- **处方：%s**' % p['drill'])
+        if p.get('route_note'):
+            S.append('- 收益：%s' % p['route_note'])
         S.append('- 验收：%s' % p['accept_text'])
         if comm:
             S.append('- 参考连段：%s' % comm)
+        if dummy_cite:
+            S.append('- 参考木人：%s' % dummy_cite)
     else:
         S.append('（本场没有明显可改进项）')
     S.append('')

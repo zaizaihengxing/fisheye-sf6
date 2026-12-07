@@ -196,6 +196,8 @@ def dashboard_html():
     if p:
         h.append('<p><b>%s</b>%s</p>' % (t('现象：'), lang.tr(p.get('phenomenon', ''), warn=False)))
         h.append('<p><b>%s</b>%s</p>' % (t('练法：'), lang.tr(p.get('drill', ''), warn=False)))
+        if p.get('route_note'):
+            h.append('<p><b>%s</b>%s</p>' % (t('收益：'), lang.tr(p['route_note'], warn=False)))
         h.append('<p><b>%s</b>%s</p>' % (t('验收：'), lang.tr(p.get('accept_text', ''), warn=False)))
         h.append('<p class="muted">%s ｜ %s %s</p>' % (p.get('time', ''), t('对手'), p.get('opp', '?')))
     else:
@@ -252,9 +254,14 @@ def dashboard_html():
                     ch, ct, t('共 %d 条') % len(d.get('items') or []), d.get('fetched_at', ''),
                     ch, ct, t('更新库'), ch, ct, t('浏览 / 装进训练房')))
                 if p:
-                    cs = community_lib.suggest(ch, p.get('kind'), ct, n=1)
-                    if cs:
-                        it = cs[0]
+                    it = None
+                    if p.get('drill_combo_slug') and ch == (p.get('drill_char') or 'cammy'):
+                        it = next((x for x in (d.get('items') or [])
+                                   if x.get('slug') == p['drill_combo_slug']), None)
+                    if it is None:
+                        cs = community_lib.suggest(ch, p.get('kind'), ct, n=1)
+                        it = cs[0] if cs else None
+                    if it:
                         h.append('<p class="muted">%s %s ｜ <a href="/community/install?char=%s&control=%s&slug=%s">%s</a></p>' % (
                             t('配当前处方：'), html_mod.escape(lang.tr(community_lib.cite(it), warn=False)),
                             ch, ct, it['slug'], t('一键装进训练房')))
@@ -277,9 +284,13 @@ def dashboard_html():
                 t('共 %d 条') % len(dd['items']), dd.get('fetched_at', ''),
                 t('更新库'), t('浏览 / 装进木人库')))
             if p:
-                ds = dummy_lib.suggest(p.get('kind'), n=1)
-                if ds:
-                    it = ds[0]
+                it = None
+                if p.get('drill_dummy_id'):
+                    it = next((x for x in dd['items'] if x.get('id') == p['drill_dummy_id']), None)
+                if it is None:
+                    ds = dummy_lib.suggest(p.get('kind'), n=1)
+                    it = ds[0] if ds else None
+                if it:
                     h.append('<p class="muted">%s %s ｜ <a href="/dummy/install?id=%s">%s</a></p>' % (
                         t('配当前处方：'), html_mod.escape(lang.tr(dummy_lib.cite(it), warn=False)),
                         it['id'], t('一键装进木人库')))

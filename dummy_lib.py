@@ -44,6 +44,13 @@ KIND_TAGS = {
     'late_block': ['pressure'],
 }
 
+# idmap 角色键 → 官网 characterId（实证：官网用 akuma/vega/chun-li，idmap 用 gouki_akuma/vega_mbison/chunli）
+SITE_CHAR = {
+    'gouki_akuma': 'akuma',
+    'vega_mbison': 'vega',
+    'chunli': 'chun-li',
+}
+
 
 def refresh():
     d = json.loads(_get(BASE + '/api/v1/dummies'))
@@ -158,16 +165,18 @@ def install(cfg_id, game_dir=None):
             'changed': True, 'updated': updated}
 
 
-def suggest(kind=None, n=1):
+def suggest(kind=None, n=1, char=None):
     doc = load()
     if not doc:
         return []
     tags = KIND_TAGS.get(kind or '', [])
     if not tags:
         return []
+    want = SITE_CHAR.get(char, char) if char else None
     pool = [it for it in doc['items']
             if any(t in (it['tags'] or []) for t in tags)
-            and (it.get('recorded') or 0) <= NATIVE_RECORDS]
+            and (it.get('recorded') or 0) <= NATIVE_RECORDS
+            and (want is None or it.get('character') == want)]
     pool.sort(key=lambda x: -(x['loads'] or 0))
     return pool[:n]
 

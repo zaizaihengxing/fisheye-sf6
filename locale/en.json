@@ -2,6 +2,91 @@
  "_comment": "鱼眼 SF6 报告英文本地化对照表草稿。应用顺序：patterns（正则，按列表顺序，长模板在前、通用短模板如 '%s %d 次' 在最后）→ phrases（整句字面替换，必须按 key 最长优先，否则 '下段'、'投技' 等短词条会先撕碎长句）→ terms（最长优先字面替换）。只作用于最终渲染出的 markdown 文本，不改任何 .py。玩家 ID 属数据不翻译；文件名 *_明细.md 中的 '明细' 会被 terms 兜底译为 details，翻译层如需保持文件引用一致应豁免反引号内文件名。",
  "patterns": [
   {
+   "zh": "训练房设「对手出 %s」→ 防住 → %s 起手，照『%s』路线接完（标称 %d 伤害，面板可一键装进训练房）",
+   "re": "训练房设「对手出 (.+?)」→ 防住 → (.+?) 起手，照『(.+?)』路线接完（标称 (\\d+) 伤害，面板可一键装进训练房）",
+   "en": "Training Mode: set dummy to use \\1 → block it → start with \\2 and finish the 『\\3』 route (listed \\4 dmg; one-click install from the panel)"
+  },
+  {
+   "zh": "训练房设「对手出 %s」→ 等他挥空 → %s 差合（%d 伤害，%s）",
+   "re": "训练房设「对手出 (.+?)」→ 等他挥空 → (.+?) 差合（(\\d+) 伤害，(.+?)）",
+   "en": "Training Mode: set dummy to use \\1 → wait for the whiff → whiff punish with \\2 (\\3 dmg, \\4)"
+  },
+  {
+   "zh": "看清挥空再动，反应 %d 帧后还剩 %d 帧",
+   "re": "看清挥空再动，反应 (\\d+) 帧后还剩 (\\d+) 帧",
+   "en": "react to the whiff; \\2f left after \\1f reaction"
+  },
+  {
+   "zh": "窗口 %d 帧，要预判起手",
+   "re": "窗口 (\\d+) 帧，要预判起手",
+   "en": "\\1f window, must predict the startup"
+  },
+  {
+   "zh": "，照『%s』路线接完（面板可一键装进训练房）",
+   "re": "，照『(.+?)』路线接完（面板可一键装进训练房）",
+   "en": ", finish the 『\\1』 route (one-click install from the panel)"
+  },
+  {
+   "zh": "训练房设「对手出 %s」→ 等他挥空 → 用你最快够得着的招差合（反应后窗口 %d 帧）",
+   "re": "训练房设「对手出 (.+?)」→ 等他挥空 → 用你最快够得着的招差合（反应后窗口 (\\d+) 帧）",
+   "en": "Training Mode: set dummy to use \\1 → wait for the whiff → whiff punish with your fastest move that reaches (\\2f window after reaction)"
+  },
+  {
+   "zh": "；或一键装社区木人配置『%s』（作者 %s）反复练",
+   "re": "；或一键装社区木人配置『(.+?)』（作者 (.+?)）反复练",
+   "en": "; or one-click install the community dummy config 『\\1』 (by \\2) and drill it"
+  },
+  {
+   "zh": "你这场确反平均拿 %d 伤害（%d 次实测）；同起手社区路线『%s』标称 %d 伤害（作者 %s）——每次差 %d。",
+   "re": "你这场确反平均拿 (\\d+) 伤害（(\\d+) 次实测）；同起手社区路线『(.+?)』标称 (\\d+) 伤害（作者 (.+?)）——每次差 (\\d+)。",
+   "en": "Your punishes this match averaged \\1 dmg (\\2 measured); the same-starter community route 『\\3』 lists \\4 dmg (by \\5) — \\6 more each time."
+  },
+  {
+   "zh": "单招 %s 只有 %d 伤害（原生帧表）；同起手社区路线『%s』标称 %d 伤害（作者 %s）——大窗口走连段收益更高。",
+   "re": "单招 (.+?) 只有 (\\d+) 伤害（原生帧表）；同起手社区路线『(.+?)』标称 (\\d+) 伤害（作者 (.+?)）——大窗口走连段收益更高。",
+   "en": "The single move \\1 does only \\2 dmg (native frame data); the same-starter community route 『\\3』 lists \\4 dmg (by \\5) — a big window pays more as a combo."
+  },
+  {
+   "zh": "  收益：%s",
+   "re": "  收益：(.+)",
+   "en": "  Payoff: \\1"
+  },
+  {
+   "zh": "- 收益：%s",
+   "re": "- 收益：(.+)",
+   "en": "- Payoff: \\1"
+  },
+  {
+   "zh": "  参考木人：%s",
+   "re": "  参考木人：(.+)",
+   "en": "  Reference dummy: \\1"
+  },
+  {
+   "zh": "- 参考木人：%s",
+   "re": "- 参考木人：(.+)",
+   "en": "- Reference dummy: \\1"
+  },
+  {
+   "zh": "  参考连段：%s",
+   "re": "  参考连段：(.+)",
+   "en": "  Reference combo: \\1"
+  },
+  {
+   "zh": "- 参考连段：%s",
+   "re": "- 参考连段：(.+)",
+   "en": "- Reference combo: \\1"
+  },
+  {
+   "zh": "『%s』（伤害 %s · 作者 %s · 小吞社区库 %s）",
+   "re": "『(.+?)』（伤害 (.+?) · 作者 (.+?) · 小吞社区库 (.+?)）",
+   "en": "『\\1』 (\\2 dmg · by \\3 · Xiaotun community library \\4)"
+  },
+  {
+   "zh": "『%s』（木人 %s · 作者 %s · 小吞木人库 %s）",
+   "re": "『(.+?)』（木人 (.+?) · 作者 (.+?) · 小吞木人库 (.+?)）",
+   "en": "『\\1』 (dummy \\2 · by \\3 · Xiaotun dummy library \\4)"
+  },
+  {
    "zh": "> 采集文件：`%s`",
    "re": "> 采集文件：`(.+?)`",
    "en": "> Capture file: `\\1`"
@@ -547,11 +632,6 @@
    "en": "Opponent whiffed \\1 times, \\2 whiff-punishable; you missed \\3 (e.g. \\4 with \\5f recovery)"
   },
   {
-   "zh": "训练房设「对手出 %s」→ 等他挥空 → 用 5MK 或 2MP 差合",
-   "re": "训练房设「对手出 (.+?)」→ 等他挥空 → 用 5MK 或 2MP 差合",
-   "en": "Training Mode: set dummy to use \\1 → wait for the whiff → whiff punish with 5MK or 2MP"
-  },
-  {
    "zh": "下次报告里「漏掉的差合」次数下降（本场 %d 次）",
    "re": "下次报告里「漏掉的差合」次数下降（本场 (\\d+) 次）",
    "en": "Next report: fewer missed whiff punishes (this match: \\1)"
@@ -889,7 +969,8 @@
   "吞金兽木人库（小吞和他的社区玩家）": "Tunjinshou Dummy Library (Xiaotun and community players)",
   "进训练房选这个木人角色 → 暂停菜单 → 木人库 → 切换配置 → 刷新配置列表，对这条连续确认两次导入。": "In Training Mode, pick this dummy character -> Pause Menu -> Dummy Library -> Switch Config -> Refresh list, then confirm this entry twice in a row to import.",
   "注意：导入会替换当前录像和反击设置，未保存的内容先保存或另存。": "Note: importing replaces your current recordings and reversal settings — save or save-as unsaved content first.",
-  "木人库里已有这条，文件一致，没动它。": "This config is already in the dummy library, byte-identical — left untouched."
+  "木人库里已有这条，文件一致，没动它。": "This config is already in the dummy library, byte-identical — left untouched.",
+  "收益：": "Payoff: "
  },
  "terms": {
   "嘉米": "Cammy",

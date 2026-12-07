@@ -71,12 +71,19 @@ def tr(txt, warn=True):
     tb = _table()
     for p in tb.get('patterns', []):
         txt = re.sub(p['re'], p['en'], txt)
+    # 『…』里是第三方内容标题（连段/木人/路线名），属专有内容，整段保护不被术语污染
+    titles = []
+    def _stash_title(m):
+        titles.append(m.group(0))
+        return '\x01%d\x01' % (len(titles) - 1)
+    txt = re.sub(r'『[^』\n]*』', _stash_title, txt)
     ph = tb.get('phrases', {})
     for zh in sorted(ph, key=len, reverse=True):
         txt = txt.replace(zh, ph[zh])
     tm = tb.get('terms', {})
     for zh in sorted(tm, key=len, reverse=True):
         txt = txt.replace(zh, tm[zh])
+    txt = re.sub(r'\x01(\d+)\x01', lambda m: titles[int(m.group(1))], txt)
     res = len(re.findall(r'[\u4e00-\u9fff]', txt))
     txt = re.sub(r'\x00(\d+)\x00', lambda m: spans[int(m.group(1))], txt)
     if res and warn:

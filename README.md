@@ -68,4 +68,4 @@ pyinstaller sf6tool.spec --noconfirm
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)。欢迎提 Issue 和 PR——尤其是角色对策库、确反路线、习惯规则的贡献。
+**代码 MIT**（见 [LICENSE](LICENSE)）；**借用的帧数据层 CC-BY-SA-4.0**（来自 SuperCombo Wiki，署名与义务逐笔账见 [DATA-SOURCES.md](DATA-SOURCES.md)）。欢迎提 Issue 和 PR——尤其是角色对策库、确反路线、习惯规则的贡献。

@@ -100,6 +100,12 @@
    "native_merged": 41,
    "measured_merged": 36,
    "frametable_only": 1216
+  },
+  "data_license": {
+   "code": "MIT",
+   "frametable_layer": "CC-BY-SA-4.0",
+   "attribution": "SuperCombo Wiki (https://wiki.supercombo.gg/w/Street_Fighter_6), fetched 2026-08~12 via sf6-sensei (RyoSogawa) and srk.shib.live mirror",
+   "measured_native_layers": "本项目实测/原生导出，详见 DATA-SOURCES.md"
   }
  },
  "characters": {

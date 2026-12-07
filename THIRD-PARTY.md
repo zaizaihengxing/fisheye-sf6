@@ -12,6 +12,8 @@
 - 许可：MIT
 - 用途：REFramework 插件，在本机回环地址开 WebSocket（127.0.0.1:47821），供采集器读游戏字段。配对码机制，除 ping 外所有操作需配对。
 
+许可证全文：app/bundle/REFramework-LICENSE.txt、app/bundle/sf6-web-bridge-LICENSE.txt
+
 ## 数据说明
-- `data/` 中的帧数据/判定框/命中数据来自对游戏本体的实测与原生导出，以及公开帧表（sf6-sensei 等）作内部兜底；逐条来源标签见 `data/sf6db.json` 的 meta。
+- **数据许可逐笔账见 [DATA-SOURCES.md](DATA-SOURCES.md)**：帧表兜底层来自 SuperCombo Wiki（CC-BY-SA-4.0，署名+相同方式共享）；实测/原生导出层为本项目自产；逐条来源标签见 `data/sf6db.json` 的 meta。
 - `LIBRARIES/` 知识库为公开资料整理与实测归纳。

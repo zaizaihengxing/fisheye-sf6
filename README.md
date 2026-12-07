@@ -14,7 +14,7 @@ The report tells you: one thing to fix next match, what your opponent's habits a
 - **Opponent habits**: do they delay-tech, mash, Drive Parry, or Drive Impact? Conclusions only when samples support them.
 - **Progress curves**: punish rate, late-block rate, missed whiff punishes — accumulated match by match.
 - **Reports in two formats**: Markdown + Word (.docx), ready to forward.
-- **Fighting model**: mixup analysis built on measured frame data (punish windows / shimmy payoff / pressure counters). Numbers match the in-game display.
+- **Fighting model + knowledge base**: character counters, punish routes, whiff punishes, shimmy payoff, pressure counters — all built on measured frame data. One unified database with per-entry source tags (measured > native > frame tables); numbers match the in-game display.
 - **Opt-in data contribution** (OFF by default): when enabled, each match auto-sends an anonymous summary to the public collection service ([fisheye-data](https://fisheye-data-eo7kc0704vn.qoder.zone)). No nicknames, no exact timestamps, no raw replays; the server rejects any field outside the whitelist. Offline matches queue and retry. A local copy stays in `contrib/`.
 - **中文 / English**: toggle on the panel; reports follow the panel language. All translations live in one editable file (`locale/en.json`) — PRs welcome.
 

@@ -5,6 +5,8 @@ data/kpi.jsonl
 data/prescriptions.jsonl
 # 社区连段缓存（第三方内容，活取活用，永不入库）
 data/community_combos/
+# 社区木人库缓存（同上）
+data/community_dummies/
 *.bak
 *.bak-*
 

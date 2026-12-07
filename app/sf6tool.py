@@ -264,6 +264,32 @@ def dashboard_html():
     except Exception as e:
         h.append('<div class="card"><h2>%s</h2><p class="muted">%s</p></div>' % (
             t('社区连段库（吞金兽小吞）'), html_mod.escape(str(e))))
+    # 社区木人库（小吞 · 内容只在本机缓存，署名回链齐全）
+    try:
+        import dummy_lib
+        h.append('<div class="card"><h2>%s</h2>' % t('社区木人库（吞金兽小吞）'))
+        h.append('<p class="muted">%s</p>' % t('这里的木人配置全部来自吞金兽全能训练MOD官网，作者是小吞和他的社区玩家，不是鱼眼做的。鱼眼只帮你取回来、一键装进游戏；每条带作者署名和来源链接，内容只缓存在你自己电脑上。'))
+        h.append('<p class="muted"><a href="https://sf6cm.sctrip.asia/">%s</a> ｜ <a href="https://sf6cm.sctrip.asia/support-author">%s</a></p>' % (
+            t('去吞金兽官网看看'), t('支持作者（赞助小吞）')))
+        dd = dummy_lib.load()
+        if dd:
+            h.append('<p>%s · %s ｜ <a href="/dummy/refresh">%s</a> ｜ <a href="/dummy/list">%s</a></p>' % (
+                t('共 %d 条') % len(dd['items']), dd.get('fetched_at', ''),
+                t('更新库'), t('浏览 / 装进木人库')))
+            if p:
+                ds = dummy_lib.suggest(p.get('kind'), n=1)
+                if ds:
+                    it = ds[0]
+                    h.append('<p class="muted">%s %s ｜ <a href="/dummy/install?id=%s">%s</a></p>' % (
+                        t('配当前处方：'), html_mod.escape(lang.tr(dummy_lib.cite(it), warn=False)),
+                        it['id'], t('一键装进木人库')))
+            h.append('<p class="muted">%s</p>' % t('需要小吞MOD v1.2.1+（木人库模块）；旧版先去官网升级，鱼眼不代改你的MOD文件。'))
+        else:
+            h.append('<p class="muted">%s</p>' % t('还没有木人库缓存。命令行跑：python dummy_lib.py --refresh'))
+        h.append('</div>')
+    except Exception as e:
+        h.append('<div class="card"><h2>%s</h2><p class="muted">%s</p></div>' % (
+            t('社区木人库（吞金兽小吞）'), html_mod.escape(str(e))))
     # 数据贡献（默认关）
     import contrib_lib
     con_on = contrib_lib.enabled()
@@ -363,6 +389,64 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self.send_response(404)
                 self.end_headers()
+        except SystemExit as e:
+            self.community_page(t('没做成'), [html_mod.escape(str(e))])
+        except Exception as e:
+            self.community_page(t('没做成'), [html_mod.escape(str(e))])
+
+    def do_dummy(self):
+        import dummy_lib
+        from urllib.parse import urlsplit, parse_qs
+        t = lang.t
+        u = urlsplit(self.path)
+        q = parse_qs(u.query)
+        act = u.path.rsplit('/', 1)[1]
+        cfg_id = (q.get('id') or [''])[0]
+        try:
+            if act == 'refresh':
+                d = dummy_lib.refresh()
+                self.community_page(t('木人库已更新'), [
+                    t('共 %d 条') % len(d['items']),
+                    t('内容只缓存在本机，每条保留作者署名与来源链接。')])
+            elif act == 'list':
+                d = dummy_lib.load()
+                if not d:
+                    self.community_page(t('没有缓存'), [
+                        '<a href="/dummy/refresh">%s</a>' % t('先点这里更新')])
+                    return
+                rows = ['<table style="border-collapse:collapse;width:100%%"><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr>' % (
+                    t('标题'), t('木人角色'), t('作者'), t('载入量'), t('一键安装'))]
+                for it in d['items']:
+                    rows.append('<tr><td style="border:1px solid #eee;padding:6px">%s</td><td style="border:1px solid #eee;padding:6px">%s</td><td style="border:1px solid #eee;padding:6px">%s</td><td style="border:1px solid #eee;padding:6px">%s</td><td style="border:1px solid #eee;padding:6px"><a href="/dummy/install?id=%s">%s</a></td></tr>' % (
+                        html_mod.escape(str(it['title'])), html_mod.escape(str(it['character'])),
+                        html_mod.escape(str(it['author'])), it['loads'],
+                        it['id'], t('装进木人库')))
+                rows.append('</table>')
+                rows.append('<p class="muted">%s</p>' % t('兼容性以安装时文件实测为准；有效录像超过8段的配置会被拒装。'))
+                rows.append('<p class="muted">%s</p>' % t('需要小吞MOD v1.2.1+（木人库模块）；旧版先去官网升级，鱼眼不代改你的MOD文件。'))
+                self.community_page('%s（%s）' % (t('社区木人库（吞金兽小吞）'), t('共 %d 条') % len(d['items'])), rows)
+            elif act == 'install':
+                if not re.match(r'^[0-9a-f]{32}$', cfg_id):
+                    self.community_page(t('参数不对'), [t('配置ID不合法。')])
+                    return
+                r = dummy_lib.install(cfg_id, STATE.get('game_dir'))
+                if r['changed']:
+                    self.community_page(t('已装进木人库'), [
+                        '%s「%s」（%s %s · %s %s）' % (
+                            t('已更新') if r.get('updated') else t('已安装'),
+                            html_mod.escape(str(r['title'])), t('作者'), html_mod.escape(str(r['author'])),
+                            t('木人角色'), html_mod.escape(str(r['fighter']))),
+                        html_mod.escape(r['dest']),
+                        '%s <a href="%s">%s</a>' % (t('来源：'), html_mod.escape(r['url']), t('吞金兽木人库（小吞和他的社区玩家）')),
+                        t('进训练房选这个木人角色 → 暂停菜单 → 木人库 → 切换配置 → 刷新配置列表，对这条连续确认两次导入。'),
+                        t('注意：导入会替换当前录像和反击设置，未保存的内容先保存或另存。')])
+                else:
+                    self.community_page(t('已装过'), [t('木人库里已有这条，文件一致，没动它。'), html_mod.escape(r['dest'])])
+            else:
+                self.send_response(404)
+                self.end_headers()
+        except SystemExit as e:
+            self.community_page(t('没做成'), [html_mod.escape(str(e))])
         except Exception as e:
             self.community_page(t('没做成'), [html_mod.escape(str(e))])
 
@@ -414,6 +498,8 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(b'ok')
         elif self.path.startswith('/community/'):
             self.do_community()
+        elif self.path.startswith('/dummy/'):
+            self.do_dummy()
         elif self.path.startswith('/report/'):
             name = os.path.basename(self.path[len('/report/'):])
             p = os.path.join(desk_dir(), name)

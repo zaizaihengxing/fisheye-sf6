@@ -16,6 +16,7 @@ The report tells you: one thing to fix next match, what your opponent's habits a
 - **Reports in two formats**: Markdown + Word (.docx), ready to forward.
 - **Fighting model + knowledge base**: character counters, punish routes, whiff punishes, shimmy payoff, pressure counters — all built on measured frame data. One unified database with per-entry source tags (measured > native > frame tables); numbers match the in-game display.
 - **Community combo library (one-click install)**: combo drills from the Tunjinshou (Xiaotun) training-MOD community, installed into Training Mode with one click. All content belongs to [Xiaotun and his community authors](https://sf6cm.sctrip.asia/) — fetched live, cached only on your PC, every entry keeps author credit and a source link. Nothing is rehosted in this repo. If it helps you, [support the author](https://sf6cm.sctrip.asia/support-author).
+- **Community dummy library (one-click install)**: dummy training configs (pressure / anti-air / punish drills) from the same community, installed straight into the MOD's Dummy Library. Requires Xiaotun MOD v1.2.1+; FishEye checks each config against the MOD's real limits before installing and never modifies your MOD files. Same rules: live fetch, local cache only, author credit + backlinks, nothing rehosted. [Support the author](https://sf6cm.sctrip.asia/support-author).
 - **Opt-in data contribution** (OFF by default): when enabled, each match auto-sends an anonymous summary to the public collection service ([fisheye-data](https://fisheye-data-eo7kc0704vn.qoder.zone)). No nicknames, no exact timestamps, no raw replays; the server rejects any field outside the whitelist. Offline matches queue and retry. A local copy stays in `contrib/`.
 - **中文 / English**: toggle on the panel; reports follow the panel language. All translations live in one editable file (`locale/en.json`) — PRs welcome.
 
@@ -67,6 +68,7 @@ Personal match data (`captures/`, `data/*.jsonl`) is gitignored and never commit
 - `kpi_lib.py` / `prescription_lib.py` / `counter_lib.py` / `mixup_lib.py` — fighting model
 - `contrib_lib.py` — opt-in anonymous contribution export
 - `community_lib.py` — Tunjinshou community combo library (local cache + one-click install; content never in this repo)
+- `dummy_lib.py` — Tunjinshou community dummy library (needs MOD v1.2.1+; same local-only rules)
 - `lang.py` + `locale/en.json` — translation layer (edit this one file to improve English)
 - `LIBRARIES/` — fighting knowledge base (character libraries / punish routes / whiff-punish library / counter matrix…)
 

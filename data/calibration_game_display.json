@@ -1,0 +1,18 @@
+{
+  "calibrated_at": "2026-12-07",
+  "authority": "游戏训练房帧数表显示（TrainingManager→_tCommon→SnapShotDatas[0]→_DisplayData→FrameMeterSSData→MeterDatas）",
+  "test_move": {
+    "cmd": "5MK",
+    "action_id": 612,
+    "game_display": {"ApperFrame": "8帧", "WholeFrame": 28, "StunFrame": "-4帧"},
+    "native": {"startup": 7, "windows": [[7, 10]], "margin_frame": 28, "frame_total": 87},
+    "frametable": {"startup": 8, "active": 3, "recovery": 18, "block": -4}
+  },
+  "verdicts": [
+    {"item": "发生帧显示", "rule": "游戏显示 = 原生 StartFrame + 1（= MainFrame + 1）", "status": "已裁定：显示给用户必须 +1，与游戏一致"},
+    {"item": "总帧数", "rule": "游戏 WholeFrame = 原生 MarginFrame（28），不是 frame_total（87，含后续/取消窗口）", "status": "已裁定"},
+    {"item": "被防帧", "rule": "游戏 -4 = 帧表 -4 = 实测 adv_measured -4（duibiao_5mk2.jsonl 两次被防样本，帧1159/2240，零偏差）", "status": "已裁定：act_st 实测口径与游戏显示一致"}
+  ],
+  "gate_status": "对表验证通过（2026-12-07 15:16）：发生+1口径/总帧=MarginFrame/被防实测一致，三项全对齐",
+  "principle": "游戏显示是唯一校准源；对不上的数字宁可不显示（—）"
+}

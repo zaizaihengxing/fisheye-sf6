@@ -1,0 +1,20 @@
+# 个人对局数据，永不入库
+captures/*.jsonl
+data/habits.jsonl
+data/kpi.jsonl
+data/prescriptions.jsonl
+*.bak
+*.bak-*
+
+# 构建产物
+__pycache__/
+app/build/
+app/dist/
+*.exe
+*.docx
+
+# 报告产物
+报告/
+reports/
+*_明细.md
+自动报告_*.md

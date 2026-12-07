@@ -1,0 +1,313 @@
+{
+ "cammy|2MK": {
+  "hitstop": [
+   9,
+   9,
+   9,
+   9
+  ],
+  "startup": [
+   8,
+   8
+  ]
+ },
+ "cammy|5LP": {
+  "hitstop": [
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9
+  ],
+  "adv_block": [
+   2,
+   2
+  ],
+  "startup": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ]
+ },
+ "cammy|5MK": {
+  "hitstop": [
+   11,
+   11,
+   11
+  ],
+  "startup": [
+   8
+  ],
+  "adv_block": [
+   -4
+  ]
+ },
+ "cammy|5HK": {
+  "hitstop": [
+   13,
+   13
+  ],
+  "adv_hit": [
+   4
+  ],
+  "startup": [
+   11
+  ]
+ },
+ "cammy|214HK": {
+  "hitstop": [
+   13,
+   13
+  ],
+  "startup": [
+   15
+  ]
+ },
+ "cammy|2LP": {
+  "hitstop": [
+   9,
+   9,
+   9,
+   9
+  ],
+  "startup": [
+   4,
+   4
+  ]
+ },
+ "cammy|236MK": {
+  "hitstop": [
+   13,
+   13,
+   13,
+   13,
+   13,
+   13
+  ],
+  "startup": [
+   9,
+   10,
+   11
+  ]
+ },
+ "cammy|5LK": {
+  "hitstop": [
+   9,
+   9,
+   9,
+   9,
+   9,
+   9
+  ],
+  "adv_hit": [
+   6,
+   7
+  ],
+  "startup": [
+   5,
+   5,
+   5
+  ]
+ },
+ "cammy|2MP": {
+  "hitstop": [
+   11,
+   11,
+   11,
+   11,
+   11,
+   11
+  ],
+  "startup": [
+   7,
+   7,
+   7
+  ]
+ },
+ "cammy|236HK": {
+  "hitstop": [
+   10,
+   13,
+   10,
+   13,
+   10,
+   13,
+   10,
+   13
+  ],
+  "startup": [
+   15,
+   19,
+   15,
+   19
+  ]
+ },
+ "cammy|5HP": {
+  "hitstop": [
+   13,
+   13,
+   13,
+   13,
+   13,
+   13
+  ],
+  "startup": [
+   8,
+   8,
+   8
+  ]
+ },
+ "cammy|2HP": {
+  "hitstop": [
+   13,
+   13,
+   13,
+   13,
+   13,
+   13,
+   13,
+   13,
+   13,
+   13
+  ],
+  "startup": [
+   10,
+   10,
+   10,
+   10,
+   10
+  ]
+ },
+ "cammy|4HK": {
+  "hitstop": [
+   13,
+   13,
+   13,
+   13,
+   13,
+   13
+  ],
+  "startup": [
+   9,
+   11,
+   9
+  ]
+ },
+ "cammy|236LK": {
+  "hitstop": [
+   13,
+   13,
+   13,
+   13
+  ],
+  "startup": [
+   20,
+   16
+  ]
+ },
+ "cammy|2HK": {
+  "hitstop": [
+   13,
+   13
+  ],
+  "startup": [
+   9
+  ]
+ },
+ "cammy|4MP": {
+  "hitstop": [
+   11,
+   11
+  ],
+  "startup": [
+   5
+  ]
+ },
+ "cammy|214214P": {
+  "hitstop": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ]
+ },
+ "ed|2LP": {
+  "startup": [
+   4
+  ],
+  "hitstop": [
+   9
+  ]
+ },
+ "ed|2MP": {
+  "startup": [
+   8,
+   8
+  ],
+  "hitstop": [
+   9,
+   9
+  ]
+ },
+ "ed|5MP>HP": {
+  "startup": [
+   7,
+   7
+  ],
+  "hitstop": [
+   11,
+   11
+  ],
+  "adv_block": [
+   -1
+  ]
+ },
+ "ed|5MK>MK": {
+  "startup": [
+   10,
+   10
+  ],
+  "hitstop": [
+   11,
+   1
+  ],
+  "adv_block": [
+   -7
+  ]
+ },
+ "ed|214MP": {
+  "startup": [
+   13
+  ],
+  "hitstop": [
+   12
+  ]
+ },
+ "ed|623LP": {
+  "startup": [
+   10,
+   10
+  ],
+  "hitstop": [
+   15,
+   15
+  ]
+ },
+ "__sa_gauge__": {
+  "max": 30000,
+  "per_bar": 10000,
+  "bars": 3,
+  "source": "实测",
+  "evidence": "训练房 P1 放 Lv1 超必杀：30000 → 20000（掉 10000）",
+  "date": "2026-12-07 12:05",
+  "field": "app.cTeam.mSuperGauge (off 0x10) / mSuperGaugeMax (0x14)，经 cPlayer.mpTeam (0x410)"
+ }
+}

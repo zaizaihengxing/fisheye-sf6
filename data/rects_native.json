@@ -1,0 +1,3420 @@
+{
+ "person0": {
+  "RectStrike": {
+   "1": {
+    "OffsetX": 72,
+    "OffsetY": 125,
+    "SizeX": 33,
+    "SizeY": 12
+   },
+   "2": {
+    "OffsetX": 73,
+    "OffsetY": 117,
+    "SizeX": 33,
+    "SizeY": 11
+   },
+   "3": {
+    "OffsetX": 57,
+    "OffsetY": 105,
+    "SizeX": 25,
+    "SizeY": 20
+   },
+   "6": {
+    "OffsetX": 84,
+    "OffsetY": 71,
+    "SizeX": 17,
+    "SizeY": 13
+   },
+   "8": {
+    "OffsetX": 60,
+    "OffsetY": 104,
+    "SizeX": 20,
+    "SizeY": 13
+   },
+   "10": {
+    "OffsetX": 100,
+    "OffsetY": 115,
+    "SizeX": 26,
+    "SizeY": 20
+   },
+   "15": {
+    "OffsetX": 76,
+    "OffsetY": 81,
+    "SizeX": 29,
+    "SizeY": 13
+   },
+   "16": {
+    "OffsetX": 56,
+    "OffsetY": 85,
+    "SizeX": 33,
+    "SizeY": 15
+   },
+   "18": {
+    "OffsetX": 70,
+    "OffsetY": 104,
+    "SizeX": 23,
+    "SizeY": 16
+   },
+   "19": {
+    "OffsetX": 86,
+    "OffsetY": 128,
+    "SizeX": 22,
+    "SizeY": 16
+   },
+   "22": {
+    "OffsetX": 99,
+    "OffsetY": 15,
+    "SizeX": 40,
+    "SizeY": 15
+   },
+   "23": {
+    "OffsetX": 73,
+    "OffsetY": 19,
+    "SizeX": 31,
+    "SizeY": 18
+   },
+   "24": {
+    "OffsetX": 79,
+    "OffsetY": 33,
+    "SizeX": 44,
+    "SizeY": 20
+   },
+   "27": {
+    "OffsetX": 35,
+    "OffsetY": 125,
+    "SizeX": 30,
+    "SizeY": 25
+   },
+   "29": {
+    "OffsetX": 45,
+    "OffsetY": 135,
+    "SizeX": 35,
+    "SizeY": 20
+   },
+   "34": {
+    "OffsetX": 27,
+    "OffsetY": 102,
+    "SizeX": 25,
+    "SizeY": 20
+   },
+   "36": {
+    "OffsetX": 55,
+    "OffsetY": 77,
+    "SizeX": 25,
+    "SizeY": 10
+   },
+   "38": {
+    "OffsetX": 43,
+    "OffsetY": 60,
+    "SizeX": 58,
+    "SizeY": 20
+   },
+   "40": {
+    "OffsetX": 37,
+    "OffsetY": 150,
+    "SizeX": 37,
+    "SizeY": 24
+   },
+   "44": {
+    "OffsetX": 25,
+    "OffsetY": 142,
+    "SizeX": 15,
+    "SizeY": 48
+   },
+   "45": {
+    "OffsetX": 14,
+    "OffsetY": 168,
+    "SizeX": 18,
+    "SizeY": 30
+   },
+   "33": {
+    "OffsetX": 50,
+    "OffsetY": 75,
+    "SizeX": 30,
+    "SizeY": 27
+   },
+   "37": {
+    "OffsetX": 83,
+    "OffsetY": 90,
+    "SizeX": 33,
+    "SizeY": 15
+   },
+   "35": {
+    "OffsetX": -13,
+    "OffsetY": 102,
+    "SizeX": 20,
+    "SizeY": 20
+   },
+   "7": {
+    "OffsetX": 110,
+    "OffsetY": 44,
+    "SizeX": 17,
+    "SizeY": 7
+   },
+   "43": {
+    "OffsetX": 26,
+    "OffsetY": 110,
+    "SizeX": 25,
+    "SizeY": 20
+   },
+   "168": {
+    "OffsetX": 220,
+    "OffsetY": 160,
+    "SizeX": 300,
+    "SizeY": 160
+   },
+   "63": {
+    "OffsetX": 20,
+    "OffsetY": 160,
+    "SizeX": 50,
+    "SizeY": 50
+   },
+   "5": {
+    "OffsetX": 57,
+    "OffsetY": 92,
+    "SizeX": 17,
+    "SizeY": 13
+   },
+   "52": {
+    "OffsetX": 30,
+    "OffsetY": 60,
+    "SizeX": 65,
+    "SizeY": 27
+   },
+   "58": {
+    "OffsetX": 20,
+    "OffsetY": 165,
+    "SizeX": 30,
+    "SizeY": 35
+   },
+   "60": {
+    "OffsetX": 10,
+    "OffsetY": 125,
+    "SizeX": 80,
+    "SizeY": 75
+   },
+   "56": {
+    "OffsetX": 25,
+    "OffsetY": 100,
+    "SizeX": 35,
+    "SizeY": 39
+   },
+   "57": {
+    "OffsetX": 24,
+    "OffsetY": 117,
+    "SizeX": 35,
+    "SizeY": 52
+   },
+   "59": {
+    "OffsetX": 0,
+    "OffsetY": 100,
+    "SizeX": 30,
+    "SizeY": 30
+   },
+   "201": {
+    "OffsetX": 35,
+    "OffsetY": 90,
+    "SizeX": 20,
+    "SizeY": 25
+   },
+   "202": {
+    "OffsetX": 54,
+    "OffsetY": 53,
+    "SizeX": 27,
+    "SizeY": 12
+   },
+   "204": {
+    "OffsetX": 38,
+    "OffsetY": 110,
+    "SizeX": 28,
+    "SizeY": 25
+   },
+   "9": {
+    "OffsetX": 87,
+    "OffsetY": 116,
+    "SizeX": 20,
+    "SizeY": 13
+   },
+   "206": {
+    "OffsetX": 50,
+    "OffsetY": 20,
+    "SizeX": 65,
+    "SizeY": 20
+   },
+   "207": {
+    "OffsetX": 70,
+    "OffsetY": 30,
+    "SizeX": 65,
+    "SizeY": 30
+   },
+   "210": {
+    "OffsetX": 60,
+    "OffsetY": 110,
+    "SizeX": 40,
+    "SizeY": 40
+   },
+   "211": {
+    "OffsetX": 31,
+    "OffsetY": 50,
+    "SizeX": 30,
+    "SizeY": 40
+   },
+   "51": {
+    "OffsetX": 27,
+    "OffsetY": 84,
+    "SizeX": 44,
+    "SizeY": 24
+   },
+   "213": {
+    "OffsetX": 66,
+    "OffsetY": 56,
+    "SizeX": 40,
+    "SizeY": 58
+   },
+   "221": {
+    "OffsetX": 35,
+    "OffsetY": 105,
+    "SizeX": 45,
+    "SizeY": 80
+   },
+   "220": {
+    "OffsetX": 35,
+    "OffsetY": 95,
+    "SizeX": 30,
+    "SizeY": 20
+   },
+   "54": {
+    "OffsetX": 30,
+    "OffsetY": 60,
+    "SizeX": 75,
+    "SizeY": 75
+   },
+   "222": {
+    "OffsetX": 40,
+    "OffsetY": 80,
+    "SizeX": 30,
+    "SizeY": 35
+   },
+   "216": {
+    "OffsetX": 20,
+    "OffsetY": 70,
+    "SizeX": 30,
+    "SizeY": 40
+   },
+   "217": {
+    "OffsetX": 40,
+    "OffsetY": 60,
+    "SizeX": 65,
+    "SizeY": 25
+   },
+   "223": {
+    "OffsetX": 40,
+    "OffsetY": 75,
+    "SizeX": 30,
+    "SizeY": 45
+   },
+   "218": {
+    "OffsetX": 40,
+    "OffsetY": 85,
+    "SizeX": 65,
+    "SizeY": 75
+   },
+   "53": {
+    "OffsetX": 52,
+    "OffsetY": 65,
+    "SizeX": 67,
+    "SizeY": 30
+   },
+   "226": {
+    "OffsetX": 40,
+    "OffsetY": 65,
+    "SizeX": 65,
+    "SizeY": 45
+   },
+   "214": {
+    "OffsetX": 40,
+    "OffsetY": 119,
+    "SizeX": 50,
+    "SizeY": 24
+   },
+   "69": {
+    "OffsetX": 50,
+    "OffsetY": 100,
+    "SizeX": 50,
+    "SizeY": 40
+   },
+   "26": {
+    "OffsetX": 67,
+    "OffsetY": 118,
+    "SizeX": 50,
+    "SizeY": 20
+   },
+   "68": {
+    "OffsetX": 35,
+    "OffsetY": 105,
+    "SizeX": 25,
+    "SizeY": 31
+   },
+   "227": {
+    "OffsetX": 40,
+    "OffsetY": 65,
+    "SizeX": 65,
+    "SizeY": 30
+   },
+   "72": {
+    "OffsetX": 34,
+    "OffsetY": 188,
+    "SizeX": 44,
+    "SizeY": 58
+   },
+   "73": {
+    "OffsetX": 13,
+    "OffsetY": 100,
+    "SizeX": 43,
+    "SizeY": 30
+   },
+   "75": {
+    "OffsetX": 21,
+    "OffsetY": 135,
+    "SizeX": 31,
+    "SizeY": 65
+   }
+  },
+  "RectProjectile": {},
+  "RectThrow": {
+   "10": {
+    "OffsetX": 60,
+    "OffsetY": 65,
+    "SizeX": 20,
+    "SizeY": 65
+   },
+   "20": {
+    "OffsetX": 40,
+    "OffsetY": 96,
+    "SizeX": 15,
+    "SizeY": 52
+   },
+   "11": {
+    "OffsetX": 60,
+    "OffsetY": 125,
+    "SizeX": 20,
+    "SizeY": 60
+   }
+  },
+  "RectProximity": {
+   "1": {
+    "OffsetX": 69,
+    "OffsetY": 120,
+    "SizeX": 36,
+    "SizeY": 30
+   },
+   "8": {
+    "OffsetX": 84,
+    "OffsetY": 62,
+    "SizeX": 43,
+    "SizeY": 25
+   },
+   "9": {
+    "OffsetX": 98,
+    "OffsetY": 112,
+    "SizeX": 59,
+    "SizeY": 30
+   },
+   "10": {
+    "OffsetX": 111,
+    "OffsetY": 80,
+    "SizeX": 77,
+    "SizeY": 40
+   },
+   "13": {
+    "OffsetX": 74,
+    "OffsetY": 92,
+    "SizeX": 31,
+    "SizeY": 27
+   },
+   "14": {
+    "OffsetX": 88,
+    "OffsetY": 90,
+    "SizeX": 45,
+    "SizeY": 30
+   },
+   "15": {
+    "OffsetX": 63,
+    "OffsetY": 110,
+    "SizeX": 45,
+    "SizeY": 34
+   },
+   "19": {
+    "OffsetX": 70,
+    "OffsetY": 30,
+    "SizeX": 45,
+    "SizeY": 30
+   },
+   "20": {
+    "OffsetX": 96,
+    "OffsetY": 30,
+    "SizeX": 53,
+    "SizeY": 30
+   },
+   "21": {
+    "OffsetX": 109,
+    "OffsetY": 30,
+    "SizeX": 64,
+    "SizeY": 30
+   },
+   "27": {
+    "OffsetX": 85,
+    "OffsetY": 100,
+    "SizeX": 65,
+    "SizeY": 30
+   },
+   "29": {
+    "OffsetX": 95,
+    "OffsetY": 100,
+    "SizeX": 65,
+    "SizeY": 35
+   },
+   "32": {
+    "OffsetX": 47,
+    "OffsetY": 88,
+    "SizeX": 64,
+    "SizeY": 30
+   },
+   "34": {
+    "OffsetX": 75,
+    "OffsetY": 122,
+    "SizeX": 101,
+    "SizeY": 30
+   },
+   "36": {
+    "OffsetX": 110,
+    "OffsetY": 101,
+    "SizeX": 70,
+    "SizeY": 25
+   },
+   "31": {
+    "OffsetX": 75,
+    "OffsetY": 69,
+    "SizeX": 55,
+    "SizeY": 30
+   },
+   "39": {
+    "OffsetX": 66,
+    "OffsetY": 150,
+    "SizeX": 43,
+    "SizeY": 22
+   },
+   "43": {
+    "OffsetX": 22,
+    "OffsetY": 110,
+    "SizeX": 29,
+    "SizeY": 30
+   },
+   "2": {
+    "OffsetX": 67,
+    "OffsetY": 117,
+    "SizeX": 37,
+    "SizeY": 30
+   },
+   "3": {
+    "OffsetX": 27,
+    "OffsetY": 105,
+    "SizeX": 51,
+    "SizeY": 25
+   },
+   "51": {
+    "OffsetX": 139,
+    "OffsetY": 118,
+    "SizeX": 116,
+    "SizeY": 30
+   },
+   "66": {
+    "OffsetX": 63,
+    "OffsetY": 91,
+    "SizeX": 43,
+    "SizeY": 20
+   },
+   "73": {
+    "OffsetX": 84,
+    "OffsetY": 83,
+    "SizeX": 55,
+    "SizeY": 46
+   },
+   "92": {
+    "OffsetX": 138,
+    "OffsetY": 60,
+    "SizeX": 119,
+    "SizeY": 30
+   },
+   "75": {
+    "OffsetX": 163,
+    "OffsetY": 102,
+    "SizeX": 50,
+    "SizeY": 35
+   },
+   "76": {
+    "OffsetX": 240,
+    "OffsetY": 98,
+    "SizeX": 36,
+    "SizeY": 35
+   },
+   "77": {
+    "OffsetX": 290,
+    "OffsetY": 98,
+    "SizeX": 46,
+    "SizeY": 35
+   },
+   "78": {
+    "OffsetX": 276,
+    "OffsetY": 100,
+    "SizeX": 51,
+    "SizeY": 35
+   },
+   "80": {
+    "OffsetX": 40,
+    "OffsetY": 40,
+    "SizeX": 60,
+    "SizeY": 40
+   },
+   "82": {
+    "OffsetX": -20,
+    "OffsetY": 50,
+    "SizeX": 101,
+    "SizeY": 25
+   },
+   "84": {
+    "OffsetX": 55,
+    "OffsetY": 60,
+    "SizeX": 60,
+    "SizeY": 30
+   },
+   "47": {
+    "OffsetX": 40,
+    "OffsetY": 60,
+    "SizeX": 78,
+    "SizeY": 30
+   },
+   "67": {
+    "OffsetX": 98,
+    "OffsetY": 90,
+    "SizeX": 78,
+    "SizeY": 19
+   },
+   "68": {
+    "OffsetX": 134,
+    "OffsetY": 92,
+    "SizeX": 114,
+    "SizeY": 21
+   },
+   "86": {
+    "OffsetX": 139,
+    "OffsetY": 60,
+    "SizeX": 105,
+    "SizeY": 14
+   },
+   "89": {
+    "OffsetX": 105,
+    "OffsetY": 39,
+    "SizeX": 65,
+    "SizeY": 22
+   },
+   "90": {
+    "OffsetX": 105,
+    "OffsetY": 39,
+    "SizeX": 65,
+    "SizeY": 22
+   },
+   "93": {
+    "OffsetX": 186,
+    "OffsetY": 60,
+    "SizeX": 119,
+    "SizeY": 30
+   },
+   "94": {
+    "OffsetX": 236,
+    "OffsetY": 60,
+    "SizeX": 169,
+    "SizeY": 30
+   },
+   "95": {
+    "OffsetX": 255,
+    "OffsetY": 60,
+    "SizeX": 200,
+    "SizeY": 30
+   },
+   "4": {
+    "OffsetX": 98,
+    "OffsetY": 106,
+    "SizeX": 68,
+    "SizeY": 25
+   }
+  },
+  "RectReflect": {},
+  "RectPush": {
+   "70": {
+    "OffsetX": 0,
+    "OffsetY": 80,
+    "SizeX": 10,
+    "SizeY": 70
+   },
+   "74": {
+    "OffsetX": 0,
+    "OffsetY": 130,
+    "SizeX": 10,
+    "SizeY": 150
+   },
+   "76": {
+    "OffsetX": 0,
+    "OffsetY": 65,
+    "SizeX": 0,
+    "SizeY": 65
+   },
+   "77": {
+    "OffsetX": 0,
+    "OffsetY": 65,
+    "SizeX": 15,
+    "SizeY": 65
+   },
+   "78": {
+    "OffsetX": 0,
+    "OffsetY": 65,
+    "SizeX": 20,
+    "SizeY": 65
+   },
+   "79": {
+    "OffsetX": 0,
+    "OffsetY": 65,
+    "SizeX": 25,
+    "SizeY": 65
+   },
+   "80": {
+    "OffsetX": 0,
+    "OffsetY": 65,
+    "SizeX": 30,
+    "SizeY": 65
+   },
+   "85": {
+    "OffsetX": 0,
+    "OffsetY": 65,
+    "SizeX": 5,
+    "SizeY": 65
+   },
+   "86": {
+    "OffsetX": 0,
+    "OffsetY": 65,
+    "SizeX": 10,
+    "SizeY": 65
+   },
+   "34": {
+    "OffsetX": 0,
+    "OffsetY": 134,
+    "SizeX": 5,
+    "SizeY": 44
+   },
+   "32": {
+    "OffsetX": 0,
+    "OffsetY": 80,
+    "SizeX": 25,
+    "SizeY": 70
+   },
+   "88": {
+    "OffsetX": 0,
+    "OffsetY": 88,
+    "SizeX": 35,
+    "SizeY": 88
+   },
+   "89": {
+    "OffsetX": 0,
+    "OffsetY": 125,
+    "SizeX": 25,
+    "SizeY": 60
+   },
+   "91": {
+    "OffsetX": 0,
+    "OffsetY": 65,
+    "SizeX": 25,
+    "SizeY": 65
+   },
+   "93": {
+    "OffsetX": 0,
+    "OffsetY": 45,
+    "SizeX": 25,
+    "SizeY": 45
+   },
+   "95": {
+    "OffsetX": 0,
+    "OffsetY": 70,
+    "SizeX": 35,
+    "SizeY": 70
+   },
+   "97": {
+    "OffsetX": 0,
+    "OffsetY": 100,
+    "SizeX": 1,
+    "SizeY": 75
+   },
+   "99": {
+    "OffsetX": 0,
+    "OffsetY": 88,
+    "SizeX": 1,
+    "SizeY": 88
+   },
+   "101": {
+    "OffsetX": 62,
+    "OffsetY": 65,
+    "SizeX": 27,
+    "SizeY": 65
+   },
+   "36": {
+    "OffsetX": -21,
+    "OffsetY": 222,
+    "SizeX": 5,
+    "SizeY": 44
+   }
+  },
+  "RectUnique": {},
+  "RectHurtThrow": {
+   "0": {
+    "OffsetX": 0,
+    "OffsetY": 67,
+    "SizeX": 33,
+    "SizeY": 67
+   },
+   "1": {
+    "OffsetX": 0,
+    "OffsetY": 65,
+    "SizeX": 33,
+    "SizeY": 65
+   },
+   "2": {
+    "OffsetX": 0,
+    "OffsetY": 50,
+    "SizeX": 33,
+    "SizeY": 50
+   },
+   "3": {
+    "OffsetX": 0,
+    "OffsetY": 135,
+    "SizeX": 30,
+    "SizeY": 45
+   }
+  },
+  "RectHurt": {
+   "2": {
+    "OffsetX": 0,
+    "OffsetY": 96,
+    "SizeX": 40,
+    "SizeY": 42
+   },
+   "3": {
+    "OffsetX": 0,
+    "OffsetY": 27,
+    "SizeX": 40,
+    "SizeY": 27
+   },
+   "4": {
+    "OffsetX": 0,
+    "OffsetY": 103,
+    "SizeX": 47,
+    "SizeY": 16
+   },
+   "5": {
+    "OffsetX": 0,
+    "OffsetY": 64,
+    "SizeX": 47,
+    "SizeY": 23
+   },
+   "6": {
+    "OffsetX": 0,
+    "OffsetY": 21,
+    "SizeX": 47,
+    "SizeY": 20
+   },
+   "1": {
+    "OffsetX": 0,
+    "OffsetY": 149,
+    "SizeX": 30,
+    "SizeY": 17
+   },
+   "16": {
+    "OffsetX": 0,
+    "OffsetY": 125,
+    "SizeX": 40,
+    "SizeY": 60
+   },
+   "7": {
+    "OffsetX": 0,
+    "OffsetY": 152,
+    "SizeX": 40,
+    "SizeY": 14
+   },
+   "8": {
+    "OffsetX": 0,
+    "OffsetY": 96,
+    "SizeX": 40,
+    "SizeY": 42
+   },
+   "9": {
+    "OffsetX": 0,
+    "OffsetY": 27,
+    "SizeX": 40,
+    "SizeY": 27
+   },
+   "17": {
+    "OffsetX": 15,
+    "OffsetY": 20,
+    "SizeX": 75,
+    "SizeY": 20
+   },
+   "100": {
+    "OffsetX": 74,
+    "OffsetY": 132,
+    "SizeX": 34,
+    "SizeY": 34
+   },
+   "102": {
+    "OffsetX": 65,
+    "OffsetY": 117,
+    "SizeX": 25,
+    "SizeY": 30
+   },
+   "105": {
+    "OffsetX": 50,
+    "OffsetY": 108,
+    "SizeX": 10,
+    "SizeY": 30
+   },
+   "112": {
+    "OffsetX": 62,
+    "OffsetY": 100,
+    "SizeX": 22,
+    "SizeY": 30
+   },
+   "115": {
+    "OffsetX": 75,
+    "OffsetY": 110,
+    "SizeX": 35,
+    "SizeY": 30
+   },
+   "117": {
+    "OffsetX": 83,
+    "OffsetY": 80,
+    "SizeX": 43,
+    "SizeY": 39
+   },
+   "125": {
+    "OffsetX": 80,
+    "OffsetY": 89,
+    "SizeX": 33,
+    "SizeY": 30
+   },
+   "127": {
+    "OffsetX": 62,
+    "OffsetY": 97,
+    "SizeX": 15,
+    "SizeY": 22
+   },
+   "134": {
+    "OffsetX": 67,
+    "OffsetY": 129,
+    "SizeX": 40,
+    "SizeY": 10
+   },
+   "140": {
+    "OffsetX": 82,
+    "OffsetY": 29,
+    "SizeX": 35,
+    "SizeY": 28
+   },
+   "142": {
+    "OffsetX": 63,
+    "OffsetY": 37,
+    "SizeX": 16,
+    "SizeY": 36
+   },
+   "145": {
+    "OffsetX": 0,
+    "OffsetY": 145,
+    "SizeX": 40,
+    "SizeY": 40
+   },
+   "146": {
+    "OffsetX": 0,
+    "OffsetY": 85,
+    "SizeX": 40,
+    "SizeY": 20
+   },
+   "148": {
+    "OffsetX": 0,
+    "OffsetY": 145,
+    "SizeX": 40,
+    "SizeY": 40
+   },
+   "150": {
+    "OffsetX": 0,
+    "OffsetY": 85,
+    "SizeX": 40,
+    "SizeY": 20
+   },
+   "153": {
+    "OffsetX": 0,
+    "OffsetY": 145,
+    "SizeX": 40,
+    "SizeY": 40
+   },
+   "154": {
+    "OffsetX": 0,
+    "OffsetY": 85,
+    "SizeX": 40,
+    "SizeY": 20
+   },
+   "155": {
+    "OffsetX": 18,
+    "OffsetY": 95,
+    "SizeX": 43,
+    "SizeY": 30
+   },
+   "157": {
+    "OffsetX": 0,
+    "OffsetY": 130,
+    "SizeX": 40,
+    "SizeY": 50
+   },
+   "158": {
+    "OffsetX": 0,
+    "OffsetY": 60,
+    "SizeX": 40,
+    "SizeY": 20
+   },
+   "159": {
+    "OffsetX": 60,
+    "OffsetY": 120,
+    "SizeX": 20,
+    "SizeY": 50
+   },
+   "166": {
+    "OffsetX": 0,
+    "OffsetY": 145,
+    "SizeX": 40,
+    "SizeY": 40
+   },
+   "167": {
+    "OffsetX": 0,
+    "OffsetY": 83,
+    "SizeX": 40,
+    "SizeY": 21
+   },
+   "168": {
+    "OffsetX": 70,
+    "OffsetY": 150,
+    "SizeX": 30,
+    "SizeY": 35
+   },
+   "171": {
+    "OffsetX": 0,
+    "OffsetY": 145,
+    "SizeX": 40,
+    "SizeY": 40
+   },
+   "172": {
+    "OffsetX": 0,
+    "OffsetY": 85,
+    "SizeX": 40,
+    "SizeY": 20
+   },
+   "173": {
+    "OffsetX": 72,
+    "OffsetY": 110,
+    "SizeX": 32,
+    "SizeY": 25
+   },
+   "177": {
+    "OffsetX": 50,
+    "OffsetY": 69,
+    "SizeX": 10,
+    "SizeY": 69
+   },
+   "178": {
+    "OffsetX": 0,
+    "OffsetY": 94,
+    "SizeX": 40,
+    "SizeY": 40
+   },
+   "144": {
+    "OffsetX": 35,
+    "OffsetY": 125,
+    "SizeX": 30,
+    "SizeY": 25
+   },
+   "151": {
+    "OffsetX": 40,
+    "OffsetY": 135,
+    "SizeX": 30,
+    "SizeY": 20
+   },
+   "195": {
+    "OffsetX": 20,
+    "OffsetY": 50,
+    "SizeX": 85,
+    "SizeY": 50
+   },
+   "22": {
+    "OffsetX": 0,
+    "OffsetY": 50,
+    "SizeX": 40,
+    "SizeY": 50
+   },
+   "103": {
+    "OffsetX": 70,
+    "OffsetY": 117,
+    "SizeX": 30,
+    "SizeY": 30
+   },
+   "106": {
+    "OffsetX": 50,
+    "OffsetY": 69,
+    "SizeX": 10,
+    "SizeY": 69
+   },
+   "188": {
+    "OffsetX": 60,
+    "OffsetY": 70,
+    "SizeX": 20,
+    "SizeY": 70
+   },
+   "141": {
+    "OffsetX": 90,
+    "OffsetY": 79,
+    "SizeX": 20,
+    "SizeY": 30
+   },
+   "113": {
+    "OffsetX": 50,
+    "OffsetY": 35,
+    "SizeX": 10,
+    "SizeY": 35
+   },
+   "10": {
+    "OffsetX": 0,
+    "OffsetY": 103,
+    "SizeX": 47,
+    "SizeY": 16
+   },
+   "11": {
+    "OffsetX": 0,
+    "OffsetY": 64,
+    "SizeX": 47,
+    "SizeY": 23
+   },
+   "12": {
+    "OffsetX": 0,
+    "OffsetY": 21,
+    "SizeX": 47,
+    "SizeY": 20
+   },
+   "104": {
+    "OffsetX": 50,
+    "OffsetY": 35,
+    "SizeX": 10,
+    "SizeY": 35
+   },
+   "128": {
+    "OffsetX": 67,
+    "OffsetY": 97,
+    "SizeX": 20,
+    "SizeY": 22
+   },
+   "118": {
+    "OffsetX": 80,
+    "OffsetY": 60,
+    "SizeX": 10,
+    "SizeY": 59
+   },
+   "131": {
+    "OffsetX": 54,
+    "OffsetY": 39,
+    "SizeX": 7,
+    "SizeY": 38
+   },
+   "138": {
+    "OffsetX": 82,
+    "OffsetY": 30,
+    "SizeX": 35,
+    "SizeY": 29
+   },
+   "143": {
+    "OffsetX": 77,
+    "OffsetY": 37,
+    "SizeX": 30,
+    "SizeY": 36
+   },
+   "110": {
+    "OffsetX": 23,
+    "OffsetY": 163,
+    "SizeX": 18,
+    "SizeY": 27
+   },
+   "136": {
+    "OffsetX": 62,
+    "OffsetY": 60,
+    "SizeX": 15,
+    "SizeY": 59
+   },
+   "80": {
+    "OffsetX": 54,
+    "OffsetY": 69,
+    "SizeX": 14,
+    "SizeY": 69
+   },
+   "191": {
+    "OffsetX": 0,
+    "OffsetY": 27,
+    "SizeX": 40,
+    "SizeY": 18
+   },
+   "196": {
+    "OffsetX": 70,
+    "OffsetY": 31,
+    "SizeX": 23,
+    "SizeY": 30
+   },
+   "197": {
+    "OffsetX": -59,
+    "OffsetY": 44,
+    "SizeX": 12,
+    "SizeY": 43
+   },
+   "200": {
+    "OffsetX": 53,
+    "OffsetY": 69,
+    "SizeX": 13,
+    "SizeY": 69
+   },
+   "202": {
+    "OffsetX": 20,
+    "OffsetY": 35,
+    "SizeX": 80,
+    "SizeY": 35
+   },
+   "203": {
+    "OffsetX": 25,
+    "OffsetY": 35,
+    "SizeX": 90,
+    "SizeY": 35
+   },
+   "204": {
+    "OffsetX": 0,
+    "OffsetY": 110,
+    "SizeX": 40,
+    "SizeY": 75
+   },
+   "206": {
+    "OffsetX": 40,
+    "OffsetY": 105,
+    "SizeX": 40,
+    "SizeY": 60
+   },
+   "207": {
+    "OffsetX": -30,
+    "OffsetY": 50,
+    "SizeX": 40,
+    "SizeY": 25
+   },
+   "122": {
+    "OffsetX": 0,
+    "OffsetY": 151,
+    "SizeX": 40,
+    "SizeY": 17
+   },
+   "114": {
+    "OffsetX": 98,
+    "OffsetY": 60,
+    "SizeX": 38,
+    "SizeY": 29
+   },
+   "211": {
+    "OffsetX": 0,
+    "OffsetY": 145,
+    "SizeX": 40,
+    "SizeY": 40
+   },
+   "212": {
+    "OffsetX": 0,
+    "OffsetY": 85,
+    "SizeX": 40,
+    "SizeY": 20
+   },
+   "215": {
+    "OffsetX": 67,
+    "OffsetY": 96,
+    "SizeX": 50,
+    "SizeY": 42
+   },
+   "217": {
+    "OffsetX": 40,
+    "OffsetY": 105,
+    "SizeX": 30,
+    "SizeY": 35
+   },
+   "218": {
+    "OffsetX": 50,
+    "OffsetY": 100,
+    "SizeX": 60,
+    "SizeY": 50
+   },
+   "220": {
+    "OffsetX": 60,
+    "OffsetY": 42,
+    "SizeX": 40,
+    "SizeY": 42
+   },
+   "190": {
+    "OffsetX": 0,
+    "OffsetY": 135,
+    "SizeX": 40,
+    "SizeY": 70
+   },
+   "192": {
+    "OffsetX": 50,
+    "OffsetY": 55,
+    "SizeX": 50,
+    "SizeY": 45
+   },
+   "116": {
+    "OffsetX": -14,
+    "OffsetY": 27,
+    "SizeX": 26,
+    "SizeY": 27
+   },
+   "193": {
+    "OffsetX": 48,
+    "OffsetY": 51,
+    "SizeX": 45,
+    "SizeY": 51
+   },
+   "221": {
+    "OffsetX": 48,
+    "OffsetY": 68,
+    "SizeX": 45,
+    "SizeY": 34
+   },
+   "129": {
+    "OffsetX": 73,
+    "OffsetY": 97,
+    "SizeX": 27,
+    "SizeY": 22
+   },
+   "132": {
+    "OffsetX": 62,
+    "OffsetY": 38,
+    "SizeX": 15,
+    "SizeY": 37
+   },
+   "130": {
+    "OffsetX": 67,
+    "OffsetY": 97,
+    "SizeX": 20,
+    "SizeY": 22
+   },
+   "201": {
+    "OffsetX": 0,
+    "OffsetY": 49,
+    "SizeX": 47,
+    "SizeY": 48
+   },
+   "198": {
+    "OffsetX": 0,
+    "OffsetY": 130,
+    "SizeX": 47,
+    "SizeY": 11
+   },
+   "199": {
+    "OffsetX": 20,
+    "OffsetY": 121,
+    "SizeX": 85,
+    "SizeY": 20
+   }
+  },
+  "RectOther": {
+   "4": {
+    "OffsetX": 20,
+    "OffsetY": 70,
+    "SizeX": 51,
+    "SizeY": 70
+   },
+   "6": {
+    "OffsetX": 0,
+    "OffsetY": 10,
+    "SizeX": 26,
+    "SizeY": 11
+   },
+   "13": {
+    "OffsetX": 71,
+    "OffsetY": 85,
+    "SizeX": 45,
+    "SizeY": 84
+   },
+   "15": {
+    "OffsetX": -10,
+    "OffsetY": 150,
+    "SizeX": 26,
+    "SizeY": 11
+   }
+  },
+  "RectGimmick": {
+   "1": {
+    "OffsetX": 60,
+    "OffsetY": 65,
+    "SizeX": 50,
+    "SizeY": 65
+   }
+  },
+  "RectCamera": {},
+  "RectParts": {},
+  "RectCommon": {}
+ },
+ "person1": {
+  "RectStrike": {
+   "1": {
+    "OffsetX": 70,
+    "OffsetY": 125,
+    "SizeX": 31,
+    "SizeY": 12
+   },
+   "2": {
+    "OffsetX": 63,
+    "OffsetY": 121,
+    "SizeX": 29,
+    "SizeY": 11
+   },
+   "3": {
+    "OffsetX": 56,
+    "OffsetY": 127,
+    "SizeX": 25,
+    "SizeY": 27
+   },
+   "6": {
+    "OffsetX": 108,
+    "OffsetY": 58,
+    "SizeX": 18,
+    "SizeY": 7
+   },
+   "9": {
+    "OffsetX": 70,
+    "OffsetY": 106,
+    "SizeX": 34,
+    "SizeY": 13
+   },
+   "10": {
+    "OffsetX": 40,
+    "OffsetY": 125,
+    "SizeX": 25,
+    "SizeY": 26
+   },
+   "48": {
+    "OffsetX": 67,
+    "OffsetY": 148,
+    "SizeX": 37,
+    "SizeY": 20
+   },
+   "49": {
+    "OffsetX": 41,
+    "OffsetY": 112,
+    "SizeX": 22,
+    "SizeY": 22
+   },
+   "14": {
+    "OffsetX": 72,
+    "OffsetY": 94,
+    "SizeX": 39,
+    "SizeY": 15
+   },
+   "17": {
+    "OffsetX": 67,
+    "OffsetY": 125,
+    "SizeX": 21,
+    "SizeY": 26
+   },
+   "18": {
+    "OffsetX": 70,
+    "OffsetY": 141,
+    "SizeX": 10,
+    "SizeY": 34
+   },
+   "21": {
+    "OffsetX": 69,
+    "OffsetY": 25,
+    "SizeX": 36,
+    "SizeY": 15
+   },
+   "22": {
+    "OffsetX": 75,
+    "OffsetY": 44,
+    "SizeX": 31,
+    "SizeY": 9
+   },
+   "24": {
+    "OffsetX": 77,
+    "OffsetY": 44,
+    "SizeX": 44,
+    "SizeY": 20
+   },
+   "26": {
+    "OffsetX": 63,
+    "OffsetY": 111,
+    "SizeX": 38,
+    "SizeY": 20
+   },
+   "28": {
+    "OffsetX": 54,
+    "OffsetY": 160,
+    "SizeX": 20,
+    "SizeY": 20
+   },
+   "29": {
+    "OffsetX": 62,
+    "OffsetY": 161,
+    "SizeX": 23,
+    "SizeY": 28
+   },
+   "31": {
+    "OffsetX": 68,
+    "OffsetY": 68,
+    "SizeX": 24,
+    "SizeY": 23
+   },
+   "33": {
+    "OffsetX": 20,
+    "OffsetY": 90,
+    "SizeX": 35,
+    "SizeY": 23
+   },
+   "35": {
+    "OffsetX": 39,
+    "OffsetY": 101,
+    "SizeX": 70,
+    "SizeY": 15
+   },
+   "37": {
+    "OffsetX": 83,
+    "OffsetY": 69,
+    "SizeX": 30,
+    "SizeY": 27
+   },
+   "40": {
+    "OffsetX": 68,
+    "OffsetY": 109,
+    "SizeX": 31,
+    "SizeY": 25
+   },
+   "41": {
+    "OffsetX": 72,
+    "OffsetY": 59,
+    "SizeX": 35,
+    "SizeY": 30
+   },
+   "43": {
+    "OffsetX": 59,
+    "OffsetY": 105,
+    "SizeX": 29,
+    "SizeY": 25
+   },
+   "44": {
+    "OffsetX": 58,
+    "OffsetY": 93,
+    "SizeX": 30,
+    "SizeY": 25
+   },
+   "72": {
+    "OffsetX": 49,
+    "OffsetY": 78,
+    "SizeX": 22,
+    "SizeY": 39
+   },
+   "74": {
+    "OffsetX": 31,
+    "OffsetY": 163,
+    "SizeX": 25,
+    "SizeY": 44
+   },
+   "75": {
+    "OffsetX": 27,
+    "OffsetY": 178,
+    "SizeX": 22,
+    "SizeY": 60
+   },
+   "32": {
+    "OffsetX": 45,
+    "OffsetY": 41,
+    "SizeX": 25,
+    "SizeY": 23
+   },
+   "85": {
+    "OffsetX": 55,
+    "OffsetY": 115,
+    "SizeX": 30,
+    "SizeY": 19
+   },
+   "87": {
+    "OffsetX": 68,
+    "OffsetY": 112,
+    "SizeX": 40,
+    "SizeY": 19
+   },
+   "90": {
+    "OffsetX": 68,
+    "OffsetY": 110,
+    "SizeX": 31,
+    "SizeY": 30
+   },
+   "107": {
+    "OffsetX": 40,
+    "OffsetY": 99,
+    "SizeX": 20,
+    "SizeY": 33
+   },
+   "36": {
+    "OffsetX": -15,
+    "OffsetY": 90,
+    "SizeX": 27,
+    "SizeY": 19
+   },
+   "34": {
+    "OffsetX": 5,
+    "OffsetY": 90,
+    "SizeX": 20,
+    "SizeY": 23
+   },
+   "60": {
+    "OffsetX": 81,
+    "OffsetY": 65,
+    "SizeX": 35,
+    "SizeY": 68
+   },
+   "126": {
+    "OffsetX": 63,
+    "OffsetY": 88,
+    "SizeX": 28,
+    "SizeY": 64
+   },
+   "118": {
+    "OffsetX": 63,
+    "OffsetY": 117,
+    "SizeX": 43,
+    "SizeY": 42
+   },
+   "80": {
+    "OffsetX": 47,
+    "OffsetY": 74,
+    "SizeX": 27,
+    "SizeY": 45
+   },
+   "81": {
+    "OffsetX": 49,
+    "OffsetY": 107,
+    "SizeX": 25,
+    "SizeY": 45
+   },
+   "7": {
+    "OffsetX": 50,
+    "OffsetY": 79,
+    "SizeX": 14,
+    "SizeY": 11
+   },
+   "46": {
+    "OffsetX": 54,
+    "OffsetY": 120,
+    "SizeX": 30,
+    "SizeY": 22
+   },
+   "30": {
+    "OffsetX": 70,
+    "OffsetY": 194,
+    "SizeX": 31,
+    "SizeY": 21
+   },
+   "61": {
+    "OffsetX": 59,
+    "OffsetY": 115,
+    "SizeX": 35,
+    "SizeY": 26
+   },
+   "167": {
+    "OffsetX": 220,
+    "OffsetY": 160,
+    "SizeX": 300,
+    "SizeY": 160
+   },
+   "19": {
+    "OffsetX": 69,
+    "OffsetY": 173,
+    "SizeX": 7,
+    "SizeY": 31
+   },
+   "4": {
+    "OffsetX": 65,
+    "OffsetY": 116,
+    "SizeX": 26,
+    "SizeY": 17
+   },
+   "25": {
+    "OffsetX": 69,
+    "OffsetY": 49,
+    "SizeX": 36,
+    "SizeY": 23
+   },
+   "51": {
+    "OffsetX": 56,
+    "OffsetY": 125,
+    "SizeX": 30,
+    "SizeY": 15
+   },
+   "52": {
+    "OffsetX": 56,
+    "OffsetY": 127,
+    "SizeX": 25,
+    "SizeY": 19
+   },
+   "53": {
+    "OffsetX": 65,
+    "OffsetY": 119,
+    "SizeX": 26,
+    "SizeY": 14
+   },
+   "68": {
+    "OffsetX": 68,
+    "OffsetY": 118,
+    "SizeX": 31,
+    "SizeY": 18
+   },
+   "16": {
+    "OffsetX": 80,
+    "OffsetY": 96,
+    "SizeX": 44,
+    "SizeY": 13
+   },
+   "91": {
+    "OffsetX": 64,
+    "OffsetY": 68,
+    "SizeX": 28,
+    "SizeY": 57
+   },
+   "96": {
+    "OffsetX": 56,
+    "OffsetY": 105,
+    "SizeX": 22,
+    "SizeY": 22
+   },
+   "98": {
+    "OffsetX": 56,
+    "OffsetY": 118,
+    "SizeX": 26,
+    "SizeY": 37
+   },
+   "38": {
+    "OffsetX": 41,
+    "OffsetY": 85,
+    "SizeX": 12,
+    "SizeY": 14
+   },
+   "108": {
+    "OffsetX": 10,
+    "OffsetY": 169,
+    "SizeX": 24,
+    "SizeY": 43
+   },
+   "109": {
+    "OffsetX": 53,
+    "OffsetY": 139,
+    "SizeX": 21,
+    "SizeY": 31
+   },
+   "110": {
+    "OffsetX": 55,
+    "OffsetY": 106,
+    "SizeX": 46,
+    "SizeY": 22
+   },
+   "111": {
+    "OffsetX": 70,
+    "OffsetY": 44,
+    "SizeX": 41,
+    "SizeY": 22
+   },
+   "112": {
+    "OffsetX": 72,
+    "OffsetY": 21,
+    "SizeX": 40,
+    "SizeY": 20
+   },
+   "120": {
+    "OffsetX": 66,
+    "OffsetY": 89,
+    "SizeX": 35,
+    "SizeY": 25
+   },
+   "122": {
+    "OffsetX": 66,
+    "OffsetY": 93,
+    "SizeX": 37,
+    "SizeY": 42
+   },
+   "89": {
+    "OffsetX": 58,
+    "OffsetY": 123,
+    "SizeX": 30,
+    "SizeY": 27
+   },
+   "104": {
+    "OffsetX": 71,
+    "OffsetY": 71,
+    "SizeX": 30,
+    "SizeY": 28
+   },
+   "105": {
+    "OffsetX": 74,
+    "OffsetY": 105,
+    "SizeX": 36,
+    "SizeY": 25
+   },
+   "56": {
+    "OffsetX": 58,
+    "OffsetY": 89,
+    "SizeX": 28,
+    "SizeY": 20
+   },
+   "99": {
+    "OffsetX": 52,
+    "OffsetY": 140,
+    "SizeX": 26,
+    "SizeY": 65
+   },
+   "82": {
+    "OffsetX": 47,
+    "OffsetY": 163,
+    "SizeX": 45,
+    "SizeY": 31
+   },
+   "83": {
+    "OffsetX": 65,
+    "OffsetY": 137,
+    "SizeX": 37,
+    "SizeY": 58
+   },
+   "102": {
+    "OffsetX": 66,
+    "OffsetY": 122,
+    "SizeX": 35,
+    "SizeY": 26
+   },
+   "103": {
+    "OffsetX": 70,
+    "OffsetY": 122,
+    "SizeX": 39,
+    "SizeY": 26
+   },
+   "106": {
+    "OffsetX": 52,
+    "OffsetY": 125,
+    "SizeX": 22,
+    "SizeY": 40
+   },
+   "5": {
+    "OffsetX": 61,
+    "OffsetY": 107,
+    "SizeX": 24,
+    "SizeY": 18
+   },
+   "55": {
+    "OffsetX": 32,
+    "OffsetY": 116,
+    "SizeX": 31,
+    "SizeY": 22
+   },
+   "57": {
+    "OffsetX": 58,
+    "OffsetY": 114,
+    "SizeX": 31,
+    "SizeY": 37
+   },
+   "78": {
+    "OffsetX": 49,
+    "OffsetY": 111,
+    "SizeX": 25,
+    "SizeY": 45
+   },
+   "73": {
+    "OffsetX": 49,
+    "OffsetY": 86,
+    "SizeX": 22,
+    "SizeY": 48
+   },
+   "23": {
+    "OffsetX": 76,
+    "OffsetY": 44,
+    "SizeX": 32,
+    "SizeY": 9
+   },
+   "127": {
+    "OffsetX": 72,
+    "OffsetY": 105,
+    "SizeX": 37,
+    "SizeY": 80
+   },
+   "64": {
+    "OffsetX": 81,
+    "OffsetY": 79,
+    "SizeX": 36,
+    "SizeY": 60
+   },
+   "8": {
+    "OffsetX": 77,
+    "OffsetY": 70,
+    "SizeX": 13,
+    "SizeY": 11
+   },
+   "86": {
+    "OffsetX": -36,
+    "OffsetY": 14,
+    "SizeX": 39,
+    "SizeY": 46
+   },
+   "88": {
+    "OffsetX": -38,
+    "OffsetY": 0,
+    "SizeX": 43,
+    "SizeY": 30
+   },
+   "92": {
+    "OffsetX": -23,
+    "OffsetY": -23,
+    "SizeX": 30,
+    "SizeY": 50
+   },
+   "93": {
+    "OffsetX": 2,
+    "OffsetY": -10,
+    "SizeX": 55,
+    "SizeY": 63
+   },
+   "76": {
+    "OffsetX": 54,
+    "OffsetY": 78,
+    "SizeX": 25,
+    "SizeY": 39
+   },
+   "77": {
+    "OffsetX": 58,
+    "OffsetY": 86,
+    "SizeX": 27,
+    "SizeY": 48
+   },
+   "11": {
+    "OffsetX": 43,
+    "OffsetY": 125,
+    "SizeX": 25,
+    "SizeY": 26
+   },
+   "27": {
+    "OffsetX": 54,
+    "OffsetY": 161,
+    "SizeX": 15,
+    "SizeY": 28
+   }
+  },
+  "RectProjectile": {
+   "15": {
+    "OffsetX": -9,
+    "OffsetY": -10,
+    "SizeX": 12,
+    "SizeY": 21
+   },
+   "14": {
+    "OffsetX": -23,
+    "OffsetY": -10,
+    "SizeX": 38,
+    "SizeY": 21
+   },
+   "31": {
+    "OffsetX": -34,
+    "OffsetY": -14,
+    "SizeX": 48,
+    "SizeY": 23
+   },
+   "30": {
+    "OffsetX": -9,
+    "OffsetY": -14,
+    "SizeX": 23,
+    "SizeY": 23
+   },
+   "16": {
+    "OffsetX": -6,
+    "OffsetY": 0,
+    "SizeX": 21,
+    "SizeY": 35
+   },
+   "37": {
+    "OffsetX": -49,
+    "OffsetY": 0,
+    "SizeX": 58,
+    "SizeY": 34
+   },
+   "33": {
+    "OffsetX": -34,
+    "OffsetY": -6,
+    "SizeX": 48,
+    "SizeY": 25
+   },
+   "17": {
+    "OffsetX": -20,
+    "OffsetY": 5,
+    "SizeX": 35,
+    "SizeY": 36
+   },
+   "18": {
+    "OffsetX": -7,
+    "OffsetY": 5,
+    "SizeX": 22,
+    "SizeY": 36
+   },
+   "32": {
+    "OffsetX": -9,
+    "OffsetY": -6,
+    "SizeX": 23,
+    "SizeY": 25
+   },
+   "38": {
+    "OffsetX": -76,
+    "OffsetY": 0,
+    "SizeX": 85,
+    "SizeY": 34
+   },
+   "34": {
+    "OffsetX": -9,
+    "OffsetY": 7,
+    "SizeX": 23,
+    "SizeY": 38
+   },
+   "35": {
+    "OffsetX": -34,
+    "OffsetY": 7,
+    "SizeX": 48,
+    "SizeY": 38
+   },
+   "26": {
+    "OffsetX": -20,
+    "OffsetY": 39,
+    "SizeX": 35,
+    "SizeY": 13
+   },
+   "27": {
+    "OffsetX": -6,
+    "OffsetY": 39,
+    "SizeX": 21,
+    "SizeY": 13
+   },
+   "40": {
+    "OffsetX": -9,
+    "OffsetY": 17,
+    "SizeX": 23,
+    "SizeY": 8
+   },
+   "41": {
+    "OffsetX": -34,
+    "OffsetY": 17,
+    "SizeX": 48,
+    "SizeY": 8
+   }
+  },
+  "RectThrow": {
+   "10": {
+    "OffsetX": 60,
+    "OffsetY": 65,
+    "SizeX": 20,
+    "SizeY": 65
+   }
+  },
+  "RectProximity": {
+   "1": {
+    "OffsetX": 31,
+    "OffsetY": 123,
+    "SizeX": 70,
+    "SizeY": 30
+   },
+   "8": {
+    "OffsetX": 85,
+    "OffsetY": 60,
+    "SizeX": 51,
+    "SizeY": 30
+   },
+   "9": {
+    "OffsetX": 96,
+    "OffsetY": 112,
+    "SizeX": 58,
+    "SizeY": 30
+   },
+   "10": {
+    "OffsetX": 102,
+    "OffsetY": 126,
+    "SizeX": 64,
+    "SizeY": 30
+   },
+   "11": {
+    "OffsetX": 93,
+    "OffsetY": 130,
+    "SizeX": 56,
+    "SizeY": 30
+   },
+   "13": {
+    "OffsetX": 73,
+    "OffsetY": 90,
+    "SizeX": 38,
+    "SizeY": 30
+   },
+   "14": {
+    "OffsetX": 84,
+    "OffsetY": 90,
+    "SizeX": 40,
+    "SizeY": 30
+   },
+   "15": {
+    "OffsetX": 49,
+    "OffsetY": 121,
+    "SizeX": 40,
+    "SizeY": 30
+   },
+   "19": {
+    "OffsetX": 71,
+    "OffsetY": 30,
+    "SizeX": 35,
+    "SizeY": 30
+   },
+   "20": {
+    "OffsetX": 73,
+    "OffsetY": 30,
+    "SizeX": 75,
+    "SizeY": 30
+   },
+   "22": {
+    "OffsetX": 55,
+    "OffsetY": 30,
+    "SizeX": 66,
+    "SizeY": 30
+   },
+   "27": {
+    "OffsetX": 89,
+    "OffsetY": 120,
+    "SizeX": 64,
+    "SizeY": 30
+   },
+   "29": {
+    "OffsetX": 95,
+    "OffsetY": 135,
+    "SizeX": 64,
+    "SizeY": 35
+   },
+   "30": {
+    "OffsetX": 102,
+    "OffsetY": 170,
+    "SizeX": 64,
+    "SizeY": 43
+   },
+   "32": {
+    "OffsetX": 47,
+    "OffsetY": 88,
+    "SizeX": 64,
+    "SizeY": 30
+   },
+   "34": {
+    "OffsetX": 75,
+    "OffsetY": 122,
+    "SizeX": 101,
+    "SizeY": 30
+   },
+   "36": {
+    "OffsetX": 116,
+    "OffsetY": 90,
+    "SizeX": 64,
+    "SizeY": 30
+   },
+   "31": {
+    "OffsetX": 107,
+    "OffsetY": 69,
+    "SizeX": 64,
+    "SizeY": 30
+   },
+   "39": {
+    "OffsetX": 88,
+    "OffsetY": 113,
+    "SizeX": 49,
+    "SizeY": 30
+   },
+   "41": {
+    "OffsetX": 109,
+    "OffsetY": 90,
+    "SizeX": 71,
+    "SizeY": 30
+   },
+   "43": {
+    "OffsetX": 44,
+    "OffsetY": 120,
+    "SizeX": 62,
+    "SizeY": 30
+   },
+   "2": {
+    "OffsetX": 70,
+    "OffsetY": 113,
+    "SizeX": 38,
+    "SizeY": 30
+   },
+   "3": {
+    "OffsetX": 104,
+    "OffsetY": 117,
+    "SizeX": 64,
+    "SizeY": 30
+   },
+   "50": {
+    "OffsetX": 79,
+    "OffsetY": 70,
+    "SizeX": 59,
+    "SizeY": 46
+   },
+   "51": {
+    "OffsetX": 135,
+    "OffsetY": 116,
+    "SizeX": 109,
+    "SizeY": 30
+   },
+   "62": {
+    "OffsetX": 210,
+    "OffsetY": 119,
+    "SizeX": 122,
+    "SizeY": 30
+   },
+   "64": {
+    "OffsetX": 136,
+    "OffsetY": 114,
+    "SizeX": 83,
+    "SizeY": 43
+   },
+   "58": {
+    "OffsetX": 13,
+    "OffsetY": -2,
+    "SizeX": 35,
+    "SizeY": 30
+   },
+   "71": {
+    "OffsetX": 263,
+    "OffsetY": 101,
+    "SizeX": 98,
+    "SizeY": 30
+   },
+   "5": {
+    "OffsetX": 104,
+    "OffsetY": 113,
+    "SizeX": 64,
+    "SizeY": 30
+   },
+   "70": {
+    "OffsetX": 66,
+    "OffsetY": 98,
+    "SizeX": 50,
+    "SizeY": 24
+   },
+   "63": {
+    "OffsetX": 71,
+    "OffsetY": 114,
+    "SizeX": 50,
+    "SizeY": 43
+   },
+   "65": {
+    "OffsetX": 110,
+    "OffsetY": 114,
+    "SizeX": 141,
+    "SizeY": 43
+   },
+   "66": {
+    "OffsetX": 120,
+    "OffsetY": 114,
+    "SizeX": 71,
+    "SizeY": 43
+   },
+   "67": {
+    "OffsetX": 92,
+    "OffsetY": 47,
+    "SizeX": 68,
+    "SizeY": 23
+   },
+   "69": {
+    "OffsetX": 24,
+    "OffsetY": -2,
+    "SizeX": 46,
+    "SizeY": 30
+   },
+   "21": {
+    "OffsetX": 106,
+    "OffsetY": 126,
+    "SizeX": 70,
+    "SizeY": 30
+   }
+  },
+  "RectReflect": {},
+  "RectPush": {
+   "41": {
+    "OffsetX": -22,
+    "OffsetY": -3,
+    "SizeX": 33,
+    "SizeY": 27
+   },
+   "52": {
+    "OffsetX": -46,
+    "OffsetY": 1,
+    "SizeX": 55,
+    "SizeY": 25
+   },
+   "45": {
+    "OffsetX": 0,
+    "OffsetY": 82,
+    "SizeX": 35,
+    "SizeY": 82
+   },
+   "56": {
+    "OffsetX": -3,
+    "OffsetY": 96,
+    "SizeX": 29,
+    "SizeY": 96
+   },
+   "51": {
+    "OffsetX": -51,
+    "OffsetY": -3,
+    "SizeX": 64,
+    "SizeY": 27
+   },
+   "38": {
+    "OffsetX": 0,
+    "OffsetY": 109,
+    "SizeX": 25,
+    "SizeY": 44
+   },
+   "46": {
+    "OffsetX": 0,
+    "OffsetY": 154,
+    "SizeX": 35,
+    "SizeY": 48
+   },
+   "50": {
+    "OffsetX": 12,
+    "OffsetY": 65,
+    "SizeX": 42,
+    "SizeY": 65
+   },
+   "54": {
+    "OffsetX": 47,
+    "OffsetY": 65,
+    "SizeX": 12,
+    "SizeY": 65
+   },
+   "43": {
+    "OffsetX": 40,
+    "OffsetY": 65,
+    "SizeX": 7,
+    "SizeY": 65
+   },
+   "44": {
+    "OffsetX": -2,
+    "OffsetY": 136,
+    "SizeX": 32,
+    "SizeY": 56
+   },
+   "32": {
+    "OffsetX": 0,
+    "OffsetY": 80,
+    "SizeX": 25,
+    "SizeY": 70
+   },
+   "47": {
+    "OffsetX": 0,
+    "OffsetY": 96,
+    "SizeX": 35,
+    "SizeY": 83
+   },
+   "58": {
+    "OffsetX": 19,
+    "OffsetY": 65,
+    "SizeX": 53,
+    "SizeY": 65
+   },
+   "34": {
+    "OffsetX": -19,
+    "OffsetY": 96,
+    "SizeX": 13,
+    "SizeY": 96
+   },
+   "35": {
+    "OffsetX": -20,
+    "OffsetY": 69,
+    "SizeX": 15,
+    "SizeY": 69
+   }
+  },
+  "RectUnique": {},
+  "RectHurtThrow": {
+   "0": {
+    "OffsetX": 0,
+    "OffsetY": 67,
+    "SizeX": 33,
+    "SizeY": 67
+   },
+   "1": {
+    "OffsetX": 0,
+    "OffsetY": 65,
+    "SizeX": 33,
+    "SizeY": 65
+   },
+   "2": {
+    "OffsetX": 0,
+    "OffsetY": 50,
+    "SizeX": 33,
+    "SizeY": 50
+   },
+   "3": {
+    "OffsetX": 0,
+    "OffsetY": 135,
+    "SizeX": 30,
+    "SizeY": 45
+   },
+   "4": {
+    "OffsetX": 0,
+    "OffsetY": 114,
+    "SizeX": 30,
+    "SizeY": 45
+   },
+   "5": {
+    "OffsetX": 0,
+    "OffsetY": 77,
+    "SizeX": 30,
+    "SizeY": 45
+   },
+   "40": {
+    "OffsetX": 8,
+    "OffsetY": 50,
+    "SizeX": 41,
+    "SizeY": 50
+   }
+  },
+  "RectHurt": {
+   "2": {
+    "OffsetX": 0,
+    "OffsetY": 96,
+    "SizeX": 40,
+    "SizeY": 42
+   },
+   "3": {
+    "OffsetX": 0,
+    "OffsetY": 27,
+    "SizeX": 40,
+    "SizeY": 27
+   },
+   "4": {
+    "OffsetX": 0,
+    "OffsetY": 103,
+    "SizeX": 47,
+    "SizeY": 16
+   },
+   "5": {
+    "OffsetX": 0,
+    "OffsetY": 64,
+    "SizeX": 47,
+    "SizeY": 23
+   },
+   "6": {
+    "OffsetX": 0,
+    "OffsetY": 21,
+    "SizeX": 47,
+    "SizeY": 20
+   },
+   "1": {
+    "OffsetX": 0,
+    "OffsetY": 149,
+    "SizeX": 30,
+    "SizeY": 17
+   },
+   "16": {
+    "OffsetX": 0,
+    "OffsetY": 125,
+    "SizeX": 40,
+    "SizeY": 60
+   },
+   "7": {
+    "OffsetX": 0,
+    "OffsetY": 152,
+    "SizeX": 40,
+    "SizeY": 14
+   },
+   "8": {
+    "OffsetX": 0,
+    "OffsetY": 96,
+    "SizeX": 40,
+    "SizeY": 42
+   },
+   "9": {
+    "OffsetX": 0,
+    "OffsetY": 27,
+    "SizeX": 40,
+    "SizeY": 27
+   },
+   "17": {
+    "OffsetX": 15,
+    "OffsetY": 20,
+    "SizeX": 75,
+    "SizeY": 20
+   },
+   "18": {
+    "OffsetX": 0,
+    "OffsetY": 112,
+    "SizeX": 40,
+    "SizeY": 61
+   },
+   "100": {
+    "OffsetX": 65,
+    "OffsetY": 132,
+    "SizeX": 25,
+    "SizeY": 34
+   },
+   "105": {
+    "OffsetX": 56,
+    "OffsetY": 131,
+    "SizeX": 16,
+    "SizeY": 35
+   },
+   "112": {
+    "OffsetX": 67,
+    "OffsetY": 70,
+    "SizeX": 26,
+    "SizeY": 30
+   },
+   "115": {
+    "OffsetX": 73,
+    "OffsetY": 115,
+    "SizeX": 33,
+    "SizeY": 25
+   },
+   "119": {
+    "OffsetX": 52,
+    "OffsetY": 96,
+    "SizeX": 12,
+    "SizeY": 42
+   },
+   "124": {
+    "OffsetX": 60,
+    "OffsetY": 133,
+    "SizeX": 24,
+    "SizeY": 18
+   },
+   "127": {
+    "OffsetX": 84,
+    "OffsetY": 89,
+    "SizeX": 38,
+    "SizeY": 30
+   },
+   "130": {
+    "OffsetX": 70,
+    "OffsetY": 97,
+    "SizeX": 40,
+    "SizeY": 22
+   },
+   "135": {
+    "OffsetX": 22,
+    "OffsetY": 129,
+    "SizeX": 34,
+    "SizeY": 30
+   },
+   "139": {
+    "OffsetX": 79,
+    "OffsetY": 31,
+    "SizeX": 32,
+    "SizeY": 30
+   },
+   "144": {
+    "OffsetX": 80,
+    "OffsetY": 44,
+    "SizeX": 33,
+    "SizeY": 43
+   },
+   "147": {
+    "OffsetX": 63,
+    "OffsetY": 37,
+    "SizeX": 16,
+    "SizeY": 36
+   },
+   "150": {
+    "OffsetX": 0,
+    "OffsetY": 145,
+    "SizeX": 40,
+    "SizeY": 40
+   },
+   "151": {
+    "OffsetX": 0,
+    "OffsetY": 85,
+    "SizeX": 40,
+    "SizeY": 20
+   },
+   "153": {
+    "OffsetX": 0,
+    "OffsetY": 145,
+    "SizeX": 40,
+    "SizeY": 40
+   },
+   "155": {
+    "OffsetX": 0,
+    "OffsetY": 85,
+    "SizeX": 40,
+    "SizeY": 20
+   },
+   "158": {
+    "OffsetX": 0,
+    "OffsetY": 145,
+    "SizeX": 40,
+    "SizeY": 40
+   },
+   "159": {
+    "OffsetX": 0,
+    "OffsetY": 85,
+    "SizeX": 40,
+    "SizeY": 20
+   },
+   "160": {
+    "OffsetX": 20,
+    "OffsetY": 95,
+    "SizeX": 45,
+    "SizeY": 31
+   },
+   "162": {
+    "OffsetX": 0,
+    "OffsetY": 129,
+    "SizeX": 40,
+    "SizeY": 50
+   },
+   "163": {
+    "OffsetX": 0,
+    "OffsetY": 59,
+    "SizeX": 40,
+    "SizeY": 20
+   },
+   "164": {
+    "OffsetX": 59,
+    "OffsetY": 90,
+    "SizeX": 19,
+    "SizeY": 51
+   },
+   "168": {
+    "OffsetX": 0,
+    "OffsetY": 145,
+    "SizeX": 40,
+    "SizeY": 40
+   },
+   "169": {
+    "OffsetX": 0,
+    "OffsetY": 83,
+    "SizeX": 40,
+    "SizeY": 21
+   },
+   "170": {
+    "OffsetX": 74,
+    "OffsetY": 98,
+    "SizeX": 34,
+    "SizeY": 23
+   },
+   "173": {
+    "OffsetX": 0,
+    "OffsetY": 145,
+    "SizeX": 40,
+    "SizeY": 40
+   },
+   "174": {
+    "OffsetX": 0,
+    "OffsetY": 85,
+    "SizeX": 40,
+    "SizeY": 20
+   },
+   "175": {
+    "OffsetX": 74,
+    "OffsetY": 86,
+    "SizeX": 34,
+    "SizeY": 26
+   },
+   "179": {
+    "OffsetX": 65,
+    "OffsetY": 100,
+    "SizeX": 25,
+    "SizeY": 35
+   },
+   "180": {
+    "OffsetX": 64,
+    "OffsetY": 68,
+    "SizeX": 24,
+    "SizeY": 68
+   },
+   "183": {
+    "OffsetX": 56,
+    "OffsetY": 67,
+    "SizeX": 16,
+    "SizeY": 68
+   },
+   "199": {
+    "OffsetX": 0,
+    "OffsetY": 123,
+    "SizeX": 40,
+    "SizeY": 21
+   },
+   "200": {
+    "OffsetX": 0,
+    "OffsetY": 78,
+    "SizeX": 40,
+    "SizeY": 24
+   },
+   "201": {
+    "OffsetX": 0,
+    "OffsetY": 27,
+    "SizeX": 40,
+    "SizeY": 27
+   },
+   "202": {
+    "OffsetX": 0,
+    "OffsetY": 125,
+    "SizeX": 40,
+    "SizeY": 60
+   },
+   "149": {
+    "OffsetX": 73,
+    "OffsetY": 115,
+    "SizeX": 35,
+    "SizeY": 30
+   },
+   "165": {
+    "OffsetX": 19,
+    "OffsetY": 26,
+    "SizeX": 59,
+    "SizeY": 13
+   },
+   "219": {
+    "OffsetX": 55,
+    "OffsetY": 33,
+    "SizeX": 15,
+    "SizeY": 32
+   },
+   "22": {
+    "OffsetX": 0,
+    "OffsetY": 50,
+    "SizeX": 40,
+    "SizeY": 50
+   },
+   "19": {
+    "OffsetX": 0,
+    "OffsetY": 76,
+    "SizeX": 40,
+    "SizeY": 60
+   },
+   "20": {
+    "OffsetX": 0,
+    "OffsetY": 99,
+    "SizeX": 40,
+    "SizeY": 62
+   },
+   "101": {
+    "OffsetX": 71,
+    "OffsetY": 136,
+    "SizeX": 31,
+    "SizeY": 30
+   },
+   "103": {
+    "OffsetX": 62,
+    "OffsetY": 120,
+    "SizeX": 22,
+    "SizeY": 30
+   },
+   "106": {
+    "OffsetX": 50,
+    "OffsetY": 105,
+    "SizeX": 10,
+    "SizeY": 33
+   },
+   "197": {
+    "OffsetX": 65,
+    "OffsetY": 110,
+    "SizeX": 25,
+    "SizeY": 25
+   },
+   "193": {
+    "OffsetX": 60,
+    "OffsetY": 70,
+    "SizeX": 20,
+    "SizeY": 70
+   },
+   "145": {
+    "OffsetX": 62,
+    "OffsetY": 44,
+    "SizeX": 15,
+    "SizeY": 43
+   },
+   "113": {
+    "OffsetX": 114,
+    "OffsetY": 63,
+    "SizeX": 21,
+    "SizeY": 23
+   },
+   "10": {
+    "OffsetX": 0,
+    "OffsetY": 103,
+    "SizeX": 47,
+    "SizeY": 16
+   },
+   "11": {
+    "OffsetX": 0,
+    "OffsetY": 64,
+    "SizeX": 47,
+    "SizeY": 23
+   },
+   "12": {
+    "OffsetX": 0,
+    "OffsetY": 21,
+    "SizeX": 47,
+    "SizeY": 20
+   },
+   "131": {
+    "OffsetX": 73,
+    "OffsetY": 97,
+    "SizeX": 27,
+    "SizeY": 22
+   },
+   "109": {
+    "OffsetX": 50,
+    "OffsetY": 36,
+    "SizeX": 10,
+    "SizeY": 36
+   },
+   "120": {
+    "OffsetX": 0,
+    "OffsetY": 25,
+    "SizeX": 40,
+    "SizeY": 25
+   },
+   "133": {
+    "OffsetX": 62,
+    "OffsetY": 38,
+    "SizeX": 15,
+    "SizeY": 37
+   },
+   "140": {
+    "OffsetX": 75,
+    "OffsetY": 31,
+    "SizeX": 28,
+    "SizeY": 30
+   },
+   "141": {
+    "OffsetX": 60,
+    "OffsetY": 31,
+    "SizeX": 13,
+    "SizeY": 30
+   },
+   "148": {
+    "OffsetX": 77,
+    "OffsetY": 50,
+    "SizeX": 30,
+    "SizeY": 49
+   },
+   "129": {
+    "OffsetX": 61,
+    "OffsetY": 30,
+    "SizeX": 15,
+    "SizeY": 29
+   },
+   "110": {
+    "OffsetX": 54,
+    "OffsetY": 34,
+    "SizeX": 14,
+    "SizeY": 34
+   },
+   "228": {
+    "OffsetX": -19,
+    "OffsetY": 68,
+    "SizeX": 65,
+    "SizeY": 70
+   },
+   "230": {
+    "OffsetX": -1,
+    "OffsetY": 122,
+    "SizeX": 42,
+    "SizeY": 16
+   },
+   "231": {
+    "OffsetX": -12,
+    "OffsetY": 80,
+    "SizeX": 53,
+    "SizeY": 26
+   },
+   "232": {
+    "OffsetX": -21,
+    "OffsetY": 27,
+    "SizeX": 62,
+    "SizeY": 27
+   },
+   "235": {
+    "OffsetX": 9,
+    "OffsetY": 107,
+    "SizeX": 62,
+    "SizeY": 35
+   },
+   "136": {
+    "OffsetX": 10,
+    "OffsetY": 21,
+    "SizeX": 47,
+    "SizeY": 20
+   },
+   "137": {
+    "OffsetX": 10,
+    "OffsetY": 64,
+    "SizeX": 47,
+    "SizeY": 23
+   },
+   "138": {
+    "OffsetX": 10,
+    "OffsetY": 103,
+    "SizeX": 47,
+    "SizeY": 16
+   },
+   "221": {
+    "OffsetX": 58,
+    "OffsetY": 128,
+    "SizeX": 18,
+    "SizeY": 23
+   },
+   "182": {
+    "OffsetX": 51,
+    "OffsetY": 105,
+    "SizeX": 27,
+    "SizeY": 22
+   },
+   "80": {
+    "OffsetX": 54,
+    "OffsetY": 69,
+    "SizeX": 14,
+    "SizeY": 69
+   },
+   "223": {
+    "OffsetX": 62,
+    "OffsetY": 128,
+    "SizeX": 22,
+    "SizeY": 14
+   },
+   "99": {
+    "OffsetX": 51,
+    "OffsetY": 53,
+    "SizeX": 11,
+    "SizeY": 53
+   },
+   "29": {
+    "OffsetX": 0,
+    "OffsetY": 62,
+    "SizeX": 40,
+    "SizeY": 19
+   },
+   "117": {
+    "OffsetX": -14,
+    "OffsetY": 27,
+    "SizeX": 26,
+    "SizeY": 27
+   },
+   "116": {
+    "OffsetX": -8,
+    "OffsetY": 27,
+    "SizeX": 32,
+    "SizeY": 27
+   },
+   "215": {
+    "OffsetX": 57,
+    "OffsetY": 116,
+    "SizeX": 17,
+    "SizeY": 22
+   },
+   "224": {
+    "OffsetX": -5,
+    "OffsetY": 80,
+    "SizeX": 59,
+    "SizeY": 46
+   },
+   "194": {
+    "OffsetX": -63,
+    "OffsetY": 134,
+    "SizeX": 23,
+    "SizeY": 32
+   },
+   "114": {
+    "OffsetX": 53,
+    "OffsetY": 69,
+    "SizeX": 13,
+    "SizeY": 69
+   },
+   "111": {
+    "OffsetX": 58,
+    "OffsetY": 112,
+    "SizeX": 17,
+    "SizeY": 23
+   },
+   "185": {
+    "OffsetX": 50,
+    "OffsetY": 27,
+    "SizeX": 10,
+    "SizeY": 27
+   },
+   "128": {
+    "OffsetX": 66,
+    "OffsetY": 89,
+    "SizeX": 20,
+    "SizeY": 30
+   },
+   "132": {
+    "OffsetX": 67,
+    "OffsetY": 97,
+    "SizeX": 20,
+    "SizeY": 22
+   },
+   "240": {
+    "OffsetX": 68,
+    "OffsetY": 96,
+    "SizeX": 28,
+    "SizeY": 42
+   },
+   "241": {
+    "OffsetX": 68,
+    "OffsetY": 27,
+    "SizeX": 28,
+    "SizeY": 27
+   },
+   "146": {
+    "OffsetX": 55,
+    "OffsetY": 60,
+    "SizeX": 8,
+    "SizeY": 59
+   },
+   "176": {
+    "OffsetX": 74,
+    "OffsetY": 47,
+    "SizeX": 34,
+    "SizeY": 13
+   }
+  },
+  "RectOther": {
+   "4": {
+    "OffsetX": 20,
+    "OffsetY": 70,
+    "SizeX": 51,
+    "SizeY": 70
+   },
+   "7": {
+    "OffsetX": 43,
+    "OffsetY": 104,
+    "SizeX": 20,
+    "SizeY": 18
+   },
+   "6": {
+    "OffsetX": 68,
+    "OffsetY": 10,
+    "SizeX": 26,
+    "SizeY": 11
+   },
+   "11": {
+    "OffsetX": -120,
+    "OffsetY": 100,
+    "SizeX": 15,
+    "SizeY": 12
+   },
+   "8": {
+    "OffsetX": 66,
+    "OffsetY": 134,
+    "SizeX": 23,
+    "SizeY": 25
+   },
+   "9": {
+    "OffsetX": 26,
+    "OffsetY": 16,
+    "SizeX": 26,
+    "SizeY": 16
+   },
+   "13": {
+    "OffsetX": 71,
+    "OffsetY": 85,
+    "SizeX": 45,
+    "SizeY": 84
+   }
+  },
+  "RectGimmick": {
+   "1": {
+    "OffsetX": 60,
+    "OffsetY": 65,
+    "SizeX": 50,
+    "SizeY": 65
+   }
+  },
+  "RectCamera": {},
+  "RectParts": {},
+  "RectCommon": {}
+ },
+ "person6": {
+  "RectStrike": {
+   "0": {
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "SizeX": 0,
+    "SizeY": 0
+   }
+  },
+  "RectProjectile": {
+   "0": {
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "SizeX": 0,
+    "SizeY": 0
+   }
+  },
+  "RectThrow": {
+   "0": {
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "SizeX": 0,
+    "SizeY": 0
+   },
+   "1": {
+    "OffsetX": 26,
+    "OffsetY": 35,
+    "SizeX": 28,
+    "SizeY": 38
+   },
+   "2": {
+    "OffsetX": 8,
+    "OffsetY": 61,
+    "SizeX": 16,
+    "SizeY": 9
+   },
+   "3": {
+    "OffsetX": 36,
+    "OffsetY": 91,
+    "SizeX": 18,
+    "SizeY": 17
+   }
+  },
+  "RectProximity": {
+   "0": {
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "SizeX": 0,
+    "SizeY": 0
+   }
+  },
+  "RectReflect": {
+   "0": {
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "SizeX": 0,
+    "SizeY": 0
+   },
+   "2": {
+    "OffsetX": 8,
+    "OffsetY": 65,
+    "SizeX": 48,
+    "SizeY": 65
+   }
+  },
+  "RectPush": {
+   "0": {
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "SizeX": 0,
+    "SizeY": 0
+   },
+   "1": {
+    "OffsetX": 0,
+    "OffsetY": 65,
+    "SizeX": 35,
+    "SizeY": 65
+   },
+   "2": {
+    "OffsetX": 0,
+    "OffsetY": 50,
+    "SizeX": 35,
+    "SizeY": 50
+   },
+   "3": {
+    "OffsetX": 0,
+    "OffsetY": 134,
+    "SizeX": 25,
+    "SizeY": 44
+   },
+   "5": {
+    "OffsetX": 0,
+    "OffsetY": 45,
+    "SizeX": 25,
+    "SizeY": 45
+   },
+   "7": {
+    "OffsetX": 0,
+    "OffsetY": 115,
+    "SizeX": 25,
+    "SizeY": 41
+   },
+   "8": {
+    "OffsetX": 0,
+    "OffsetY": 77,
+    "SizeX": 25,
+    "SizeY": 50
+   },
+   "9": {
+    "OffsetX": 0,
+    "OffsetY": 103,
+    "SizeX": 25,
+    "SizeY": 44
+   },
+   "6": {
+    "OffsetX": 0,
+    "OffsetY": -52,
+    "SizeX": 35,
+    "SizeY": 65
+   }
+  },
+  "RectUnique": {
+   "0": {
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "SizeX": 0,
+    "SizeY": 0
+   }
+  },
+  "RectHurtThrow": {
+   "0": {
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "SizeX": 0,
+    "SizeY": 0
+   },
+   "1": {
+    "OffsetX": 0,
+    "OffsetY": 65,
+    "SizeX": 33,
+    "SizeY": 65
+   },
+   "2": {
+    "OffsetX": 0,
+    "OffsetY": 50,
+    "SizeX": 33,
+    "SizeY": 50
+   },
+   "4": {
+    "OffsetX": 0,
+    "OffsetY": 114,
+    "SizeX": 30,
+    "SizeY": 45
+   },
+   "3": {
+    "OffsetX": 0,
+    "OffsetY": 135,
+    "SizeX": 30,
+    "SizeY": 45
+   },
+   "5": {
+    "OffsetX": 0,
+    "OffsetY": 77,
+    "SizeX": 30,
+    "SizeY": 45
+   },
+   "11": {
+    "OffsetX": 2,
+    "OffsetY": 65,
+    "SizeX": 42,
+    "SizeY": 65
+   },
+   "9": {
+    "OffsetX": 0,
+    "OffsetY": 43,
+    "SizeX": 35,
+    "SizeY": 47
+   },
+   "10": {
+    "OffsetX": 8,
+    "OffsetY": 65,
+    "SizeX": 48,
+    "SizeY": 65
+   }
+  },
+  "RectHurt": {
+   "0": {
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "SizeX": 0,
+    "SizeY": 0
+   },
+   "1": {
+    "OffsetX": 0,
+    "OffsetY": 148,
+    "SizeX": 30,
+    "SizeY": 16
+   },
+   "4": {
+    "OffsetX": 0,
+    "OffsetY": 103,
+    "SizeX": 47,
+    "SizeY": 16
+   },
+   "2": {
+    "OffsetX": 0,
+    "OffsetY": 96,
+    "SizeX": 40,
+    "SizeY": 42
+   },
+   "5": {
+    "OffsetX": 0,
+    "OffsetY": 64,
+    "SizeX": 47,
+    "SizeY": 23
+   },
+   "16": {
+    "OffsetX": 0,
+    "OffsetY": 125,
+    "SizeX": 40,
+    "SizeY": 60
+   },
+   "17": {
+    "OffsetX": 15,
+    "OffsetY": 20,
+    "SizeX": 75,
+    "SizeY": 20
+   },
+   "18": {
+    "OffsetX": 0,
+    "OffsetY": 112,
+    "SizeX": 40,
+    "SizeY": 61
+   },
+   "22": {
+    "OffsetX": 0,
+    "OffsetY": 50,
+    "SizeX": 40,
+    "SizeY": 50
+   },
+   "3": {
+    "OffsetX": 0,
+    "OffsetY": 27,
+    "SizeX": 40,
+    "SizeY": 27
+   },
+   "6": {
+    "OffsetX": 0,
+    "OffsetY": 21,
+    "SizeX": 47,
+    "SizeY": 20
+   },
+   "32": {
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "SizeX": 0,
+    "SizeY": 0
+   },
+   "33": {
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "SizeX": 0,
+    "SizeY": 0
+   },
+   "12": {
+    "OffsetX": 0,
+    "OffsetY": 21,
+    "SizeX": 47,
+    "SizeY": 20
+   },
+   "11": {
+    "OffsetX": 0,
+    "OffsetY": 64,
+    "SizeX": 47,
+    "SizeY": 23
+   },
+   "10": {
+    "OffsetX": 0,
+    "OffsetY": 103,
+    "SizeX": 47,
+    "SizeY": 16
+   },
+   "9": {
+    "OffsetX": 0,
+    "OffsetY": 27,
+    "SizeX": 40,
+    "SizeY": 27
+   },
+   "8": {
+    "OffsetX": 0,
+    "OffsetY": 96,
+    "SizeX": 40,
+    "SizeY": 42
+   },
+   "7": {
+    "OffsetX": 0,
+    "OffsetY": 152,
+    "SizeX": 40,
+    "SizeY": 14
+   },
+   "19": {
+    "OffsetX": 0,
+    "OffsetY": 76,
+    "SizeX": 40,
+    "SizeY": 60
+   },
+   "20": {
+    "OffsetX": 0,
+    "OffsetY": 99,
+    "SizeX": 40,
+    "SizeY": 62
+   },
+   "26": {
+    "OffsetX": 0,
+    "OffsetY": 97,
+    "SizeX": 40,
+    "SizeY": 76
+   },
+   "35": {
+    "OffsetX": 0,
+    "OffsetY": 128,
+    "SizeX": 47,
+    "SizeY": 9
+   },
+   "38": {
+    "OffsetX": 8,
+    "OffsetY": 96,
+    "SizeX": 48,
+    "SizeY": 42
+   },
+   "39": {
+    "OffsetX": 8,
+    "OffsetY": 27,
+    "SizeX": 48,
+    "SizeY": 27
+   }
+  },
+  "RectOther": {
+   "0": {
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "SizeX": 0,
+    "SizeY": 0
+   }
+  },
+  "RectGimmick": {
+   "0": {
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "SizeX": 0,
+    "SizeY": 0
+   }
+  },
+  "RectCamera": {},
+  "RectParts": {},
+  "RectCommon": {}
+ }
+}

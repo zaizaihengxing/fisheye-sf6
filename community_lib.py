@@ -235,7 +235,7 @@ def install(slug, char, control='classic', game_dir=None):
         updated = True
     open(dest, 'wb').write(raw)
     io.open(dest + '.source.txt', 'w', encoding='utf-8').write(
-        '鱼眼一键安装 · 内容原样来自小吞社区库\n标题：%s\n作者：%s\n来源：%s\n'
+        '鱼眼一键安装 · 内容原样来自吞金兽社区库（小吞和他的社区玩家）\n标题：%s\n作者：%s\n来源：%s\n'
         'sha256：%s\n安装时间：%s\n删除本 json 与本文本即可完全卸载。\n' % (
             item['title'], item['author'], item['url'],
             hashlib.sha256(raw).hexdigest(), time.strftime('%Y-%m-%d %H:%M:%S')))

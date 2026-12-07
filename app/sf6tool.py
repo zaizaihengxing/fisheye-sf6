@@ -241,8 +241,9 @@ def dashboard_html():
                 m = re.match(r'^(classic|modern)_([a-z][a-z_]*)\.json$', f)
                 if m:
                     caches.append((m.group(2), m.group(1)))
-        h.append('<div class="card"><h2>%s</h2>' % t('社区连段库（小吞）'))
-        h.append('<p class="muted">%s</p>' % t('社区高手的连段题目，一键装进训练房照着练。内容只缓存在本机，每条带作者署名和来源链接。'))
+        h.append('<div class="card"><h2>%s</h2>' % t('社区连段库（吞金兽小吞）'))
+        h.append('<p class="muted">%s</p>' % t('这里的连段全部来自吞金兽全能训练MOD官网，作者是小吞和他的社区玩家，不是鱼眼做的。鱼眼只帮你取回来、一键装进训练房；每条带作者署名和来源链接，内容只缓存在你自己电脑上。'))
+        h.append('<p class="muted"><a href="https://sf6cm.sctrip.asia/">%s</a></p>' % t('去吞金兽官网看看'))
         if caches:
             for ch, ct in caches:
                 d = community_lib.load(ch, ct) or {}
@@ -261,7 +262,7 @@ def dashboard_html():
         h.append('</div>')
     except Exception as e:
         h.append('<div class="card"><h2>%s</h2><p class="muted">%s</p></div>' % (
-            t('社区连段库（小吞）'), html_mod.escape(str(e))))
+            t('社区连段库（吞金兽小吞）'), html_mod.escape(str(e))))
     # 数据贡献（默认关）
     import contrib_lib
     con_on = contrib_lib.enabled()
@@ -353,7 +354,7 @@ class Handler(BaseHTTPRequestHandler):
                         '%s「%s」（%s %s）' % (t('已更新') if r.get('updated') else t('已安装'),
                                               html_mod.escape(str(r['title'])), t('作者'), html_mod.escape(str(r['author']))),
                         html_mod.escape(r['dest']),
-                        '%s <a href="%s">%s</a>' % (t('来源：'), html_mod.escape(r['url']), t('小吞社区库')),
+                        '%s <a href="%s">%s</a>' % (t('来源：'), html_mod.escape(r['url']), t('吞金兽社区库（小吞和他的社区玩家）')),
                         t('进训练房 → 小吞连段试炼 → 自定义连段，选这条标题即可开练。'),
                         t('注意：旧版小吞MOD会忽略题目里的木人环境设置（拆投/起身等），连段本身照常可练。')])
                 else:

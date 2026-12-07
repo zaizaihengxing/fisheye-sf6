@@ -867,7 +867,11 @@
   "注意：旧版小吞MOD会忽略题目里的木人环境设置（拆投/起身等），连段本身照常可练。": "Note: older Xiaotun MOD versions ignore the dummy environment settings in the drill (throw escape / wakeup etc.); the combo itself still works.",
   "已装过": "Already installed",
   "训练房里已有这条，文件一致，没动它。": "This drill is already in Training Mode; files match, nothing touched.",
-  "没做成": "Failed"
+  "没做成": "Failed",
+  "社区连段库（吞金兽小吞）": "Community Combo Library (Tunjinshou / Xiaotun)",
+  "这里的连段全部来自吞金兽全能训练MOD官网，作者是小吞和他的社区玩家，不是鱼眼做的。鱼眼只帮你取回来、一键装进训练房；每条带作者署名和来源链接，内容只缓存在你自己电脑上。": "All combos here come from the Tunjinshou All-in-One Training MOD official site, created by Xiaotun and his community players — not by FishEye. FishEye only fetches them and installs them into Training Mode with one click. Every entry keeps author credit and a source link; content is cached only on your own PC.",
+  "去吞金兽官网看看": "Visit the Tunjinshou official site",
+  "吞金兽社区库（小吞和他的社区玩家）": "Tunjinshou Community Library (Xiaotun and community players)"
  },
  "terms": {
   "嘉米": "Cammy",

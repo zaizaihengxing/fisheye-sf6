@@ -92,9 +92,11 @@ ENDPOINT = 'https://fisheye-data-eo7kc0704vn.qoder.zone/functions/v1/app/api/col
 
 def _upload(doc):
     import urllib.request
+    # 网关要求同源 Origin 头（防跨站伪造）；桌面客户端显式带上
+    origin = ENDPOINT.split('/functions/')[0]
     req = urllib.request.Request(
         ENDPOINT, data=json.dumps(doc, ensure_ascii=False).encode('utf-8'),
-        headers={'Content-Type': 'application/json'}, method='POST')
+        headers={'Content-Type': 'application/json', 'Origin': origin}, method='POST')
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
             return r.status in (200, 201)

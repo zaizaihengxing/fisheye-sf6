@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<title>打择投 相生相克图（嘉米视角）</title>
+<style>
+body{font-family:"Microsoft YaHei",sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#0f172a}
+h1{font-size:22px} h2{font-size:17px;margin-top:28px;border-left:4px solid #1d4ed8;padding-left:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:center}
+th{background:#f1f5f9}
+.muted{color:#64748b;font-size:13px}
+.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin:12px 0}
+</style></head><body>
+<h1>打择投 相生相克图（嘉米视角）</h1>
+<p class="muted">数据来源：本机数据库「打择投库」（你自己立的择表），克制关系只画库里有据的，库里没写的标「—」。生成：2026-12-08 17:13</p>
+
+<div class="card">
+<h2 style="margin-top:0">三角：你的三个选择，各克什么</h2>
+<svg viewBox="0 0 680 420" width="100%" style="max-width:680px">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#334155"/></marker></defs>
+<line x1="212" y1="80" x2="468" y2="80" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="340" y="72" font-size="13" fill="#334155" text-anchor="middle">打康</text>
+<line x1="212" y1="80" x2="468" y2="210" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="340" y="137" font-size="13" fill="#334155" text-anchor="middle">空拆吃康</text>
+<line x1="212" y1="210" x2="468" y2="340" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="340" y="267" font-size="13" fill="#334155" text-anchor="middle">防不住投</text>
+<line x1="88" y1="340" x2="212" y2="210" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="150" y="267" font-size="13" fill="#334155" text-anchor="middle">他投空 → 打拆</text>
+<g><rect x="88" y="58" width="124" height="44" rx="8" fill="#1d4ed8"/><text x="150" y="80" font-size="17" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">压准打</text></g>
+<g><rect x="88" y="188" width="124" height="44" rx="8" fill="#1d4ed8"/><text x="150" y="210" font-size="17" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">投</text></g>
+<g><rect x="88" y="318" width="124" height="44" rx="8" fill="#1d4ed8"/><text x="150" y="340" font-size="17" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">点后撤</text></g>
+<g><rect x="468" y="58" width="124" height="44" rx="8" fill="#b45309"/><text x="530" y="80" font-size="17" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">起身抢招</text></g>
+<g><rect x="468" y="188" width="124" height="44" rx="8" fill="#b45309"/><text x="530" y="210" font-size="17" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">拆投</text></g>
+<g><rect x="468" y="318" width="124" height="44" rx="8" fill="#b45309"/><text x="530" y="340" font-size="17" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">站防/不动</text></g>
+<text x="150" y="395" font-size="14" fill="#1d4ed8" text-anchor="middle" font-weight="bold">你的选择</text>
+<text x="530" y="395" font-size="14" fill="#b45309" text-anchor="middle" font-weight="bold">他的选择</text></svg>
+<p class="muted">压准打 = 卡起身第 0 帧的 meaty；点后撤 = 点一下 → 退 → 蹲防 → 打拆。</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">克制矩阵（详细）</h2>
+<table><thead><tr><th>攻方 ↓ ＼ 守方 →</th><th>起身抢招</th><th>拆投</th><th>站防/不动</th><th>延迟拆</th></tr></thead><tbody><tr><th style="text-align:left">压准打</th><td style="background:#dcfce7"><b style="color:#166534">克他</b><br>打康</td><td style="background:#dcfce7"><b style="color:#166534">克他</b><br>空拆吃打康</td><td style="background:#fef9c3"><b style="color:#854d0e">平换</b><br>被防但你有加帧，继续择</td><td style="color:#94a3b8">—（库里没写）</td></tr><tr><th style="text-align:left">投</th><td style="background:#fee2e2"><b style="color:#991b1b">被克</b><br>抢招优先，投抓不到出招的人</td><td style="background:#fee2e2"><b style="color:#991b1b">被克</b><br>被拆，会被反打</td><td style="background:#dcfce7"><b style="color:#166534">克他</b><br>站防防不了投</td><td style="background:#fee2e2"><b style="color:#991b1b">被克</b><br>正是延迟拆吃的时间点</td></tr><tr><th style="text-align:left">点后撤</th><td style="background:#fef9c3"><b style="color:#854d0e">平换</b><br>接蹲防，防住可能的抢招</td><td style="background:#dcfce7"><b style="color:#166534">克他</b><br>他投空 → 打拆（空拆后摇 + 打康）</td><td style="background:#fef9c3"><b style="color:#854d0e">平换</b><br>不输，但也不拿</td><td style="color:#94a3b8">—（库里没写）</td></tr></tbody></table>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">嘉米压准上限（加帧招的代价）</h2>
+<table><thead><tr><th>指令</th><th>上限</th><th>实际常见</th></tr></thead><tbody><tr><td>4MP</td><td>+5</td><td>+2 ~ +3</td></tr><tr><td>2HP</td><td>+4</td><td>+1 ~ +2</td></tr><tr><td>5MP</td><td>+2</td><td>0 ~ +1</td></tr></tbody></table>
+<p class="muted">上限是理论值，实际常见要打折（见「实际常见」列）。</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">三件套对比（点投 / 点后撤 / OD 流氓）</h2>
+<table><thead><tr><th>变体</th><th>破什么</th><th>花费</th><th>被防处境</th></tr></thead><tbody><tr><td>点投</td><td>一直防</td><td>0</td><td>被拆投</td></tr><tr><td>点后撤</td><td>爱拆投</td><td>0</td><td>安全</td></tr><tr><td>点后 OD 流氓</td><td>一直防、蹲防</td><td>2 气</td><td>0 帧</td></tr></tbody></table>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">起身择全表（嘉米：击倒+ → 打 / 投 时机）</h2>
+<table><thead><tr><th>击倒+</th><th>打（招/被防）</th><th>投（时机）</th><th>三择齐？</th></tr></thead><tbody><tr><td>60</td><td>DR 4MP（+3）</td><td>Throw / 2LK(14f)、214LP(40f)</td><td>是</td></tr><tr><td>59</td><td>DR 4MP（+3）</td><td>Throw / 5LP(13f)、214LP(40f)</td><td>是</td></tr><tr><td>58</td><td>DR 4MP（+3）</td><td>Throw / 5MP(22f)、5HP(30f)</td><td>是</td></tr><tr><td>57</td><td>DR 4MP（+3）</td><td>Throw / 4MP(21f)、5HP(30f)</td><td>是</td></tr><tr><td>56</td><td>DR 4MP（+3）</td><td>Throw / dash(18f)、5HK(32f)</td><td>是</td></tr><tr><td>55</td><td>DR 4MP（+3）</td><td>Throw / 5LK(17f)、5HK(32f)</td><td>是</td></tr><tr><td>54</td><td>DR 4MP（+3）</td><td>Throw / 214HP(48f)</td><td>是</td></tr><tr><td>53</td><td>DR 4MP（+3）</td><td>Throw / 5LK(17f)、5HP(30f)</td><td>是</td></tr><tr><td>52</td><td>DR 4MP（+3）</td><td>Throw / 2LK(14f)、5HK(32f)</td><td>是</td></tr><tr><td>51</td><td>DR 4MP（+3）</td><td>Throw / 5LP(13f)、5HK(32f)</td><td>是</td></tr><tr><td>50</td><td>DR 4MP（+3）</td><td>Throw / 2LK(14f)、5HP(30f)</td><td>是</td></tr><tr><td>49</td><td>DR 4MP（+3）</td><td>Throw / 214MP(43f)</td><td>是</td></tr><tr><td>48</td><td>DR 4MP（+3）</td><td>Throw / 2LK(14f)、5MK(28f)</td><td>是</td></tr><tr><td>47</td><td>DR 4MP（+3）</td><td>Throw / 5LP(13f)、5MK(28f)</td><td>是</td></tr></tbody></table>
+<p class="muted">「三择齐」= 打和投的时机都还成立；时机表按击倒+帧数排，DR = 绿冲取消。</p>
+</div>
+</body></html>

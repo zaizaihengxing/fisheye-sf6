@@ -1,0 +1,338 @@
+{
+ "A646": {
+  "name": "Jump MK #2",
+  "command": "8MK",
+  "raw": "",
+  "block": "5~9",
+  "startup": 8,
+  "air": false
+ },
+ "A1272": {
+  "name": "Weekend Pleasure",
+  "command": "214214P",
+  "raw": "",
+  "block": -28,
+  "startup": 9,
+  "air": false
+ },
+ "A600": {
+  "name": "Stand LP",
+  "command": "5LP",
+  "raw": "",
+  "block": -1,
+  "startup": 4,
+  "air": false
+ },
+ "A604": {
+  "name": "Stand MP",
+  "command": "5MP",
+  "raw": "",
+  "block": 2,
+  "startup": 7,
+  "air": false
+ },
+ "A606": {
+  "name": "Stand HP",
+  "command": "5HP",
+  "raw": "",
+  "block": "-4(1)",
+  "startup": 9,
+  "air": false
+ },
+ "A609": {
+  "name": "Stand LK",
+  "command": "5LK",
+  "raw": "",
+  "block": -2,
+  "startup": 5,
+  "air": false
+ },
+ "A611": {
+  "name": "Stand MK",
+  "command": "5MK",
+  "raw": "",
+  "block": -1,
+  "startup": 9,
+  "air": false
+ },
+ "A613": {
+  "name": "Stand HK",
+  "command": "5HK",
+  "raw": "",
+  "block": -5,
+  "startup": 12,
+  "air": false
+ },
+ "A617": {
+  "name": "Crouch LP",
+  "command": "2LP",
+  "raw": "",
+  "block": -1,
+  "startup": 5,
+  "air": false
+ },
+ "A621": {
+  "name": "Crouch MP",
+  "command": "2MP",
+  "raw": "",
+  "block": -1,
+  "startup": 6,
+  "air": false
+ },
+ "A622": {
+  "name": "Crouch MP #2",
+  "command": "2MP",
+  "raw": "",
+  "block": -1,
+  "startup": 6,
+  "air": false
+ },
+ "A623": {
+  "name": "Crouch HP",
+  "command": "2HP",
+  "raw": "",
+  "block": -2,
+  "startup": 8,
+  "air": false
+ },
+ "A626": {
+  "name": "Crouch LK",
+  "command": "2LK",
+  "raw": "",
+  "block": -2,
+  "startup": 5,
+  "air": false
+ },
+ "A630": {
+  "name": "Crouch MK",
+  "command": "2MK",
+  "raw": "",
+  "block": -6,
+  "startup": 8,
+  "air": false
+ },
+ "A632": {
+  "name": "Crouch HK",
+  "command": "2HK",
+  "raw": "",
+  "block": "-11(-2)",
+  "startup": 14,
+  "air": false
+ },
+ "A640": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "0~5",
+  "startup": 4,
+  "air": false
+ },
+ "A641": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "6~7",
+  "startup": 6,
+  "air": false
+ },
+ "A643": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "2~5",
+  "startup": 4,
+  "air": false
+ },
+ "A644": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "",
+  "block": "5~9",
+  "startup": 8,
+  "air": false
+ },
+ "A661": {
+  "name": "Sunrise Heel",
+  "command": "6MK",
+  "raw": "",
+  "block": "1(2)",
+  "startup": "19(21)",
+  "air": false
+ },
+ "A664": {
+  "name": "Face Breaker",
+  "command": "4HK",
+  "raw": "",
+  "block": -5,
+  "startup": 7,
+  "air": false
+ },
+ "A902": {
+  "name": "MP Air Slasher",
+  "command": "46MP",
+  "raw": "",
+  "block": -5,
+  "startup": 17,
+  "air": false
+ },
+ "A905": {
+  "name": "HP Air Slasher",
+  "command": "46HP",
+  "raw": "",
+  "block": -3,
+  "startup": "17,34",
+  "air": false
+ },
+ "A907": {
+  "name": "OD Air Slasher",
+  "command": "46PP",
+  "raw": "",
+  "block": 2,
+  "startup": "10,23",
+  "air": false
+ },
+ "A906": {
+  "name": "OD Air Slasher #2",
+  "command": "46PP",
+  "raw": "",
+  "block": 2,
+  "startup": "10,23",
+  "air": false
+ },
+ "A956": {
+  "name": "MK Jackknife Maximum",
+  "command": "28MK",
+  "raw": "",
+  "block": -32,
+  "startup": 6,
+  "air": false
+ },
+ "A962": {
+  "name": "MK Jackknife Maximum #2",
+  "command": "28MK",
+  "raw": "",
+  "block": -32,
+  "startup": 6,
+  "air": false
+ },
+ "A957": {
+  "name": "HK Jackknife Maximum",
+  "command": "28HK",
+  "raw": "",
+  "block": -44,
+  "startup": 5,
+  "air": false
+ },
+ "A958": {
+  "name": "HK Jackknife Maximum #2",
+  "command": "28HK",
+  "raw": "",
+  "block": -44,
+  "startup": 5,
+  "air": false
+ },
+ "A963": {
+  "name": "HK Jackknife Maximum #3",
+  "command": "28HK",
+  "raw": "",
+  "block": -44,
+  "startup": 5,
+  "air": false
+ },
+ "A959": {
+  "name": "OD Jackknife Maximum",
+  "command": "28KK",
+  "raw": "",
+  "block": -55,
+  "startup": 6,
+  "air": false
+ },
+ "A960": {
+  "name": "OD Jackknife Maximum #2",
+  "command": "28KK",
+  "raw": "",
+  "block": -55,
+  "startup": 6,
+  "air": false
+ },
+ "A964": {
+  "name": "OD Jackknife Maximum #3",
+  "command": "28KK",
+  "raw": "",
+  "block": -55,
+  "startup": 6,
+  "air": false
+ },
+ "A974": {
+  "name": "MK Double Rolling Sobat",
+  "command": "236MK",
+  "raw": "",
+  "block": "-6(-4)",
+  "startup": 12,
+  "air": false
+ },
+ "A976": {
+  "name": "HK Double Rolling Sobat",
+  "command": "236HK",
+  "raw": "",
+  "block": -10,
+  "startup": 15,
+  "air": false
+ },
+ "A981": {
+  "name": "OD Double Rolling Sobat",
+  "command": "236KK",
+  "raw": "",
+  "block": -2,
+  "startup": 19,
+  "air": false
+ },
+ "A921": {
+  "name": "LP Machine Gun Uppercut",
+  "command": "214LP",
+  "raw": "",
+  "block": -19,
+  "startup": 15,
+  "air": false
+ },
+ "A925": {
+  "name": "MP Machine Gun Uppercut",
+  "command": "214MP",
+  "raw": "",
+  "block": -19,
+  "startup": 22,
+  "air": false
+ },
+ "A929": {
+  "name": "HP Machine Gun Uppercut",
+  "command": "214HP",
+  "raw": "",
+  "block": -19,
+  "startup": 28,
+  "air": false
+ },
+ "A935": {
+  "name": "OD Machine Gun Uppercut",
+  "command": "214PP",
+  "raw": "",
+  "block": -19,
+  "startup": 26,
+  "air": false
+ },
+ "A985": {
+  "name": "Jus Cool > Juggling Dash",
+  "command": "214K > 6P",
+  "raw": "",
+  "block": -15,
+  "startup": 13,
+  "air": false
+ },
+ "A1200": {
+  "name": "The Greatest Sobat",
+  "command": "236236K",
+  "raw": "",
+  "block": -12,
+  "startup": 7,
+  "air": false
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "A613": {
+  "name": "Crouch LP",
+  "command": "2LP",
+  "raw": "",
+  "block": -1,
+  "startup": 4,
+  "air": false
+ },
+ "A616": {
+  "name": "Crouch MP",
+  "command": "2MP",
+  "raw": "",
+  "block": -2,
+  "startup": 7,
+  "air": false
+ },
+ "A617": {
+  "name": "Crouch HP",
+  "command": "2HP",
+  "raw": "",
+  "block": -6,
+  "startup": 9,
+  "air": false
+ },
+ "A627": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "4~5",
+  "startup": 5,
+  "air": false
+ },
+ "A633": {
+  "name": "Jump HK #2",
+  "command": "8HK",
+  "raw": "",
+  "block": "5~11",
+  "startup": 11,
+  "air": false
+ },
+ "A628": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "8~9",
+  "startup": 12,
+  "air": false
+ },
+ "A629": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "",
+  "block": "5~11",
+  "startup": 9,
+  "air": false
+ },
+ "A630": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "1~7",
+  "startup": 6,
+  "air": false
+ },
+ "A632": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "",
+  "block": "5~11",
+  "startup": 11,
+  "air": false
+ },
+ "A958": {
+  "name": "Triglav",
+  "command": "22P",
+  "raw": "",
+  "block": -2,
+  "startup": 22,
+  "air": false
+ },
+ "A961": {
+  "name": "OD Triglav",
+  "command": "22PP",
+  "raw": "",
+  "block": 3,
+  "startup": 20,
+  "air": false
+ },
+ "A904": {
+  "name": "OD Stribog",
+  "command": "236PP",
+  "raw": "",
+  "block": 2,
+  "startup": 19,
+  "air": false
+ },
+ "A920": {
+  "name": "OD Departure: Shadow",
+  "command": "214PP > 214HP",
+  "raw": "",
+  "block": "39(41)",
+  "startup": "19(21)",
+  "air": false
+ },
+ "A947": {
+  "name": "OD Departure: Shadow #2",
+  "command": "214PP > 214HP",
+  "raw": "",
+  "block": "39(41)",
+  "startup": "19(21)",
+  "air": false
+ },
+ "A914": {
+  "name": "OD Departure: Shadow #3",
+  "command": "214PP > 214HP",
+  "raw": "",
+  "block": "39(41)",
+  "startup": "19(21)",
+  "air": false
+ },
+ "A977": {
+  "name": "OD Torbalan",
+  "command": "236KK",
+  "raw": "",
+  "block": 25,
+  "startup": 14,
+  "air": false
+ },
+ "A1200": {
+  "name": "Chornobog",
+  "command": "236236P",
+  "raw": "",
+  "block": "-33(-23)",
+  "startup": 8,
+  "air": false
+ },
+ "A1201": {
+  "name": "Chornobog #2",
+  "command": "236236P",
+  "raw": "",
+  "block": "-33(-23)",
+  "startup": 8,
+  "air": false
+ },
+ "A1211": {
+  "name": "Lovushka",
+  "command": "214214P",
+  "raw": "",
+  "block": "~(20)",
+  "startup": 1,
+  "air": false
+ },
+ "A1239": {
+  "name": "Interdiction (Critical Art)",
+  "command": "236236K (CA)",
+  "raw": "",
+  "block": -50,
+  "startup": 18,
+  "air": false
+ }
+}

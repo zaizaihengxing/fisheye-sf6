@@ -13,8 +13,11 @@ import json
 import os
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_LEGACY = os.path.join(os.path.dirname(_HERE), 'sf6-db', '_归档', 'legacy-json-20261207')
-_SRC = os.path.join(_LEGACY, 'boxes-snapshot.json')
+# boxes-snapshot.json（103MB 离线判定框源）合并去重后仍在备份目录；
+# 这是纯离线构建输入，产物 action_index.json 已生成，重跑时才需要它。
+_LEGACY = os.path.join(os.path.dirname(_HERE), 'backup-merge-dedupe-20261209-0437',
+                       'B-归档目录', '_归档', 'legacy-json-20261207')
+_SRC = os.environ.get('BOXES_SNAPSHOT') or os.path.join(_LEGACY, 'boxes-snapshot.json')
 _CHARS = os.path.join(_HERE, 'chars-esf.json')
 _OUT = os.path.join(_HERE, 'data', 'action_index.json')
 

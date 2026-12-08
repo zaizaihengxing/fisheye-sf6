@@ -1,0 +1,306 @@
+{
+ "A600": {
+  "name": "Stand LP",
+  "command": "5LP",
+  "raw": "5>5+LP",
+  "block": -1,
+  "startup": 4,
+  "air": false
+ },
+ "A606": {
+  "name": "Stand HP",
+  "command": "5HP",
+  "raw": "5>5+HP",
+  "block": -2,
+  "startup": 10,
+  "air": false
+ },
+ "A618": {
+  "name": "Crouch LP",
+  "command": "2LP",
+  "raw": "5>2>2+LP",
+  "block": -1,
+  "startup": 4,
+  "air": false
+ },
+ "A623": {
+  "name": "Crouch MP",
+  "command": "2MP",
+  "raw": "5>2>2+MP",
+  "block": 0,
+  "startup": 6,
+  "air": false
+ },
+ "A624": {
+  "name": "Crouch MP #2",
+  "command": "2MP",
+  "raw": "5>2>2+MP>5",
+  "block": 0,
+  "startup": 6,
+  "air": false
+ },
+ "A629": {
+  "name": "Crouch LK",
+  "command": "2LK",
+  "raw": "5>2>2+LK",
+  "block": -3,
+  "startup": 5,
+  "air": false
+ },
+ "A634": {
+  "name": "Crouch MK",
+  "command": "2MK",
+  "raw": "5>2>2+MK",
+  "block": -6,
+  "startup": 7,
+  "air": false
+ },
+ "A650": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "5>5+LP",
+  "block": 5,
+  "startup": 5,
+  "air": false
+ },
+ "A657": {
+  "name": "OD Air Tatsumaki Senpukyaku #2",
+  "command": "214KK (air)",
+  "raw": "5",
+  "block": null,
+  "startup": 11,
+  "air": true
+ },
+ "A651": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "5>5+MP",
+  "block": "5~7",
+  "startup": 6,
+  "air": false
+ },
+ "A652": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "5>5+HP",
+  "block": "3~11",
+  "startup": 9,
+  "air": false
+ },
+ "A653": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "5>5+LK",
+  "block": "1~6",
+  "startup": 6,
+  "air": false
+ },
+ "A654": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "5>5+MK",
+  "block": "5~9",
+  "startup": 7,
+  "air": false
+ },
+ "A656": {
+  "name": "OD Air Tatsumaki Senpukyaku",
+  "command": "214KK (air)",
+  "raw": "5>2>1>4>5+MK HK",
+  "block": null,
+  "startup": 11,
+  "air": true
+ },
+ "A906": {
+  "name": "OD Hadoken",
+  "command": "236PP",
+  "raw": "5>2>3>6>5+MP HP",
+  "block": -2,
+  "startup": 12,
+  "air": false
+ },
+ "A957": {
+  "name": "Shinryu Reppa #2",
+  "command": "236236P",
+  "raw": "5>2>3>6>3>2>3>6>6+HP",
+  "block": "-40(-43)",
+  "startup": 7,
+  "air": false
+ },
+ "A963": {
+  "name": "Shinryu Reppa #3",
+  "command": "236236P",
+  "raw": "5",
+  "block": "-40(-43)",
+  "startup": 7,
+  "air": false
+ },
+ "A958": {
+  "name": "OD Shoryuken",
+  "command": "623PP",
+  "raw": "5>6>2>3>6>5+MP HP",
+  "block": -40,
+  "startup": 6,
+  "air": false
+ },
+ "A964": {
+  "name": "OD Shoryuken #2",
+  "command": "623PP",
+  "raw": "5",
+  "block": -40,
+  "startup": 6,
+  "air": false
+ },
+ "A1005": {
+  "name": "OD Tatsumaki Senpukyaku",
+  "command": "214KK",
+  "raw": "5>2>1>4>5+MK HK",
+  "block": -61,
+  "startup": 9,
+  "air": false
+ },
+ "A1006": {
+  "name": "OD Tatsumaki Senpukyaku #2",
+  "command": "214KK",
+  "raw": "5",
+  "block": -61,
+  "startup": 9,
+  "air": false
+ },
+ "A985": {
+  "name": "OD Dragonlash Kick",
+  "command": "623KK",
+  "raw": "5>6>2>3>6>5+MK HK",
+  "block": "-9(-6)",
+  "startup": "9(19)",
+  "air": false
+ },
+ "A922": {
+  "name": "Senka Snap Kick",
+  "command": "236K > 6HK",
+  "raw": "5>2>3>6>6+HK",
+  "block": -3,
+  "startup": 10,
+  "air": false
+ },
+ "A924": {
+  "name": "Kazekama Shin Kick #2",
+  "command": "236K > 6LK",
+  "raw": "6+LK>5",
+  "block": -5,
+  "startup": 6,
+  "air": false
+ },
+ "A925": {
+  "name": "Gorai Axe Kick #2",
+  "command": "236K > 6MK",
+  "raw": "6+MK>5",
+  "block": -3,
+  "startup": 18,
+  "air": false
+ },
+ "A926": {
+  "name": "Senka Snap Kick #2",
+  "command": "236K > 6HK",
+  "raw": "6>6+HK>5",
+  "block": -3,
+  "startup": 10,
+  "air": false
+ },
+ "A928": {
+  "name": "OD Kasai Thrust Kick (HK)",
+  "command": "236KK > 6HK > 6K",
+  "raw": "5>2>3>6>5+MK HK",
+  "block": -20,
+  "startup": 15,
+  "air": false
+ },
+ "A930": {
+  "name": "OD Kasai Thrust Kick (LK) #2",
+  "command": "236KK > 6LK > 6K",
+  "raw": "5>6>6+LK",
+  "block": -12,
+  "startup": 15,
+  "air": false
+ },
+ "A931": {
+  "name": "OD Gorai Axe Kick #2",
+  "command": "236KK > 6MK",
+  "raw": "5>6>6+MK",
+  "block": -7,
+  "startup": 17,
+  "air": false
+ },
+ "A932": {
+  "name": "OD Kasai Thrust Kick (HK) #2",
+  "command": "236KK > 6HK > 6K",
+  "raw": "5>6>6+HK",
+  "block": -20,
+  "startup": 15,
+  "air": false
+ },
+ "A615": {
+  "name": "Forward Step Kick",
+  "command": "5KK > HK",
+  "raw": "5>5+HK",
+  "block": -4,
+  "startup": "11+10",
+  "air": false
+ },
+ "A680": {
+  "name": "Run > Dragonlash",
+  "command": "5KK > 623K",
+  "raw": "5>5+MK HK",
+  "block": "-8(-6)",
+  "startup": "11+9",
+  "air": false
+ },
+ "A682": {
+  "name": "Thunder Kick #2",
+  "command": "5KK > MK",
+  "raw": "5>5+MK",
+  "block": -3,
+  "startup": "11+18",
+  "air": false
+ },
+ "A1200": {
+  "name": "Dragonlash Flame",
+  "command": "214214K",
+  "raw": "5>2>1>4>1>2>1>4>4+HK",
+  "block": -24,
+  "startup": 7,
+  "air": false
+ },
+ "A1210": {
+  "name": "Shippu Jinrai-kyaku",
+  "command": "236236K",
+  "raw": "5>2>3>6>3>2>3>6>6+HK",
+  "block": -5,
+  "startup": 6,
+  "air": false
+ },
+ "A1211": {
+  "name": "Shinryu Reppa",
+  "command": "236236P",
+  "raw": "5",
+  "block": "-40(-43)",
+  "startup": 7,
+  "air": false
+ },
+ "A1220": {
+  "name": "Shinryu Reppa (Critical Art)",
+  "command": "236236P (CA)",
+  "raw": "5>2>3>6>3>2>3>6>6+HP",
+  "block": "-40(-43)",
+  "startup": 7,
+  "air": false
+ },
+ "A1221": {
+  "name": "Shinryu Reppa (Critical Art) #2",
+  "command": "236236P (CA)",
+  "raw": "5",
+  "block": "-40(-43)",
+  "startup": 7,
+  "air": false
+ }
+}

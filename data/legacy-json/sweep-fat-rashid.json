@@ -1,0 +1,82 @@
+{
+ "A645": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "4~5",
+  "startup": 4,
+  "air": false
+ },
+ "A651": {
+  "name": "OD Arabian Skyhigh #2",
+  "command": "214KK (air)",
+  "raw": "",
+  "block": null,
+  "startup": 13,
+  "air": true
+ },
+ "A646": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "5~7",
+  "startup": 9,
+  "air": false
+ },
+ "A647": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "",
+  "block": "7~11",
+  "startup": 8,
+  "air": false
+ },
+ "A648": {
+  "name": "LK Arabian Skyhigh",
+  "command": "214LK (air)",
+  "raw": "",
+  "block": null,
+  "startup": 13,
+  "air": true
+ },
+ "A649": {
+  "name": "MK Arabian Skyhigh",
+  "command": "214MK (air)",
+  "raw": "",
+  "block": null,
+  "startup": 18,
+  "air": true
+ },
+ "A650": {
+  "name": "OD Arabian Skyhigh",
+  "command": "214KK (air)",
+  "raw": "",
+  "block": null,
+  "startup": 13,
+  "air": true
+ },
+ "A674": {
+  "name": "Super Rashid Kick",
+  "command": "236236K",
+  "raw": "",
+  "block": -53,
+  "startup": 9,
+  "air": false
+ },
+ "A923": {
+  "name": "OD Arabian Cyclone",
+  "command": "214PP",
+  "raw": "",
+  "block": -10,
+  "startup": 20,
+  "air": false
+ },
+ "A668": {
+  "name": "Altair (Critical Art)",
+  "command": "236236P (CA)",
+  "raw": "",
+  "block": -75,
+  "startup": 11,
+  "air": false
+ }
+}

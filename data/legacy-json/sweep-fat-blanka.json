@@ -1,0 +1,290 @@
+{
+ "A1220": {
+  "name": "Ground Shave Cannonball (Critical Art)",
+  "command": "236236K (CA)",
+  "raw": "",
+  "block": -46,
+  "startup": 10,
+  "air": false
+ },
+ "A633": {
+  "name": "Neutral Jump HP",
+  "command": "8HP",
+  "raw": "",
+  "block": "6~11",
+  "startup": 7,
+  "air": false
+ },
+ "A636": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "",
+  "block": "4~11",
+  "startup": 11,
+  "air": false
+ },
+ "A600": {
+  "name": "Stand LP",
+  "command": "5LP",
+  "raw": "",
+  "block": -3,
+  "startup": 5,
+  "air": false
+ },
+ "A602": {
+  "name": "Stand MP",
+  "command": "5MP",
+  "raw": "",
+  "block": -4,
+  "startup": 10,
+  "air": false
+ },
+ "A604": {
+  "name": "Stand HP",
+  "command": "5HP",
+  "raw": "",
+  "block": -3,
+  "startup": 10,
+  "air": false
+ },
+ "A607": {
+  "name": "Stand LK",
+  "command": "5LK",
+  "raw": "",
+  "block": -2,
+  "startup": 4,
+  "air": false
+ },
+ "A609": {
+  "name": "Stand MK",
+  "command": "5MK",
+  "raw": "",
+  "block": -2,
+  "startup": 8,
+  "air": false
+ },
+ "A613": {
+  "name": "Crouch LP",
+  "command": "2LP",
+  "raw": "",
+  "block": -2,
+  "startup": 6,
+  "air": false
+ },
+ "A616": {
+  "name": "Crouch MP",
+  "command": "2MP",
+  "raw": "",
+  "block": -5,
+  "startup": 9,
+  "air": false
+ },
+ "A618": {
+  "name": "Crouch HP",
+  "command": "2HP",
+  "raw": "",
+  "block": -5,
+  "startup": 15,
+  "air": false
+ },
+ "A619": {
+  "name": "Crouch HP #2",
+  "command": "2HP",
+  "raw": "",
+  "block": -5,
+  "startup": 15,
+  "air": false
+ },
+ "A622": {
+  "name": "Crouch LK",
+  "command": "2LK",
+  "raw": "",
+  "block": -3,
+  "startup": 5,
+  "air": false
+ },
+ "A627": {
+  "name": "Crouch HK",
+  "command": "2HK",
+  "raw": "",
+  "block": -12,
+  "startup": 11,
+  "air": false
+ },
+ "A630": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "-1~5",
+  "startup": 4,
+  "air": false
+ },
+ "A631": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "1~7",
+  "startup": 7,
+  "air": false
+ },
+ "A634": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "1~5",
+  "startup": 5,
+  "air": false
+ },
+ "A639": {
+  "name": "Rock Crusher",
+  "command": "6MP",
+  "raw": "",
+  "block": -3,
+  "startup": 20,
+  "air": false
+ },
+ "A640": {
+  "name": "Double Knee Bombs",
+  "command": "6MK",
+  "raw": "",
+  "block": -2,
+  "startup": 9,
+  "air": false
+ },
+ "A642": {
+  "name": "Wild Edge",
+  "command": "4MK",
+  "raw": "",
+  "block": 2,
+  "startup": 9,
+  "air": false
+ },
+ "A644": {
+  "name": "Wild Nail",
+  "command": "6HP",
+  "raw": "",
+  "block": "-15(-12)",
+  "startup": 18,
+  "air": false
+ },
+ "A646": {
+  "name": "Amazon River Run",
+  "command": "3HP",
+  "raw": "",
+  "block": "-18(-9)",
+  "startup": 14,
+  "air": false
+ },
+ "A926": {
+  "name": "Electric Thunder",
+  "command": "214P",
+  "raw": "",
+  "block": -3,
+  "startup": 10,
+  "air": false
+ },
+ "A920": {
+  "name": "Electric Thunder #2",
+  "command": "214P",
+  "raw": "",
+  "block": -3,
+  "startup": 10,
+  "air": false
+ },
+ "A924": {
+  "name": "Electric Thunder #3",
+  "command": "214P",
+  "raw": "",
+  "block": -3,
+  "startup": 10,
+  "air": false
+ },
+ "A859": {
+  "name": "Aerial Rolling Attack (air)",
+  "command": "46LP (air)",
+  "raw": "",
+  "block": null,
+  "startup": 13,
+  "air": true
+ },
+ "A860": {
+  "name": "Aerial Rolling Attack (air) #2",
+  "command": "46LP (air)",
+  "raw": "",
+  "block": null,
+  "startup": 13,
+  "air": true
+ },
+ "A861": {
+  "name": "Aerial Rolling Attack (air) #3",
+  "command": "46LP (air)",
+  "raw": "",
+  "block": null,
+  "startup": 13,
+  "air": true
+ },
+ "A867": {
+  "name": "MP Rolling Attack",
+  "command": "46MP",
+  "raw": "",
+  "block": -21,
+  "startup": 12,
+  "air": false
+ },
+ "A868": {
+  "name": "MP Rolling Attack #2",
+  "command": "46MP",
+  "raw": "",
+  "block": -21,
+  "startup": 12,
+  "air": false
+ },
+ "A870": {
+  "name": "MP Rolling Attack #3",
+  "command": "46MP",
+  "raw": "",
+  "block": -21,
+  "startup": 12,
+  "air": false
+ },
+ "A871": {
+  "name": "MP Rolling Attack #4",
+  "command": "46MP",
+  "raw": "",
+  "block": -21,
+  "startup": 12,
+  "air": false
+ },
+ "A873": {
+  "name": "HP Rolling Attack",
+  "command": "46HP",
+  "raw": "",
+  "block": -21,
+  "startup": 20,
+  "air": false
+ },
+ "A876": {
+  "name": "HP Rolling Attack #2",
+  "command": "46HP",
+  "raw": "",
+  "block": -21,
+  "startup": 20,
+  "air": false
+ },
+ "A877": {
+  "name": "HP Rolling Attack #3",
+  "command": "46HP",
+  "raw": "",
+  "block": -21,
+  "startup": 20,
+  "air": false
+ },
+ "A1200": {
+  "name": "Shout of Earth",
+  "command": "236236P",
+  "raw": "",
+  "block": -29,
+  "startup": 8,
+  "air": false
+ }
+}

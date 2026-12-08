@@ -1,0 +1,90 @@
+{
+ "A645": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "4~8",
+  "startup": 5,
+  "air": false
+ },
+ "A661": {
+  "name": "Jump HK #2",
+  "command": "8HK",
+  "raw": "",
+  "block": "7~11",
+  "startup": 10,
+  "air": false
+ },
+ "A646": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "5~7 (KD)",
+  "startup": 7,
+  "air": false
+ },
+ "A647": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "",
+  "block": "4~11",
+  "startup": 9,
+  "air": false
+ },
+ "A648": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "2~8",
+  "startup": 6,
+  "air": false
+ },
+ "A650": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "",
+  "block": "7~11",
+  "startup": 10,
+  "air": false
+ },
+ "A903": {
+  "name": "OD Flash Chop",
+  "command": "236PP",
+  "raw": "",
+  "block": -4,
+  "startup": 15,
+  "air": false
+ },
+ "A940": {
+  "name": "OD Aerial Knee Smash",
+  "command": "623KK",
+  "raw": "",
+  "block": -46,
+  "startup": 10,
+  "air": false
+ },
+ "A1200": {
+  "name": "Raging Spear",
+  "command": "236236K",
+  "raw": "",
+  "block": -38,
+  "startup": 9,
+  "air": false
+ },
+ "A1208": {
+  "name": "Sledgecross Hammer",
+  "command": "214214P",
+  "raw": "",
+  "block": -29,
+  "startup": 13,
+  "air": false
+ },
+ "A1242": {
+  "name": "The Final Prison (Critical Art)",
+  "command": "236236P (CA)",
+  "raw": "",
+  "block": -38,
+  "startup": 12,
+  "air": false
+ }
+}

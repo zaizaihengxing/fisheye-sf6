@@ -36,6 +36,21 @@ def _frames_trusted(mv):
     第三方帧表有过错值，按规矩宁可「—」也不用。"""
     fr = (mv.get('frame') or {}) if mv else {}
     return fr if (fr.get('src') or '') == '原生' else None
+
+
+def _parse_stun(v):
+    """解析游戏帧数表 StunFrame：'-2帧'→-2，'2帧'→2，'--'/None→None。"""
+    if v is None:
+        return None
+    if isinstance(v, (int, float)):
+        return int(v)
+    s = str(v).strip().replace('帧', '').replace('+', '')
+    if s in ('', '--', 'None'):
+        return None
+    try:
+        return int(float(s))
+    except Exception:
+        return None
 # 人体反应极限：从看到动作到按下按键，约 12~14 帧（200~230ms）
 HUMAN_REACTION = 13
 
@@ -433,25 +448,45 @@ def analyze(path):
                     dr = True
                 break
 
-        # 实测硬直差：用 act_st 变化判定「能行动」
+        # 实测硬直差（真源，优先级从高到低）：
+        #  1) 游戏帧数表 stun_frame —— 游戏本体算好的帧差，最干净（新采集才有）。
+        #     口径：官方视角，正=攻击方有利，负=攻击方不利。字符串「-2帧」需解析。
+        #  2) guard_time —— 防御方硬直真源（实测 5LP 被防 = 8 = 官方 blockstun），
+        #     攻击方恢复帧用 act_st 变化估算。
+        # 不再用 act_st 单独去猜「能行动」帧。
         adv_measured = None
+        adv_src = None
         try:
-            st_me = r.get('p%d_act_st' % (3 - atk))
-            st_op = r.get('p%d_act_st' % atk)
-            my_free = opp_free = None
-            for k2 in range(i + 1, min(len(rows), i + 70)):
-                if my_free is None and rows[k2].get('p%d_act_st' % (3 - atk)) != st_me:
-                    my_free = k2
-                if opp_free is None and rows[k2].get('p%d_act_st' % atk) != st_op:
-                    opp_free = k2
-                if my_free and opp_free:
-                    break
-            if my_free and opp_free:
-                # 只在双方都在 40 帧内回到可行动时才算数
-                if (my_free - i) <= 40 and (opp_free - i) <= 40:
-                    v = my_free - opp_free
-                    if abs(v) <= 40:
-                        adv_measured = v
+            # 真源 1：帧数表 StunFrame（游戏本体帧差）
+            stun = r.get('p%d_stun_frame' % atk) if r.get('p%d_stun_frame' % atk) is not None \
+                else r.get('p%d_stun_frame' % dfd)
+            if stun is not None:
+                v = _parse_stun(stun)
+                if v is not None:
+                    adv_measured = v
+                    adv_src = '帧数表StunFrame真源（%s）' % stun
+            if adv_measured is None:
+                # 真源 2：guard_time 防御硬直 + act_st 定位双方「恢复帧号」，
+                # 帧差 = 攻击方恢复帧号 − 防御方恢复帧号（正=攻方先动=有利）。
+                # ⚠ 不能拿「接触帧→恢复」的绝对帧数去减 guard_time（会混入 hitstop）。
+                g_dfd = r.get('p%d_guard_time' % dfd)
+                if isinstance(g_dfd, int) and g_dfd >= 0:
+                    dfd_free = None
+                    for k2 in range(i, min(len(rows), i + 70)):
+                        if (rows[k2].get('p%d_guard_time' % dfd) or 0) == 0:
+                            dfd_free = k2
+                            break
+                    st_atk = r.get('p%d_act_st' % atk)
+                    atk_free = None
+                    for k2 in range(i + 1, min(len(rows), i + 70)):
+                        if rows[k2].get('p%d_act_st' % atk) != st_atk:
+                            atk_free = k2
+                            break
+                    if dfd_free is not None and atk_free is not None:
+                        v = dfd_free - atk_free
+                        if abs(v) <= 40:
+                            adv_measured = v
+                            adv_src = 'guard_time真源（防方恢复idx%d − 攻方恢复idx%d）' % (dfd_free, atk_free)
         except Exception:
             pass
 
@@ -468,6 +503,7 @@ def analyze(path):
             'hitstop': hs_now,
             'contact_ok': hs_now > 0,
             'adv_measured': adv_measured,
+            'adv_src': adv_src,
             'opp_reaction': classify_reaction(rows, i, 3 - atk, hit),
             'def_option': classify_option(
                 rows, i, 3 - atk, hit,

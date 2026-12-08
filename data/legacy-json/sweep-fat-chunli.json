@@ -1,0 +1,170 @@
+{
+ "A602": {
+  "name": "Stand HP",
+  "command": "5HP",
+  "raw": "5>5+HP",
+  "block": -3,
+  "startup": 13
+ },
+ "A612": {
+  "name": "Crouch LK",
+  "command": "2LK",
+  "raw": "5>2>2+LK",
+  "block": -2,
+  "startup": 4
+ },
+ "A613": {
+  "name": "Crouch MK",
+  "command": "2MK",
+  "raw": "5>2>2+MK",
+  "block": -6,
+  "startup": 7
+ },
+ "A614": {
+  "name": "Crouch HK",
+  "command": "2HK",
+  "raw": "5>2>2+HK",
+  "block": -9,
+  "startup": 9
+ },
+ "A615": {
+  "name": "Crouch HK #2",
+  "command": "2HK",
+  "raw": "5",
+  "block": -9,
+  "startup": 9
+ },
+ "A658": {
+  "name": "Tenku Kick",
+  "command": "214P > HK",
+  "raw": "5>2>1>4>4+HP",
+  "block": -9,
+  "startup": 8
+ },
+ "A663": {
+  "name": "Orchid Palm #2",
+  "command": "214P > LP",
+  "raw": "5>5+LP",
+  "block": "-3(-23)",
+  "startup": 5
+ },
+ "A671": {
+  "name": "Senpu Kick #3",
+  "command": "214P > MK",
+  "raw": "5",
+  "block": "-7(-31)",
+  "startup": 10
+ },
+ "A664": {
+  "name": "Snake Strike #2",
+  "command": "214P > MP",
+  "raw": "5>5+MP",
+  "block": "-15(-4) / -28(-17)",
+  "startup": 6
+ },
+ "A666": {
+  "name": "Lotus Fist #2",
+  "command": "214P > HP",
+  "raw": "5>5+HP",
+  "block": -3,
+  "startup": 23
+ },
+ "A667": {
+  "name": "Forward Strike #2",
+  "command": "214P > LK",
+  "raw": "5>5+LK",
+  "block": "-4(-27)",
+  "startup": 8
+ },
+ "A668": {
+  "name": "Senpu Kick #2",
+  "command": "214P > MK",
+  "raw": "5>5+MK",
+  "block": "-7(-31)",
+  "startup": 10
+ },
+ "A669": {
+  "name": "Tenku Kick #2",
+  "command": "214P > HK",
+  "raw": "5>5+HK",
+  "block": -9,
+  "startup": 8
+ },
+ "A900": {
+  "name": "LP Kikoken",
+  "command": "46LP",
+  "raw": "4>5>6>6+LP",
+  "block": -7,
+  "startup": 15
+ },
+ "A901": {
+  "name": "MP Kikoken",
+  "command": "46MP",
+  "raw": "4>5>6>6+MP",
+  "block": -7,
+  "startup": 12
+ },
+ "A902": {
+  "name": "HP Kikoken",
+  "command": "46HP",
+  "raw": "4>5>6>6+HP",
+  "block": -6,
+  "startup": 11
+ },
+ "A904": {
+  "name": "OD Kikoken",
+  "command": "46PP",
+  "raw": "4>6>5+LP MP",
+  "block": 0,
+  "startup": 11
+ },
+ "A918": {
+  "name": "Lightning Kick Barrage",
+  "command": "236KK > KK",
+  "raw": "5>2>3>6>5+LK MK",
+  "block": -13,
+  "startup": 10
+ },
+ "A942": {
+  "name": "LK Spinning Bird Kick",
+  "command": "28LK",
+  "raw": "2>5>8>8+LK",
+  "block": -18,
+  "startup": 9
+ },
+ "A938": {
+  "name": "OD Hazanshu",
+  "command": "214KK",
+  "raw": "5>2>1>4>5+LK MK",
+  "block": -5,
+  "startup": 26
+ },
+ "A956": {
+  "name": "OD Tenshokyaku",
+  "command": "22KK",
+  "raw": "5>2>5>2>5+LK MK",
+  "block": -40,
+  "startup": 6
+ },
+ "A958": {
+  "name": "OD Tenshokyaku #2",
+  "command": "22KK",
+  "raw": "5",
+  "block": -40,
+  "startup": 6
+ },
+ "A1215": {
+  "name": "Hoyoku-sen",
+  "command": "236236K",
+  "raw": "5>2>3>6>3>2>3>6>6+HK",
+  "block": -35,
+  "startup": 11
+ },
+ "A1222": {
+  "name": "Soten Ranka (Critical Art)",
+  "command": "214214K (CA)",
+  "raw": "5>2>1>4>1>2>1>4>4+HK",
+  "block": -24,
+  "startup": 8
+ }
+}

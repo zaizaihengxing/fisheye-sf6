@@ -1,0 +1,86 @@
+{
+ "A990": {
+  "name": "Sinister Slide > Venomous Fang",
+  "command": "2PP > 5P",
+  "raw": "5>2+LP MP",
+  "block": "-25(-11)",
+  "startup": "11+19"
+ },
+ "A998": {
+  "name": "Sinister Slide > Heel Strike #2",
+  "command": "2PP > 5K",
+  "raw": "5>5+HK",
+  "block": -3,
+  "startup": "11+11"
+ },
+ "A994": {
+  "name": "Sinister Slide > Venomous Fang #2",
+  "command": "2PP > 5P",
+  "raw": "5>5+HP",
+  "block": "-25(-11)",
+  "startup": "11+19"
+ },
+ "A906": {
+  "name": "OD Nightshade Chaser (Bubble Burst)",
+  "command": "214PP > 6P (burst)",
+  "raw": "5>2>1>4>5+LP MP",
+  "block": "-2(4)",
+  "startup": 14
+ },
+ "A907": {
+  "name": "OD Nightshade Chaser (Bubble Burst) #2",
+  "command": "214PP > 6P (burst)",
+  "raw": "5>6>6+HP>5",
+  "block": "-2(4)",
+  "startup": 14
+ },
+ "A908": {
+  "name": "OD Nightshade Chaser (Bubble Burst) #3",
+  "command": "214PP > 6P (burst)",
+  "raw": "5",
+  "block": "-2(4)",
+  "startup": 14
+ },
+ "A945": {
+  "name": "OD Serpent Lash",
+  "command": "236PP",
+  "raw": "5>2>3>6>5+LP MP",
+  "block": "-14(-11)",
+  "startup": 21
+ },
+ "A957": {
+  "name": "MK Cruel Fate",
+  "command": "214MK",
+  "raw": "5>2>1>4>4+MK",
+  "block": -3,
+  "startup": 28
+ },
+ "A961": {
+  "name": "OD Cruel Fate",
+  "command": "214KK",
+  "raw": "5>2>1>4>5+LK MK",
+  "block": 2,
+  "startup": 28
+ },
+ "A1200": {
+  "name": "Deadly Implication",
+  "command": "236236K",
+  "raw": "5>2>3>6>3>2>3>6>6+HK",
+  "block": -46,
+  "startup": 10
+ },
+ "A1225": {
+  "name": "Tainted Talons",
+  "command": "214214P",
+  "raw": "5>2>1>4>1>2>1>4>4+HP",
+  "block": "-19(~)",
+  "startup": "7(88)"
+ },
+ "A1260": {
+  "name": "Claws of Ya Zi (Critical Art)",
+  "command": "236236P (CA)",
+  "raw": "5>2>3>6>3>2>3>6>6+HP",
+  "block": -36,
+  "startup": 10
+ }
+}

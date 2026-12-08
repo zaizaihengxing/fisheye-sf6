@@ -1,0 +1,178 @@
+{
+ "A645": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "6~8",
+  "startup": 4,
+  "air": false
+ },
+ "A661": {
+  "name": "Jump HK #3",
+  "command": "8HK",
+  "raw": "",
+  "block": "6~11",
+  "startup": 10,
+  "air": false
+ },
+ "A646": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "4~7",
+  "startup": 7,
+  "air": false
+ },
+ "A648": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "",
+  "block": "5~11",
+  "startup": 10,
+  "air": false
+ },
+ "A649": {
+  "name": "Jump HP #2",
+  "command": "8HP",
+  "raw": "",
+  "block": "5~11",
+  "startup": 10,
+  "air": false
+ },
+ "A651": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "1~8",
+  "startup": 5,
+  "air": false
+ },
+ "A653": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "",
+  "block": "6~11",
+  "startup": 10,
+  "air": false
+ },
+ "A654": {
+  "name": "Jump HK #2",
+  "command": "8HK",
+  "raw": "",
+  "block": "6~11",
+  "startup": 10,
+  "air": false
+ },
+ "A903": {
+  "name": "OD Phalanx",
+  "command": "623PP",
+  "raw": "",
+  "block": "4(5)",
+  "startup": 28,
+  "air": false
+ },
+ "A908": {
+  "name": "OD Phalanx #2",
+  "command": "623PP",
+  "raw": "",
+  "block": "4(5)",
+  "startup": 28,
+  "air": false
+ },
+ "A932": {
+  "name": "OD Dimachaerus",
+  "command": "214PP",
+  "raw": "",
+  "block": -12,
+  "startup": 16,
+  "air": false
+ },
+ "A946": {
+  "name": "OD Quadriga",
+  "command": "236KK",
+  "raw": "",
+  "block": -6,
+  "startup": 24,
+  "air": false
+ },
+ "A952": {
+  "name": "Procella",
+  "command": "214K > K",
+  "raw": "",
+  "block": -24,
+  "startup": "8+16",
+  "air": false
+ },
+ "A953": {
+  "name": "Procella #2",
+  "command": "214K > K",
+  "raw": "",
+  "block": -24,
+  "startup": "8+16",
+  "air": false
+ },
+ "A954": {
+  "name": "Procella #3",
+  "command": "214K > K",
+  "raw": "",
+  "block": -24,
+  "startup": "8+16",
+  "air": false
+ },
+ "A958": {
+  "name": "Tonitrus 2 #3",
+  "command": "214K > P > P",
+  "raw": "",
+  "block": -21,
+  "startup": "8+15+20",
+  "air": false
+ },
+ "A960": {
+  "name": "Tonitrus 2 #4",
+  "command": "214K > P > P",
+  "raw": "",
+  "block": -21,
+  "startup": "8+15+20",
+  "air": false
+ },
+ "A961": {
+  "name": "Tonitrus 2 #5",
+  "command": "214K > P > P",
+  "raw": "",
+  "block": -21,
+  "startup": "8+15+20",
+  "air": false
+ },
+ "A1200": {
+  "name": "Javelin of Marisa (Hold)",
+  "command": "236236P (hold)",
+  "raw": "",
+  "block": -42,
+  "startup": "42(6)",
+  "air": false
+ },
+ "A1201": {
+  "name": "Javelin of Marisa (Hold) #2",
+  "command": "236236P (hold)",
+  "raw": "",
+  "block": -42,
+  "startup": "42(6)",
+  "air": false
+ },
+ "A1208": {
+  "name": "Meteorite",
+  "command": "214214P",
+  "raw": "",
+  "block": "-44(-77)",
+  "startup": 9,
+  "air": false
+ },
+ "A1217": {
+  "name": "Goddess of the Hunt (Critical Art)",
+  "command": "236236K (CA)",
+  "raw": "",
+  "block": "-39(-33)",
+  "startup": 13,
+  "air": false
+ }
+}

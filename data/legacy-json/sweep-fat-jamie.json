@@ -1,0 +1,154 @@
+{
+ "A657": {
+  "name": "OD Luminous Dive Kick (Drink 1) #2",
+  "command": "214KK (air)",
+  "raw": "",
+  "block": null,
+  "startup": 11,
+  "air": true
+ },
+ "A912": {
+  "name": "OD Freeflow Kicks 3",
+  "command": "236PP > 6K > 6K",
+  "raw": "",
+  "block": -49,
+  "startup": 18,
+  "air": false
+ },
+ "A913": {
+  "name": "OD Freeflow Strikes 3 #2",
+  "command": "236PP > 6P > 6P",
+  "raw": "",
+  "block": -14,
+  "startup": 16,
+  "air": false
+ },
+ "A929": {
+  "name": "OD Freeflow Kicks 3 #2",
+  "command": "236PP > 6K > 6K",
+  "raw": "",
+  "block": -49,
+  "startup": 18,
+  "air": false
+ },
+ "A655": {
+  "name": "OD Luminous Dive Kick (Drink 1)",
+  "command": "214KK (air)",
+  "raw": "",
+  "block": null,
+  "startup": 11,
+  "air": true
+ },
+ "A620": {
+  "name": "OD Bakkai (Drink 2)",
+  "command": "236KK",
+  "raw": "",
+  "block": -43,
+  "startup": 18,
+  "air": false
+ },
+ "A650": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "0~6",
+  "startup": 5,
+  "air": false
+ },
+ "A651": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "6~7",
+  "startup": 7,
+  "air": false
+ },
+ "A652": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "",
+  "block": "4~11",
+  "startup": 10,
+  "air": false
+ },
+ "A654": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "",
+  "block": "4~9",
+  "startup": 7,
+  "air": false
+ },
+ "A914": {
+  "name": "OD Freeflow Strikes 3 #3",
+  "command": "236PP > 6P > 6P",
+  "raw": "",
+  "block": -14,
+  "startup": 16,
+  "air": false
+ },
+ "A954": {
+  "name": "OD Swagger Hermit Punch (Drink 4)",
+  "command": "214PP > 6P",
+  "raw": "",
+  "block": -23,
+  "startup": 20,
+  "air": false
+ },
+ "A977": {
+  "name": "OD Arrow Kick",
+  "command": "623KK",
+  "raw": "",
+  "block": -43,
+  "startup": 6,
+  "air": false
+ },
+ "A973": {
+  "name": "OD Arrow Kick #2",
+  "command": "623KK",
+  "raw": "",
+  "block": -43,
+  "startup": 6,
+  "air": false
+ },
+ "A612": {
+  "name": "LK Bakkai (Drink 2)",
+  "command": "236LK",
+  "raw": "",
+  "block": -12,
+  "startup": 18,
+  "air": false
+ },
+ "A659": {
+  "name": "MK Bakkai (Drink 2)",
+  "command": "236MK",
+  "raw": "",
+  "block": -16,
+  "startup": 22,
+  "air": false
+ },
+ "A679": {
+  "name": "HK Bakkai (Drink 2)",
+  "command": "236HK",
+  "raw": "",
+  "block": -17,
+  "startup": 25,
+  "air": false
+ },
+ "A1200": {
+  "name": "Breakin'",
+  "command": "236236K",
+  "raw": "",
+  "block": "-60(-93)",
+  "startup": 8,
+  "air": false
+ },
+ "A1215": {
+  "name": "Getsuga Saiho (Critical Art)",
+  "command": "236236P",
+  "raw": "",
+  "block": -27,
+  "startup": 10,
+  "air": false
+ }
+}

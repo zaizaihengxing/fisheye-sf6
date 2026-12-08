@@ -1,0 +1,138 @@
+{
+ "A651": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "5>5+LP",
+  "block": "0~5",
+  "startup": 4,
+  "air": false
+ },
+ "A657": {
+  "name": "OD Air Tatsumaki Senpukyaku #2",
+  "command": "214KK (air)",
+  "raw": "2>1>4>5+MK HK>5",
+  "block": null,
+  "startup": 11,
+  "air": true
+ },
+ "A652": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "5>5+MP",
+  "block": "7~9",
+  "startup": 8,
+  "air": false
+ },
+ "A653": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "5>5+HP",
+  "block": "4~11",
+  "startup": 9,
+  "air": false
+ },
+ "A654": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "5>5+LK",
+  "block": "1~6",
+  "startup": 6,
+  "air": false
+ },
+ "A655": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "5>5+MK",
+  "block": "4~9",
+  "startup": 7,
+  "air": false
+ },
+ "A656": {
+  "name": "OD Air Tatsumaki Senpukyaku",
+  "command": "214KK (air)",
+  "raw": "5>2>1>4>5+MK HK",
+  "block": null,
+  "startup": 11,
+  "air": true
+ },
+ "A906": {
+  "name": "OD Denjin Charge Hadoken",
+  "command": "236PP",
+  "raw": "5>2>3>6>5+MP HP",
+  "block": 2,
+  "startup": 12,
+  "air": false
+ },
+ "A936": {
+  "name": "OD Shoryuken",
+  "command": "623PP",
+  "raw": "5>6>2>3>6>5+MP HP",
+  "block": -40,
+  "startup": 6,
+  "air": false
+ },
+ "A941": {
+  "name": "OD Shoryuken #2",
+  "command": "623PP",
+  "raw": "5",
+  "block": -40,
+  "startup": 6,
+  "air": false
+ },
+ "A1009": {
+  "name": "OD Tatsumaki Senpukyaku",
+  "command": "214KK",
+  "raw": "5>2>1>4>5+MK HK",
+  "block": "-14(-32)",
+  "startup": 13,
+  "air": false
+ },
+ "A1031": {
+  "name": "OD High Blade Kick",
+  "command": "236KK",
+  "raw": "5>2>3>6>5+MK HK",
+  "block": -18,
+  "startup": 17,
+  "air": false
+ },
+ "A1040": {
+  "name": "OD Hashogeki",
+  "command": "214PP",
+  "raw": "5>2>1>4>5+MP HP",
+  "block": 3,
+  "startup": 18,
+  "air": false
+ },
+ "A1200": {
+  "name": "Shinku Hadoken",
+  "command": "236236P",
+  "raw": "5>2>3>6>3>2>3>6>6+HP",
+  "block": -24,
+  "startup": 7,
+  "air": false
+ },
+ "A1212": {
+  "name": "Shin Hashogeki",
+  "command": "214214P",
+  "raw": "5>2>1>4>1>2>1>4>4+HP",
+  "block": -20,
+  "startup": "12(18/50)",
+  "air": false
+ },
+ "A1216": {
+  "name": "Shin Hashogeki #2",
+  "command": "214214P",
+  "raw": "5",
+  "block": -20,
+  "startup": "12(18/50)",
+  "air": false
+ },
+ "A1238": {
+  "name": "Shin Shoryuken (Critical Art)",
+  "command": "236236K (CA)",
+  "raw": "5>2>3>6>3>2>3>6>6+HK",
+  "block": "-50(-54)",
+  "startup": 5,
+  "air": false
+ }
+}

@@ -26,7 +26,7 @@ import os
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _DATA = os.path.join(_HERE, 'data')
-_LEGACY = os.path.join(os.path.dirname(_HERE), 'sf6-db', '_归档', 'legacy-json-20261207')
+_LEGACY = os.path.join(_DATA, 'legacy-json')
 
 # ---------------------------------------------------------------- 结算待机
 # 实测（auto_045905.jsonl，嘉米 vs 阿鬼，19579 帧）：

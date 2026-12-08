@@ -1,0 +1,146 @@
+{
+ "A650": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "2~5",
+  "startup": 4,
+  "air": false
+ },
+ "A657": {
+  "name": "Jump HK #2",
+  "command": "8HK",
+  "raw": "",
+  "block": "6~11",
+  "startup": 12,
+  "air": false
+ },
+ "A651": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "6~7",
+  "startup": 8,
+  "air": false
+ },
+ "A652": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "",
+  "block": "4~11",
+  "startup": 9,
+  "air": false
+ },
+ "A653": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "1~6",
+  "startup": 6,
+  "air": false
+ },
+ "A654": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "",
+  "block": "5~9",
+  "startup": 8,
+  "air": false
+ },
+ "A655": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "",
+  "block": "6~11",
+  "startup": 12,
+  "air": false
+ },
+ "A914": {
+  "name": "OD Sun Shot",
+  "command": "236PP",
+  "raw": "",
+  "block": "1(2)",
+  "startup": "17(15)",
+  "air": false
+ },
+ "A911": {
+  "name": "OD Sun Shot #2",
+  "command": "236PP",
+  "raw": "",
+  "block": "1(2)",
+  "startup": "17(15)",
+  "air": false
+ },
+ "A1003": {
+  "name": "OD Sun Flare",
+  "command": "214PP",
+  "raw": "",
+  "block": 4,
+  "startup": 18,
+  "air": false
+ },
+ "A1071": {
+  "name": "MP Solar Burst",
+  "command": "214MP (air)",
+  "raw": "",
+  "block": null,
+  "startup": 22,
+  "air": true
+ },
+ "A1067": {
+  "name": "OD Solar Burst #2",
+  "command": "214PP (air)",
+  "raw": "",
+  "block": null,
+  "startup": 22,
+  "air": true
+ },
+ "A1074": {
+  "name": "OD Solar Burst",
+  "command": "214PP (air)",
+  "raw": "",
+  "block": null,
+  "startup": 22,
+  "air": true
+ },
+ "A1101": {
+  "name": "Sun Veil",
+  "command": "22K",
+  "raw": "",
+  "block": -3,
+  "startup": 6,
+  "air": false
+ },
+ "A1102": {
+  "name": "OD Sun Veil",
+  "command": "22KK",
+  "raw": "",
+  "block": -3,
+  "startup": 1,
+  "air": false
+ },
+ "A618": {
+  "name": "Vanishing Sun (air)",
+  "command": "2KKK",
+  "raw": "",
+  "block": 2,
+  "startup": 43,
+  "air": false
+ },
+ "A1202": {
+  "name": "Shining Sun",
+  "command": "236236K",
+  "raw": "",
+  "block": -99,
+  "startup": 11,
+  "air": false
+ },
+ "A1296": {
+  "name": "Cosmic Ray (Critical Art)",
+  "command": "236236P (CA)",
+  "raw": "",
+  "block": -45,
+  "startup": 20,
+  "air": false
+ }
+}

@@ -88,6 +88,21 @@ def build(cap_path, out_path):
             sum(e['damage'] for e in my_hits), sum(e['damage'] for e in opp_hits)))
     L.append('')
 
+    # 局面分布 + 时间片占比（L1 局面状态机 → L2 时间片，复盘主线：我靠什么放倒对手）
+    try:
+        import timeslice_lib as tsl
+        _head, _rows, _res = tsl.load(cap_path)
+        _ov = tsl.slice_overall(_rows, _res)
+        _br = tsl.slice_by_round(_rows, _res)
+        L.append('**局面时间片（复盘主线）**')
+        L.append('')
+        L.append('> %s' % tsl.summary_line(_ov))
+        for _ln in tsl.render(_ov, _br):
+            L.append(_ln)
+    except Exception as _e:
+        L.append('> （局面时间片分析不可用：%s）' % _e)
+    L.append('')
+
     # 猜拳分析（一击一次，按帧索引）
     mix_recs, mix_by_frame = [], {}
     try:
@@ -421,6 +436,41 @@ def build(cap_path, out_path):
             L.append('')
     except Exception as e:
         L.append('（习惯画像不可用：%s）' % e)
+        L.append('')
+
+    # ---- 1.9 赛前侦察（跨场累积，非本场单场画像）----
+    try:
+        import scout_lib
+        _sc = scout_lib.sheet(opp_key or '?')
+        if _sc:
+            L.append('### 1.9 赛前侦察：%s（跨场累积 %d 场 / %d 样本）' % (_sc['name'], _sc['matches'], _sc['samples']))
+            L.append('')
+            L.append('| 局面 | 样本 | 最爱 | 占比 | 置信 | 完整分布 |')
+            L.append('|---|---:|---|---:|---|---|')
+            _zh_cat = {'tech_delayed': '延迟拆投', 'tech_instant': '即时拆投', 'parry': '蓝防', 'impact': '迸发',
+                       'jump': '跳', 'reversal': '凹', 'mash': '抢招', 'block': '按住后退', 'block_late': '防晚', 'multi': '多键'}
+            _zh_sk = {'throw_mixup': '投择局面', 'close_pressure': '贴身压制(≤0.9m)', 'my_blocked': '我出手被防', 'knockdown': '击倒起攻'}
+            for _sk in ('throw_mixup', 'close_pressure', 'my_blocked', 'knockdown'):
+                _r = _sc['rows'].get(_sk)
+                if not _r:
+                    continue
+                _dist = '、'.join('%s×%d' % (_zh_cat.get(c, c), n)
+                                  for c, n in sorted((_r.get('cats') or {}).items(), key=lambda x: -x[1]))
+                L.append('| %s | %d | %s | %.0f%% | %s | %s |' % (
+                    _zh_sk.get(_sk, _sk), _r.get('n', 0), _zh_cat.get(_r.get('dominant'), _r.get('dominant')),
+                    (_r.get('share') or 0) * 100, _r.get('confidence'), _dist))
+            if _sc.get('advice'):
+                L.append('')
+                for _adv in _sc['advice']:
+                    L.append('> **对策：%s** — %s（练法：%s）' % (_adv.get('title'), _adv.get('phenomenon'), _adv.get('drill')))
+            L.append('')
+        else:
+            L.append('### 1.9 赛前侦察')
+            L.append('')
+            L.append('> 还没有 %s 的跨场习惯数据——多喂几场他的回放，打完自动累积。' % (_sc and _sc['name'] or '对手'))
+            L.append('')
+    except Exception as e:
+        L.append('（赛前侦察不可用：%s）' % e)
         L.append('')
 
     # ================= 七、行动 =================

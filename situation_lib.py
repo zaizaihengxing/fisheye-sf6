@@ -57,12 +57,30 @@ def load_capture(path):
 
 
 def is_result_frame(row):
-    """结算待机帧：任一方动作号落在 412/413。"""
+    """非对局帧（结算待机 / 开局待机）：任一方动作号落在 412/413/400/401。
+
+    - 412/413 = 结算待机（有人掉血、时间进行中，见 `action_lib.RESULT_IDLE`）。
+    - 400/401 = 开局待机（双方满血满时间，回合重置后的「准备」帧）。
+    两者都不是真实对局，归「非对局」，不进局面统计。
+    """
     for side in ('p1', 'p2'):
         a = row.get('%s_action' % side)
-        if a is not None and al._anum(a) in al.RESULT_IDLE:
+        if a is None:
+            continue
+        n = al._anum(a)
+        if n in al.RESULT_IDLE or n in (400, 401):
             return True
     return False
+
+
+def is_invalid_frame(row):
+    """无效/非对局帧：双方动作号都无效（None 或 -1）。
+
+    回放切换、战斗实例加载前后会出现大量这类帧，它们不是真实对局，
+    却会落进「待确认」桶污染时间片占比。统一归为「非对局」，不进局面统计。
+    """
+    acts = [row.get('%s_action' % s) for s in ('p1', 'p2')]
+    return all(a is None or a == -1 for a in acts)
 
 
 def _field_state(row, side):
@@ -117,6 +135,11 @@ def resolve_kind(char, side, f):
             return kd, src
         return '未知', pre + 'action_lib 与 act_st 表都没有覆盖'
     if agree is False:
+        # `action_lib` 给的是模糊桶（状态动画）时，act_st 若有明确 NEUTRAL 结论
+        # （站立/蹲/移动/跳跃等），采信 act_st——模糊桶不该压过明确结论。
+        if kd in VAGUE_KINDS and k2 in NEUTRAL:
+            return k2, pre + 'act_st=%s 派生（%s｜%s；action_lib 状态动画让位）' % (
+                f['act_st'], trust, rule)
         if kd != '未知':
             return kd, src
         return '未知', pre + 'act_st=%s 双边冲突，不采信（%s）' % (f['act_st'], rule)
@@ -157,7 +180,7 @@ def build(rows, me='p1', opp='p2', me_char=None, opp_char=None, with_adv=True, h
     n_result = 0
     src_stat = {me: Counter(), opp: Counter()}
     for r in rows:
-        gp = not is_result_frame(r)
+        gp = (not is_result_frame(r)) and (not is_invalid_frame(r))
         if not gp:
             n_result += 1
         st = {}
@@ -247,8 +270,14 @@ def _situation(m, o):
     """局面归类（按双方状态类；具体帧数看 `adv`）。
 
     优先级：不可动 > 有利 > 被压 > 不利 > 均势 > 待确认。
+
+    「状态动画」= 原地待机/过渡（无 hit 框、无位移，见 states.json 白名单）。
+    它不携带受击/防御/倒地信号（那些已被采集字段 `_field_state` 提前判出），
+    故视同中立态处理，不再落「待确认」。
     """
     mk, ok = m['kind'], o['kind']
+    mk = '中立' if mk == '状态动画' else mk
+    ok = '中立' if ok == '状态动画' else ok
     if mk in DOWN:
         return '不可动'
     if ok in DOWN:

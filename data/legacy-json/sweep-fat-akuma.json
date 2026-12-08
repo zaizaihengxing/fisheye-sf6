@@ -1,0 +1,290 @@
+{
+ "A605": {
+  "name": "Viscera Piercer",
+  "command": "5MP > MP",
+  "raw": "",
+  "block": -6,
+  "startup": 7,
+  "air": false
+ },
+ "A650": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "0~5",
+  "startup": 4,
+  "air": false
+ },
+ "A656": {
+  "name": "Aerial Tatsumaki Zanku-kyaku #2",
+  "command": "214K (air)",
+  "raw": "",
+  "block": null,
+  "startup": 11,
+  "air": true
+ },
+ "A651": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "5~7",
+  "startup": 8,
+  "air": false
+ },
+ "A608": {
+  "name": "Kongou Kokuretsuzan (KKZ)",
+  "command": "22PPP",
+  "raw": "",
+  "block": -39,
+  "startup": 8,
+  "air": false
+ },
+ "A653": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "1~6",
+  "startup": 6,
+  "air": false
+ },
+ "A654": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "",
+  "block": "4~9",
+  "startup": 7,
+  "air": false
+ },
+ "A655": {
+  "name": "Aerial Tatsumaki Zanku-kyaku",
+  "command": "214K (air)",
+  "raw": "",
+  "block": null,
+  "startup": 11,
+  "air": true
+ },
+ "A604": {
+  "name": "Viscera Piercer #2",
+  "command": "5MP > MP",
+  "raw": "",
+  "block": -6,
+  "startup": 7,
+  "air": false
+ },
+ "A900": {
+  "name": "LP Gou Hadoken",
+  "command": "236LP",
+  "raw": "",
+  "block": -4,
+  "startup": 16,
+  "air": false
+ },
+ "A906": {
+  "name": "LP Gou Hadoken #2",
+  "command": "236LP",
+  "raw": "",
+  "block": -4,
+  "startup": 16,
+  "air": false
+ },
+ "A902": {
+  "name": "MP Gou Hadoken",
+  "command": "236MP",
+  "raw": "",
+  "block": -6,
+  "startup": 14,
+  "air": false
+ },
+ "A907": {
+  "name": "MP Gou Hadoken #2",
+  "command": "236MP",
+  "raw": "",
+  "block": -6,
+  "startup": 14,
+  "air": false
+ },
+ "A667": {
+  "name": "HP Gou Hadoken",
+  "command": "236HP",
+  "raw": "",
+  "block": -8,
+  "startup": 12,
+  "air": false
+ },
+ "A904": {
+  "name": "OD Gou Hadoken",
+  "command": "236PP",
+  "raw": "",
+  "block": 2,
+  "startup": "12~27",
+  "air": false
+ },
+ "A909": {
+  "name": "OD Gou Hadoken #2",
+  "command": "236PP",
+  "raw": "",
+  "block": 2,
+  "startup": "12~27",
+  "air": false
+ },
+ "A964": {
+  "name": "OD Gou Shoryuken",
+  "command": "623PP",
+  "raw": "",
+  "block": -41,
+  "startup": 6,
+  "air": false
+ },
+ "A972": {
+  "name": "OD Gou Shoryuken #2",
+  "command": "623PP",
+  "raw": "",
+  "block": -41,
+  "startup": 6,
+  "air": false
+ },
+ "A978": {
+  "name": "OD Adamant Flame follow-up",
+  "command": "214PP > 6P",
+  "raw": "",
+  "block": -18,
+  "startup": 7,
+  "air": false
+ },
+ "A986": {
+  "name": "OD Adamant Flame follow-up #2",
+  "command": "214PP > 6P",
+  "raw": "",
+  "block": -18,
+  "startup": 7,
+  "air": false
+ },
+ "A987": {
+  "name": "OD Adamant Flame follow-up #3",
+  "command": "214PP > 6P",
+  "raw": "",
+  "block": -18,
+  "startup": 7,
+  "air": false
+ },
+ "A1027": {
+  "name": "OD Tatsumaki Zanku-kyaku",
+  "command": "214KK",
+  "raw": "",
+  "block": -17,
+  "startup": 13,
+  "air": false
+ },
+ "A991": {
+  "name": "Demon Raid > Demon Blade Kick",
+  "command": "236K > K",
+  "raw": "",
+  "block": "-5(5)",
+  "startup": "18+13",
+  "air": false
+ },
+ "A1001": {
+  "name": "Demon Raid > Demon Guillotine #2",
+  "command": "236K > P",
+  "raw": "",
+  "block": "4(10)",
+  "startup": "18+16",
+  "air": false
+ },
+ "A1012": {
+  "name": "OD Demon Raid > Demon Guillotine #3",
+  "command": "236KK > P",
+  "raw": "",
+  "block": "4(10)",
+  "startup": "16+16",
+  "air": false
+ },
+ "A1000": {
+  "name": "Demon Raid > Demon Blade Kick #2",
+  "command": "236K > K",
+  "raw": "",
+  "block": "-5(5)",
+  "startup": "18+13",
+  "air": false
+ },
+ "A1010": {
+  "name": "OD Demon Raid > Demon Blade Kick #3",
+  "command": "236KK > K",
+  "raw": "",
+  "block": "-5(5)",
+  "startup": "16+13",
+  "air": false
+ },
+ "A1011": {
+  "name": "OD Demon Raid > Demon Blade Kick #4",
+  "command": "236KK > K",
+  "raw": "",
+  "block": "-5(5)",
+  "startup": "16+13",
+  "air": false
+ },
+ "A992": {
+  "name": "OD Demon Raid > Demon Blade Kick",
+  "command": "236KK > K",
+  "raw": "",
+  "block": "-5(5)",
+  "startup": "16+13",
+  "air": false
+ },
+ "A1008": {
+  "name": "OD Demon Raid > Demon Guillotine #2",
+  "command": "236KK > P",
+  "raw": "",
+  "block": "4(10)",
+  "startup": "16+16",
+  "air": false
+ },
+ "A1007": {
+  "name": "OD Demon Raid > Demon Blade Kick #2",
+  "command": "236KK > K",
+  "raw": "",
+  "block": "-5(5)",
+  "startup": "16+13",
+  "air": false
+ },
+ "A1200": {
+  "name": "Messatsu Gohado",
+  "command": "236236P",
+  "raw": "",
+  "block": -41,
+  "startup": 10,
+  "air": false
+ },
+ "A1213": {
+  "name": "Empyrean's End",
+  "command": "214214P",
+  "raw": "",
+  "block": -35,
+  "startup": "9(2)",
+  "air": false
+ },
+ "A1225": {
+  "name": "Sip of Calamity",
+  "command": "236236K",
+  "raw": "",
+  "block": -41,
+  "startup": "8(2)",
+  "air": false
+ },
+ "A1022": {
+  "name": "Misogi",
+  "command": "214214K",
+  "raw": "",
+  "block": "-58(-57)",
+  "startup": "5(9~10)",
+  "air": false
+ },
+ "A1023": {
+  "name": "Misogi #2",
+  "command": "214214K",
+  "raw": "",
+  "block": "-58(-57)",
+  "startup": "5(9~10)",
+  "air": false
+ }
+}

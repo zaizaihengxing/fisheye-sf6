@@ -35,9 +35,58 @@ P_FIELDS = [
     'pl_input_new', 'pl_sw_new', 'act_st', 'act_dir', 'rl_dir',
     'combo_cnt', 'guard_st', 'guard_time', 'sp_armor', 'pl_jump_st',
     'hit_stop', 'catch_flag', 'muteki_time',
+    # 打康 / 确反（2026-12-09 补）：counter_dm_flag=打康, counter_fw_flag=确反(惩罚康),
+    # counter_trg=触发计数, damage_type/dmg_attr=伤害属性, just_dm_flag=精准格挡
+    'counter_dm_flag', 'counter_fw_flag', 'counter_trg',
+    'damage_type', 'dmg_attr', 'just_dm_flag',
 ]
 NUMERIC = {'System.Int32', 'System.UInt32', 'System.Int16', 'System.UInt16',
            'System.Byte', 'System.SByte', 'System.Single', 'System.Int64', 'System.Boolean'}
+
+# ---------- 帧数表（游戏本体帧差真源）----------
+# 路径由 _probe_framemeter.py / _calib_adv.py 验证：训练房开「帧数表显示」后，
+# TrainingManager → _tCommon → SnapShotDatas[0] → _DisplayData → FrameMeterSSData → MeterDatas[i]
+#   MeterDatas[0]=P1  [1]=P2
+#   StunFrame=硬直差（帧差真源）  ApperFrame=发生  WholeFrame=总帧  MeatyFrame=压起身
+# 这是游戏自己算好的帧差，**不是推算值**——分析层应优先读它，读不到才退化为推算。
+METER_PATH = [('_tCommon', None), ('SnapShotDatas', 0), ('_DisplayData', None),
+              ('FrameMeterSSData', None), ('MeterDatas', None)]
+METER_SCALARS = ['PrevFrameType', 'StartFrameData', 'WholeFrame', 'MainGauge',
+                 'EndGauge', 'IsChangeSkill', 'ApperFrame', 'MeatyFrame',
+                 'StunFrame', 'HighAndLowType']
+
+
+def _meter_handle(b):
+    """帧数表 MeterDatas 数组句柄；不在训练房/没开帧数表显示时抛异常。"""
+    tm = b.req({'op': 'singleton.get', 'name': 'app.training.TrainingManager'})
+    h = (tm.get('result') or {}).get('h')
+    if not h:
+        raise RuntimeError('TrainingManager 拿不到（不在训练房？）')
+    for name, idx in METER_PATH:
+        r = b.req({'op': 'field.get', 'h': h, 'name': name})
+        res = r.get('result')
+        if not (isinstance(res, dict) and res.get('h')):
+            raise RuntimeError('帧数表路径断在 %s' % name)
+        h = res['h']
+        if idx is not None:
+            els = (b.req({'op': 'array.get', 'h': h, 'index': idx}).get('result') or {}).get('values') or []
+            if not els:
+                raise RuntimeError('帧数表 %s 数组为空（帧数表显示开了吗？）' % name)
+            h = els[idx].get('h')
+    return h
+
+
+def _read_meter(b, mh, i):
+    """读某一方（i=0 P1 / 1 P2）的帧数表标量。无数据返回 None。"""
+    it = b.req({'op': 'method.call', 'h': mh, 'name': 'get_Item',
+                'sig': ['System.Int32'], 'args': [i]})
+    ih = (it.get('result') or {}).get('h')
+    if not ih:
+        return None
+    vals = {}
+    for f in METER_SCALARS:
+        vals[f] = b.val(b.req({'op': 'field.get', 'h': ih, 'name': f}))
+    return vals
 
 # 已知非招式动作号
 STATE_IDS = {1: '站立', 2: '待机', 4: '站立(P2)', 5: '蹲', 6: '落地硬直', 7: '落地硬直B',
@@ -94,7 +143,31 @@ class Bridge:
         r = json.loads(self.ws.recv())
         if not r.get('ok'):
             raise RuntimeError('配对失败：%s' % r)
+        self._meter = None          # 惰性：帧数表句柄（训练房开帧数表显示才可用）
         self.resolve()
+
+    def meter(self):
+        """帧数表 MeterDatas 句柄（游戏本体帧差真源）。惰性解析，失败返回 None。
+
+        训练房开「帧数表显示」且出过招后，StunFrame 才是有效值；
+        没开显示/不在训练房时返回 None，调用方应降级为推算，不抛错。
+        """
+        if self._meter is None:
+            try:
+                self._meter = _meter_handle(self)
+            except Exception:
+                self._meter = False      # 标记「不可用」，避免每帧重试
+        return self._meter or None
+
+    def meter_row(self):
+        """读双方帧数表标量 {p1: {...}, p2: {...}}；不可用时返回 None。"""
+        mh = self.meter()
+        if not mh:
+            return None
+        try:
+            return {'p1': _read_meter(self, mh, 0), 'p2': _read_meter(self, mh, 1)}
+        except Exception:
+            return None
 
     def resolve(self):
         self.battle = self.hg({'op': 'type.find', 'name': 'gBattle'})
@@ -288,6 +361,13 @@ class Bridge:
             else:
                 row['p%d_sa' % (i + 1)] = None
                 row['p%d_sa_max' % (i + 1)] = None
+        # 帧数表帧差真源（训练房开了帧数表显示才有；否则 None，调用方降级推算）
+        m = self.meter_row()
+        for i, key in ((0, 'p1'), (1, 'p2')):
+            rec = (m or {}).get(key) or {}
+            for f, out in (('StunFrame', 'stun_frame'), ('ApperFrame', 'apper_frame'),
+                           ('WholeFrame', 'whole_frame'), ('MeatyFrame', 'meaty_frame')):
+                row['%s_%s' % (key, out)] = rec.get(f)
         return row
 
 

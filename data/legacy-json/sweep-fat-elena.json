@@ -1,0 +1,154 @@
+{
+ "A650": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "1~6",
+  "startup": 5,
+  "air": false
+ },
+ "A667": {
+  "name": "Soaring Raid #2",
+  "command": "8LP > 8MK",
+  "raw": "",
+  "block": 8,
+  "startup": 6,
+  "air": false
+ },
+ "A655": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "5~7",
+  "startup": 8,
+  "air": false
+ },
+ "A657": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "",
+  "block": "5~11",
+  "startup": 10,
+  "air": false
+ },
+ "A659": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "-2~5",
+  "startup": 5,
+  "air": false
+ },
+ "A661": {
+  "name": "Soaring Raid #3",
+  "command": "8LP > 8MK",
+  "raw": "",
+  "block": 8,
+  "startup": 6,
+  "air": false
+ },
+ "A663": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "",
+  "block": "7~11",
+  "startup": 10,
+  "air": false
+ },
+ "A649": {
+  "name": "Soaring Raid",
+  "command": "8LP > 8MK",
+  "raw": "",
+  "block": 8,
+  "startup": 6,
+  "air": false
+ },
+ "A903": {
+  "name": "OD Rhino Horn",
+  "command": "236KK",
+  "raw": "",
+  "block": "-9(-3)",
+  "startup": 11,
+  "air": false
+ },
+ "A915": {
+  "name": "OD Scratch Wheel",
+  "command": "623KK",
+  "raw": "",
+  "block": -46,
+  "startup": 6,
+  "air": false
+ },
+ "A916": {
+  "name": "OD Scratch Wheel #2",
+  "command": "623KK",
+  "raw": "",
+  "block": -46,
+  "startup": 6,
+  "air": false
+ },
+ "A923": {
+  "name": "OD Spin Scythe > Lynx Whirl",
+  "command": "214KK > 6P",
+  "raw": "",
+  "block": "-10/-18/-20",
+  "startup": 18,
+  "air": false
+ },
+ "A959": {
+  "name": "OD Spin Scythe > Lynx Whirl #2",
+  "command": "214KK > 6P",
+  "raw": "",
+  "block": "-10/-18/-20",
+  "startup": 18,
+  "air": false
+ },
+ "A932": {
+  "name": "OD Moon Glider Follow-up",
+  "command": "214PP > 6P",
+  "raw": "",
+  "block": -19,
+  "startup": 16,
+  "air": false
+ },
+ "A935": {
+  "name": "OD Moon Glider Follow-up #2",
+  "command": "214PP > 6P",
+  "raw": "",
+  "block": -19,
+  "startup": 16,
+  "air": false
+ },
+ "A1200": {
+  "name": "Meteor Volley",
+  "command": "236236K",
+  "raw": "",
+  "block": -68,
+  "startup": 7,
+  "air": false
+ },
+ "A1201": {
+  "name": "Meteor Volley #2",
+  "command": "236236K",
+  "raw": "",
+  "block": -68,
+  "startup": 7,
+  "air": false
+ },
+ "A1203": {
+  "name": "Revival Dance",
+  "command": "236236P",
+  "raw": "",
+  "block": -47,
+  "startup": 12,
+  "air": false
+ },
+ "A1215": {
+  "name": "Song of the Grasslands (Critical Art)",
+  "command": "214214K (CA)",
+  "raw": "",
+  "block": -54,
+  "startup": 8,
+  "air": false
+ }
+}

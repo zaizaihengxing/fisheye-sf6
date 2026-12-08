@@ -1,0 +1,250 @@
+{
+ "A600": {
+  "name": "Stand LP",
+  "command": "5LP",
+  "raw": "",
+  "block": 2,
+  "startup": 7,
+  "air": false
+ },
+ "A604": {
+  "name": "Stand MP",
+  "command": "5MP",
+  "raw": "",
+  "block": -2,
+  "startup": 9,
+  "air": false
+ },
+ "A637": {
+  "name": "Stand HP",
+  "command": "5HP",
+  "raw": "",
+  "block": -3,
+  "startup": 16,
+  "air": false
+ },
+ "A609": {
+  "name": "Stand HP #2",
+  "command": "5HP",
+  "raw": "",
+  "block": -3,
+  "startup": 16,
+  "air": false
+ },
+ "A611": {
+  "name": "Stand LK",
+  "command": "5LK",
+  "raw": "",
+  "block": -4,
+  "startup": 7,
+  "air": false
+ },
+ "A613": {
+  "name": "Stand MK",
+  "command": "5MK",
+  "raw": "",
+  "block": -4,
+  "startup": 10,
+  "air": false
+ },
+ "A615": {
+  "name": "Stand HK",
+  "command": "5HK",
+  "raw": "",
+  "block": 1,
+  "startup": 13,
+  "air": false
+ },
+ "A617": {
+  "name": "Crouch LP",
+  "command": "2LP",
+  "raw": "",
+  "block": 1,
+  "startup": 6,
+  "air": false
+ },
+ "A621": {
+  "name": "Crouch MP",
+  "command": "2MP",
+  "raw": "",
+  "block": -1,
+  "startup": 8,
+  "air": false
+ },
+ "A623": {
+  "name": "Crouch HP",
+  "command": "2HP",
+  "raw": "",
+  "block": -20,
+  "startup": 11,
+  "air": false
+ },
+ "A627": {
+  "name": "Crouch LK",
+  "command": "2LK",
+  "raw": "",
+  "block": -3,
+  "startup": 4,
+  "air": false
+ },
+ "A631": {
+  "name": "Crouch MK",
+  "command": "2MK",
+  "raw": "",
+  "block": -2,
+  "startup": 9,
+  "air": false
+ },
+ "A633": {
+  "name": "Crouch HK",
+  "command": "2HK",
+  "raw": "",
+  "block": -13,
+  "startup": 12,
+  "air": false
+ },
+ "A640": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": 8,
+  "startup": 5,
+  "air": false
+ },
+ "A653": {
+  "name": "Jump HK #3",
+  "command": "8HK",
+  "raw": "",
+  "block": "8~11",
+  "startup": 10,
+  "air": false
+ },
+ "A641": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "7~11",
+  "startup": 8,
+  "air": false
+ },
+ "A642": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "",
+  "block": "7~13",
+  "startup": 9,
+  "air": false
+ },
+ "A643": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "-1~8",
+  "startup": 5,
+  "air": false
+ },
+ "A644": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "",
+  "block": "3~11",
+  "startup": 8,
+  "air": false
+ },
+ "A647": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "",
+  "block": "8~11",
+  "startup": 10,
+  "air": false
+ },
+ "A645": {
+  "name": "Jump HK #2",
+  "command": "8HK",
+  "raw": "",
+  "block": "8~11",
+  "startup": 10,
+  "air": false
+ },
+ "A655": {
+  "name": "Hellstab",
+  "command": "3MP",
+  "raw": "",
+  "block": -3,
+  "startup": 7,
+  "air": false
+ },
+ "A682": {
+  "name": "Knee Hammer",
+  "command": "6MK",
+  "raw": "",
+  "block": "-4(2)",
+  "startup": 14,
+  "air": false
+ },
+ "A660": {
+  "name": "Headbutt",
+  "command": "6HP",
+  "raw": "",
+  "block": 4,
+  "startup": 14,
+  "air": false
+ },
+ "A662": {
+  "name": "Cyclone Wheel Kick",
+  "command": "6HK",
+  "raw": "",
+  "block": "-9(-5)",
+  "startup": "22(24)",
+  "air": false
+ },
+ "A685": {
+  "name": "Smetana Dropkick",
+  "command": "3HK",
+  "raw": "",
+  "block": -18,
+  "startup": 16,
+  "air": false
+ },
+ "A678": {
+  "name": "Power Stomps 2",
+  "command": "22MK > MK > MK",
+  "raw": "",
+  "block": -10,
+  "startup": 10,
+  "air": false
+ },
+ "A679": {
+  "name": "Power Stomps 2 #2",
+  "command": "22MK > MK > MK",
+  "raw": "",
+  "block": -10,
+  "startup": 10,
+  "air": false
+ },
+ "A680": {
+  "name": "Power Stomps 2 #3",
+  "command": "22MK > MK > MK",
+  "raw": "",
+  "block": -10,
+  "startup": 10,
+  "air": false
+ },
+ "A900": {
+  "name": "Double Lariat",
+  "command": "PP",
+  "raw": "",
+  "block": "-12(-41)",
+  "startup": 15,
+  "air": false
+ },
+ "A901": {
+  "name": "OD Double Lariat",
+  "command": "PPP",
+  "raw": "",
+  "block": "-11(-30)",
+  "startup": 12,
+  "air": false
+ }
+}

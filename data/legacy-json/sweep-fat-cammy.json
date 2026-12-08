@@ -1,0 +1,338 @@
+{
+ "A645": {
+  "name": "Aerial Killer Bee Spin #2",
+  "command": "214214P (air)",
+  "raw": "",
+  "block": null,
+  "startup": 13,
+  "air": true
+ },
+ "A643": {
+  "name": "OD Cannon Strike",
+  "command": "214KK (air)",
+  "raw": "",
+  "block": null,
+  "startup": 13,
+  "air": true
+ },
+ "A640": {
+  "name": "Aerial Killer Bee Spin",
+  "command": "214214P (air)",
+  "raw": "",
+  "block": null,
+  "startup": 13,
+  "air": true
+ },
+ "A600": {
+  "name": "Stand LP",
+  "command": "5LP",
+  "raw": "",
+  "block": -2,
+  "startup": 4,
+  "air": false
+ },
+ "A604": {
+  "name": "Stand MP",
+  "command": "5MP",
+  "raw": "",
+  "block": -1,
+  "startup": 6,
+  "air": false
+ },
+ "A606": {
+  "name": "Stand HP",
+  "command": "5HP",
+  "raw": "",
+  "block": -3,
+  "startup": 8,
+  "air": false
+ },
+ "A609": {
+  "name": "Stand LK",
+  "command": "5LK",
+  "raw": "",
+  "block": -3,
+  "startup": 5,
+  "air": false
+ },
+ "A612": {
+  "name": "Stand MK",
+  "command": "5MK",
+  "raw": "",
+  "block": -4,
+  "startup": 8,
+  "air": false
+ },
+ "A615": {
+  "name": "Stand HK",
+  "command": "5HK",
+  "raw": "",
+  "block": -3,
+  "startup": 11,
+  "air": false
+ },
+ "A616": {
+  "name": "Stand HK #2",
+  "command": "5HK",
+  "raw": "",
+  "block": -3,
+  "startup": 11,
+  "air": false
+ },
+ "A618": {
+  "name": "Crouch LP",
+  "command": "2LP",
+  "raw": "",
+  "block": -2,
+  "startup": 4,
+  "air": false
+ },
+ "A622": {
+  "name": "Crouch MP",
+  "command": "2MP",
+  "raw": "",
+  "block": -2,
+  "startup": 7,
+  "air": false
+ },
+ "A623": {
+  "name": "Crouch MP #2",
+  "command": "2MP",
+  "raw": "",
+  "block": -2,
+  "startup": 7,
+  "air": false
+ },
+ "A625": {
+  "name": "Crouch HP",
+  "command": "2HP",
+  "raw": "",
+  "block": 1,
+  "startup": 10,
+  "air": false
+ },
+ "A628": {
+  "name": "Crouch LK",
+  "command": "2LK",
+  "raw": "",
+  "block": -2,
+  "startup": 5,
+  "air": false
+ },
+ "A632": {
+  "name": "Crouch MK",
+  "command": "2MK",
+  "raw": "",
+  "block": -5,
+  "startup": 8,
+  "air": false
+ },
+ "A635": {
+  "name": "Crouch HK",
+  "command": "2HK",
+  "raw": "",
+  "block": -10,
+  "startup": 9,
+  "air": false
+ },
+ "A638": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "2~5",
+  "startup": 4,
+  "air": false
+ },
+ "A639": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "6~9",
+  "startup": 6,
+  "air": false
+ },
+ "A641": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "2~6",
+  "startup": 4,
+  "air": false
+ },
+ "A642": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "",
+  "block": "8~9",
+  "startup": 7,
+  "air": false
+ },
+ "A648": {
+  "name": "Assault Blade",
+  "command": "4HK",
+  "raw": "",
+  "block": -7,
+  "startup": 9,
+  "air": false
+ },
+ "A649": {
+  "name": "Delayed Ripper",
+  "command": "6HK",
+  "raw": "",
+  "block": -12,
+  "startup": 18,
+  "air": false
+ },
+ "A900": {
+  "name": "LK Spiral Arrow",
+  "command": "236LK",
+  "raw": "",
+  "block": "-12(0)",
+  "startup": 9,
+  "air": false
+ },
+ "A902": {
+  "name": "MK Spiral Arrow",
+  "command": "236MK",
+  "raw": "",
+  "block": "-14(0)",
+  "startup": 9,
+  "air": false
+ },
+ "A904": {
+  "name": "HK Spiral Arrow",
+  "command": "236HK",
+  "raw": "",
+  "block": "-12(-1)",
+  "startup": 15,
+  "air": false
+ },
+ "A908": {
+  "name": "HK Spiral Arrow #2",
+  "command": "236HK",
+  "raw": "",
+  "block": "-12(-1)",
+  "startup": 15,
+  "air": false
+ },
+ "A910": {
+  "name": "OD Spiral Arrow",
+  "command": "236KK",
+  "raw": "",
+  "block": -14,
+  "startup": 13,
+  "air": false
+ },
+ "A923": {
+  "name": "OD Cannon Spike",
+  "command": "623KK",
+  "raw": "",
+  "block": -40,
+  "startup": 6,
+  "air": false
+ },
+ "A932": {
+  "name": "OD Cannon Spike #2",
+  "command": "623KK",
+  "raw": "",
+  "block": -40,
+  "startup": 6,
+  "air": false
+ },
+ "A926": {
+  "name": "OD Cannon Spike #3",
+  "command": "623KK",
+  "raw": "",
+  "block": -40,
+  "startup": 6,
+  "air": false
+ },
+ "A935": {
+  "name": "LP Quick Spin Knuckle",
+  "command": "214LP",
+  "raw": "",
+  "block": -3,
+  "startup": 21,
+  "air": false
+ },
+ "A936": {
+  "name": "MP Quick Spin Knuckle",
+  "command": "214MP",
+  "raw": "",
+  "block": -2,
+  "startup": 24,
+  "air": false
+ },
+ "A937": {
+  "name": "HP Quick Spin Knuckle",
+  "command": "214HP",
+  "raw": "",
+  "block": 3,
+  "startup": 28,
+  "air": false
+ },
+ "A938": {
+  "name": "OD Quick Spin Knuckle",
+  "command": "214PP",
+  "raw": "",
+  "block": -2,
+  "startup": "25(28)",
+  "air": false
+ },
+ "A951": {
+  "name": "OD Hooligan Combination > Reverse Edge",
+  "command": "236PP > 2K",
+  "raw": "",
+  "block": -2,
+  "startup": "20+18",
+  "air": false
+ },
+ "A989": {
+  "name": "OD Hooligan Combination > Reverse Edge #2",
+  "command": "236PP > 2K",
+  "raw": "",
+  "block": -2,
+  "startup": "20+18",
+  "air": false
+ },
+ "A992": {
+  "name": "OD Hooligan Combination > Reverse Edge #3",
+  "command": "236PP > 2K",
+  "raw": "",
+  "block": -2,
+  "startup": "20+18",
+  "air": false
+ },
+ "A1210": {
+  "name": "Killer Bee Spin",
+  "command": "214214P",
+  "raw": "",
+  "block": "-24(-18)",
+  "startup": 13,
+  "air": false
+ },
+ "A1212": {
+  "name": "Killer Bee Spin #2",
+  "command": "214214P",
+  "raw": "",
+  "block": "-24(-18)",
+  "startup": 13,
+  "air": false
+ },
+ "A1215": {
+  "name": "Killer Bee Spin #3",
+  "command": "214214P",
+  "raw": "",
+  "block": "-24(-18)",
+  "startup": 13,
+  "air": false
+ },
+ "A1241": {
+  "name": "Delta Red Assault (Critical Art)",
+  "command": "236236P (CA)",
+  "raw": "",
+  "block": "-33(-23)",
+  "startup": 9,
+  "air": false
+ }
+}

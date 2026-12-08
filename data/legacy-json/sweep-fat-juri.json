@@ -1,0 +1,98 @@
+{
+ "A912": {
+  "name": "OD Fuhajin",
+  "command": "214KK",
+  "raw": "5>2>1>4>5+MK HK",
+  "block": -12,
+  "startup": 12,
+  "air": false
+ },
+ "A922": {
+  "name": "OD Saihasho",
+  "command": "236LKMK",
+  "raw": "5>2>3>6>5+LK MK",
+  "block": -2,
+  "startup": 11,
+  "air": false
+ },
+ "A932": {
+  "name": "OD Ankensatsu",
+  "command": "236LKHK",
+  "raw": "5>2>3>6>5+LK HK",
+  "block": -8,
+  "startup": 24,
+  "air": false
+ },
+ "A943": {
+  "name": "OD Go Ohsatsu",
+  "command": "236MKHK",
+  "raw": "5>2>3>6>5+MK HK",
+  "block": -16,
+  "startup": 18,
+  "air": false
+ },
+ "A990": {
+  "name": "OD Tenserin",
+  "command": "623PP",
+  "raw": "5>6>2>3>6>5+MP HP",
+  "block": -48,
+  "startup": 6,
+  "air": false
+ },
+ "A991": {
+  "name": "OD Tenserin #2",
+  "command": "623PP",
+  "raw": "5",
+  "block": -48,
+  "startup": 6,
+  "air": false
+ },
+ "A994": {
+  "name": "OD Tenserin #3",
+  "command": "623PP",
+  "raw": "5",
+  "block": -48,
+  "startup": 6,
+  "air": false
+ },
+ "A1202": {
+  "name": "Sakkai Fuhazan (0 stock)",
+  "command": "236236K",
+  "raw": "5>2>3>6>3>2>3>6>6+HK",
+  "block": -32,
+  "startup": 7,
+  "air": false
+ },
+ "A1201": {
+  "name": "Sakkai Fuhazan (1 stock)",
+  "command": "236236K (hold)",
+  "raw": "5",
+  "block": -32,
+  "startup": 7,
+  "air": false
+ },
+ "A1216": {
+  "name": "Feng Shui Engine (dash)",
+  "command": "214214P (hold)",
+  "raw": "5>2>1>4>1>2>1>4>4+HP",
+  "block": "-17(-7)",
+  "startup": 9,
+  "air": false
+ },
+ "A1215": {
+  "name": "Feng Shui Engine (dash) #2",
+  "command": "214214P (hold)",
+  "raw": "5",
+  "block": "-17(-7)",
+  "startup": 9,
+  "air": false
+ },
+ "A1226": {
+  "name": "Kaisen Dankai Raku",
+  "command": "214214K",
+  "raw": "5>2>1>4>1>2>1>4>4+HK",
+  "block": -36,
+  "startup": 10,
+  "air": false
+ }
+}

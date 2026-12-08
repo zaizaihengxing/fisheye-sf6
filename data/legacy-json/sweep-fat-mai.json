@@ -1,0 +1,162 @@
+{
+ "A600": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "3~6",
+  "startup": 4,
+  "air": false
+ },
+ "A628": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "3~7",
+  "startup": 7,
+  "air": false
+ },
+ "A629": {
+  "name": "Jump MP #2",
+  "command": "8MP",
+  "raw": "",
+  "block": "3~7",
+  "startup": 7,
+  "air": false
+ },
+ "A630": {
+  "name": "Musasabi no Mai",
+  "command": "214P (air)",
+  "raw": "",
+  "block": null,
+  "startup": 21,
+  "air": true
+ },
+ "A631": {
+  "name": "Musasabi no Mai #2",
+  "command": "214P (air)",
+  "raw": "",
+  "block": null,
+  "startup": 21,
+  "air": true
+ },
+ "A632": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "1~6",
+  "startup": 5,
+  "air": false
+ },
+ "A635": {
+  "name": "Jump HK #2",
+  "command": "8HK",
+  "raw": "",
+  "block": "7~11",
+  "startup": 10,
+  "air": false
+ },
+ "A634": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "",
+  "block": "7~11",
+  "startup": 10,
+  "air": false
+ },
+ "A906": {
+  "name": "OD Kachousen (hold)",
+  "command": "236PP (hold)",
+  "raw": "",
+  "block": 12,
+  "startup": "28,48",
+  "air": false
+ },
+ "A908": {
+  "name": "OD Kachousen (hold) #2",
+  "command": "236PP (hold)",
+  "raw": "",
+  "block": 12,
+  "startup": "28,48",
+  "air": false
+ },
+ "A1050": {
+  "name": "OD Hishou Ryuuenjin",
+  "command": "623KK",
+  "raw": "",
+  "block": "-40(-47)",
+  "startup": 6,
+  "air": false
+ },
+ "A1051": {
+  "name": "OD Hishou Ryuuenjin #2",
+  "command": "623KK",
+  "raw": "",
+  "block": "-40(-47)",
+  "startup": 6,
+  "air": false
+ },
+ "A1055": {
+  "name": "OD Hishou Ryuuenjin #3",
+  "command": "623KK",
+  "raw": "",
+  "block": "-40(-47)",
+  "startup": 6,
+  "air": false
+ },
+ "A1028": {
+  "name": "OD Musasabi no Mai",
+  "command": "214PP (air)",
+  "raw": "",
+  "block": null,
+  "startup": 21,
+  "air": true
+ },
+ "A1015": {
+  "name": "OD Hissatsu Shinobi Bachi",
+  "command": "236KK",
+  "raw": "",
+  "block": -12,
+  "startup": 14,
+  "air": false
+ },
+ "A1016": {
+  "name": "OD Hissatsu Shinobi Bachi #2",
+  "command": "236KK",
+  "raw": "",
+  "block": -12,
+  "startup": 14,
+  "air": false
+ },
+ "A1200": {
+  "name": "Kagerou no Mai",
+  "command": "236236P",
+  "raw": "",
+  "block": -31,
+  "startup": 6,
+  "air": false
+ },
+ "A1225": {
+  "name": "Chou Hissatsu Shinobi Bachi",
+  "command": "236236K",
+  "raw": "",
+  "block": -24,
+  "startup": 7,
+  "air": false
+ },
+ "A1226": {
+  "name": "Chou Hissatsu Shinobi Bachi #2",
+  "command": "236236K",
+  "raw": "",
+  "block": -24,
+  "startup": 7,
+  "air": false
+ },
+ "A1238": {
+  "name": "Shiranui Ryuu: Enbu Ada Zakura (Critical Art)",
+  "command": "214214P (CA)",
+  "raw": "",
+  "block": -33,
+  "startup": "10(3)",
+  "air": false
+ }
+}

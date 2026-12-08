@@ -25,7 +25,10 @@ import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TASKS = os.path.normpath(os.path.join(ROOT, '..'))
-LEGACY = os.path.join(TASKS, 'sf6-db', '_归档', 'legacy-json-20261207')
+# boxes-snapshot.json（103MB 离线判定框源）合并去重后仍在备份目录；
+# 这是纯离线构建输入，产物 hit_intervals.json 已生成，重跑时才需要它。
+LEGACY = os.path.join(TASKS, 'backup-merge-dedupe-20261209-0437',
+                      'B-归档目录', '_归档', 'legacy-json-20261207')
 
 SNAP = os.environ.get('HITBOX_SNAP') or os.path.join(LEGACY, 'boxes-snapshot.json')
 OUT = os.path.join(ROOT, 'data', 'hit_intervals.json')

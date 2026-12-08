@@ -1,0 +1,146 @@
+{
+ "A600": {
+  "name": "Stand LP",
+  "command": "5LP",
+  "raw": "",
+  "block": -2,
+  "startup": 5,
+  "air": false
+ },
+ "A645": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "0~5",
+  "startup": 4,
+  "air": false
+ },
+ "A651": {
+  "name": "Jump HK #2",
+  "command": "8HK",
+  "raw": "",
+  "block": "6~11",
+  "startup": 10,
+  "air": false
+ },
+ "A646": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "5~7",
+  "startup": 7,
+  "air": false
+ },
+ "A647": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "",
+  "block": "5~11",
+  "startup": 9,
+  "air": false
+ },
+ "A649": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "",
+  "block": "7~9",
+  "startup": 7,
+  "air": false
+ },
+ "A650": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "",
+  "block": "6~11",
+  "startup": 10,
+  "air": false
+ },
+ "A900": {
+  "name": "LP Sonic Boom",
+  "command": "46LP",
+  "raw": "",
+  "block": -3,
+  "startup": 10,
+  "air": false
+ },
+ "A902": {
+  "name": "MP Sonic Boom",
+  "command": "46MP",
+  "raw": "",
+  "block": -3,
+  "startup": 10,
+  "air": false
+ },
+ "A904": {
+  "name": "HP Sonic Boom",
+  "command": "46HP",
+  "raw": "",
+  "block": -3,
+  "startup": 10,
+  "air": false
+ },
+ "A906": {
+  "name": "OD Sonic Boom",
+  "command": "46PP",
+  "raw": "",
+  "block": 3,
+  "startup": 10,
+  "air": false
+ },
+ "A989": {
+  "name": "LK Somersault Kick",
+  "command": "28LK",
+  "raw": "",
+  "block": -30,
+  "startup": 5,
+  "air": false
+ },
+ "A998": {
+  "name": "HK Somersault Kick #2",
+  "command": "28HK",
+  "raw": "",
+  "block": -32,
+  "startup": 7,
+  "air": false
+ },
+ "A992": {
+  "name": "MK Somersault Kick",
+  "command": "28MK",
+  "raw": "",
+  "block": -31,
+  "startup": 6,
+  "air": false
+ },
+ "A993": {
+  "name": "HK Somersault Kick",
+  "command": "28HK",
+  "raw": "",
+  "block": -32,
+  "startup": 7,
+  "air": false
+ },
+ "A995": {
+  "name": "OD Somersault Kick",
+  "command": "28KK",
+  "raw": "",
+  "block": "-33(-37)",
+  "startup": 6,
+  "air": false
+ },
+ "A1000": {
+  "name": "OD Somersault Kick #2",
+  "command": "28KK",
+  "raw": "",
+  "block": "-33(-37)",
+  "startup": 6,
+  "air": false
+ },
+ "A923": {
+  "name": "OD Sonic Blade",
+  "command": "214PP",
+  "raw": "",
+  "block": -4,
+  "startup": 15,
+  "air": false
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "A934": {
+  "name": "OD Burning Knuckle",
+  "command": "214MPHP",
+  "raw": "5>2>1>4>5+MP HP",
+  "block": "-8(5)",
+  "startup": 19
+ },
+ "A958": {
+  "name": "OD Crack Shoot",
+  "command": "214KK",
+  "raw": "5>2>1>4>5+LK MK",
+  "block": -2,
+  "startup": "20(21)"
+ },
+ "A943": {
+  "name": "OD Rising Tackle",
+  "command": "623PP",
+  "raw": "5>6>5>2>3>5+LP MP",
+  "block": -42,
+  "startup": 6
+ },
+ "A948": {
+  "name": "OD Rising Tackle #2",
+  "command": "623PP",
+  "raw": "5",
+  "block": -42,
+  "startup": 6
+ },
+ "A918": {
+  "name": "OD Power Charge",
+  "command": "236KK",
+  "raw": "5>2>3>6>5+LK MK",
+  "block": "-14(-7)",
+  "startup": 19
+ },
+ "A1235": {
+  "name": "Rising Fang (Critical Art)",
+  "command": "236236P (CA)",
+  "raw": "2>3>6>5>2>3>6>6+HP",
+  "block": "-50(-53)",
+  "startup": "8(2)"
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "A612": {
+  "name": "Crouch HP",
+  "command": "2HP",
+  "raw": "5>2>2+HP",
+  "block": -5,
+  "startup": 9,
+  "air": false
+ },
+ "A619": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "5>5+LP",
+  "block": "3~6",
+  "startup": 5,
+  "air": false
+ },
+ "A633": {
+  "name": "Neutral Jump HK #2",
+  "command": "8HK",
+  "raw": "5+HK>5",
+  "block": "6~11",
+  "startup": 10,
+  "air": false
+ },
+ "A621": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "5>5+MP",
+  "block": "6~9",
+  "startup": 8,
+  "air": false
+ },
+ "A623": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "5>5+HP",
+  "block": "6~11",
+  "startup": 11,
+  "air": false
+ },
+ "A605": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "5>5+LK",
+  "block": "0~6",
+  "startup": 5,
+  "air": false
+ },
+ "A627": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "5>5+MK",
+  "block": "3~9",
+  "startup": 7,
+  "air": false
+ },
+ "A629": {
+  "name": "Neutral Jump HK",
+  "command": "8HK",
+  "raw": "5>5+HK",
+  "block": "6~11",
+  "startup": 10,
+  "air": false
+ },
+ "A905": {
+  "name": "OD Thunder Dash",
+  "command": "214PP",
+  "raw": "5>2>1>4>5+MP HP",
+  "block": -2,
+  "startup": 18,
+  "air": false
+ },
+ "A927": {
+  "name": "LK Burning Kick",
+  "command": "236LK",
+  "raw": "5>2>3>6>6+LK",
+  "block": "-2(2)",
+  "startup": 23,
+  "air": false
+ },
+ "A934": {
+  "name": "LK Burning Kick #2",
+  "command": "236LK",
+  "raw": "5",
+  "block": "-2(2)",
+  "startup": 23,
+  "air": false
+ },
+ "A930": {
+  "name": "OD Burning Kick",
+  "command": "236KK",
+  "raw": "5>2>3>6>5+MK HK",
+  "block": "-4(-1)",
+  "startup": 8,
+  "air": false
+ },
+ "A936": {
+  "name": "OD Burning Kick #2",
+  "command": "236KK",
+  "raw": "5",
+  "block": "-4(-1)",
+  "startup": 8,
+  "air": false
+ },
+ "A956": {
+  "name": "LK Burning Kick (air)",
+  "command": "236LK (air)",
+  "raw": "5>2>3>6>6+LK",
+  "block": null,
+  "startup": 22,
+  "air": true
+ },
+ "A935": {
+  "name": "HK Burning Kick (air) #2",
+  "command": "236HK (air)",
+  "raw": "5",
+  "block": null,
+  "startup": 18,
+  "air": true
+ },
+ "A958": {
+  "name": "MK Burning Kick (air)",
+  "command": "236MK (air)",
+  "raw": "5>2>3>6>6+MK",
+  "block": null,
+  "startup": 20,
+  "air": true
+ },
+ "A960": {
+  "name": "HK Burning Kick (air)",
+  "command": "236HK (air)",
+  "raw": "5>2>3>6>6+HK",
+  "block": null,
+  "startup": 18,
+  "air": true
+ },
+ "A962": {
+  "name": "OD Burning Kick (air)",
+  "command": "236KK (air)",
+  "raw": "5>2>3>6>5+MK HK",
+  "block": null,
+  "startup": 18,
+  "air": true
+ },
+ "A941": {
+  "name": "OD Burning Kick (air) #2",
+  "command": "236KK (air)",
+  "raw": "5",
+  "block": null,
+  "startup": 18,
+  "air": true
+ },
+ "A973": {
+  "name": "OD Seismic Hammer",
+  "command": "623PP",
+  "raw": "5>6>2>3>6>5+MP HP",
+  "block": -8,
+  "startup": 19,
+  "air": false
+ },
+ "A1200": {
+  "name": "Limit Decoupler",
+  "command": "236236K",
+  "raw": "5>2>3>6>3>2>3>6>6+HK",
+  "block": -34,
+  "startup": 8,
+  "air": false
+ },
+ "A1222": {
+  "name": "Hard Luck Rejector (Critical Art)",
+  "command": "214214K (CA)",
+  "raw": "5>2>1>4>1>2>1>4>4+HK",
+  "block": -38,
+  "startup": 10,
+  "air": false
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "A629": {
+  "name": "Soaring Bushin Scramble (air) #2",
+  "command": "214214P (air)",
+  "raw": "",
+  "block": null,
+  "startup": "13(2)",
+  "air": true
+ },
+ "A624": {
+  "name": "Soaring Bushin Scramble (air)",
+  "command": "214214P (air)",
+  "raw": "",
+  "block": null,
+  "startup": "13(2)",
+  "air": true
+ },
+ "A627": {
+  "name": "OD Aerial Bushin Senpukyaku",
+  "command": "214KK (air)",
+  "raw": "",
+  "block": null,
+  "startup": 8,
+  "air": true
+ },
+ "A900": {
+  "name": "Sprint > Neck Hunter",
+  "command": "236K > HK",
+  "raw": "",
+  "block": -3,
+  "startup": "8+19",
+  "air": false
+ },
+ "A901": {
+  "name": "Sprint > Neck Hunter #2",
+  "command": "236K > HK",
+  "raw": "",
+  "block": -3,
+  "startup": "8+19",
+  "air": false
+ },
+ "A915": {
+  "name": "Sprint > Neck Hunter #3",
+  "command": "236K > HK",
+  "raw": "",
+  "block": -3,
+  "startup": "8+19",
+  "air": false
+ },
+ "A903": {
+  "name": "OD Sprint > Shadow Slide",
+  "command": "236KK > MK",
+  "raw": "",
+  "block": -10,
+  "startup": "8+8",
+  "air": false
+ },
+ "A904": {
+  "name": "OD Sprint > Shadow Slide #2",
+  "command": "236KK > MK",
+  "raw": "",
+  "block": -10,
+  "startup": "8+8",
+  "air": false
+ },
+ "A917": {
+  "name": "OD Sprint > Shadow Slide #3",
+  "command": "236KK > MK",
+  "raw": "",
+  "block": -10,
+  "startup": "8+8",
+  "air": false
+ },
+ "A1224": {
+  "name": "Bushin Ninjastar Cypher (Critical Art)",
+  "command": "236236P (CA)",
+  "raw": "",
+  "block": -35,
+  "startup": 8,
+  "air": false
+ },
+ "A622": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "3~5",
+  "startup": 4,
+  "air": false
+ },
+ "A623": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "7~9",
+  "startup": 6,
+  "air": false
+ },
+ "A625": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "1~6",
+  "startup": 5,
+  "air": false
+ },
+ "A626": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "",
+  "block": "4~9",
+  "startup": 7,
+  "air": false
+ },
+ "A943": {
+  "name": "OD Bushin Senpukyaku",
+  "command": "214KK",
+  "raw": "",
+  "block": -40,
+  "startup": 6,
+  "air": false
+ },
+ "A944": {
+  "name": "OD Bushin Senpukyaku #2",
+  "command": "214KK",
+  "raw": "",
+  "block": -40,
+  "startup": 6,
+  "air": false
+ },
+ "A962": {
+  "name": "OD Vagabond Edge",
+  "command": "236PP",
+  "raw": "",
+  "block": -12,
+  "startup": 17,
+  "air": false
+ },
+ "A963": {
+  "name": "OD Vagabond Edge #2",
+  "command": "236PP",
+  "raw": "",
+  "block": -12,
+  "startup": 17,
+  "air": false
+ },
+ "A1209": {
+  "name": "Bushin Scramble",
+  "command": "214214P",
+  "raw": "",
+  "block": "-26(-20)",
+  "startup": 13,
+  "air": false
+ },
+ "A1212": {
+  "name": "Bushin Scramble #2",
+  "command": "214214P",
+  "raw": "",
+  "block": "-26(-20)",
+  "startup": 13,
+  "air": false
+ },
+ "A1214": {
+  "name": "Bushin Scramble #3",
+  "command": "214214P",
+  "raw": "",
+  "block": "-26(-20)",
+  "startup": 13,
+  "air": false
+ }
+}

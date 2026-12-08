@@ -1,0 +1,170 @@
+{
+ "A614": {
+  "name": "Step Middle Kick",
+  "command": "5MK > HK",
+  "raw": "5>5+MK",
+  "block": -8,
+  "startup": 19,
+  "air": false
+ },
+ "A643": {
+  "name": "Crouch HK",
+  "command": "2HK",
+  "raw": "5>2>2+HK",
+  "block": -12,
+  "startup": 11,
+  "air": false
+ },
+ "A646": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "5>5+LP",
+  "block": "2~5",
+  "startup": 4,
+  "air": false
+ },
+ "A660": {
+  "name": "Jump HK #2",
+  "command": "8HK",
+  "raw": "5+HK>5",
+  "block": "7~11",
+  "startup": 10,
+  "air": false
+ },
+ "A648": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "5>5+MP",
+  "block": "6~7",
+  "startup": 8,
+  "air": false
+ },
+ "A654": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "5>5+LK",
+  "block": "1~6",
+  "startup": 5,
+  "air": false
+ },
+ "A656": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "5>5+MK",
+  "block": "4~10",
+  "startup": 8,
+  "air": false
+ },
+ "A658": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "5>5+HK",
+  "block": "7~11",
+  "startup": 10,
+  "air": false
+ },
+ "A904": {
+  "name": "OD High Tiger Shot",
+  "command": "236MPHP",
+  "raw": "5>2>3>6>5+MP HP",
+  "block": 6,
+  "startup": 21,
+  "air": false
+ },
+ "A927": {
+  "name": "OD Tiger Uppercut",
+  "command": "623PP",
+  "raw": "5>6>2>3>6>5+MP HP",
+  "block": -43,
+  "startup": 8,
+  "air": false
+ },
+ "A932": {
+  "name": "OD Tiger Uppercut #2",
+  "command": "623PP",
+  "raw": "5",
+  "block": -43,
+  "startup": 8,
+  "air": false
+ },
+ "A944": {
+  "name": "OD Tiger Knee Crush",
+  "command": "236KK",
+  "raw": "5>2>3>6>5+MK HK",
+  "block": "-2(2)",
+  "startup": 19,
+  "air": false
+ },
+ "A945": {
+  "name": "OD Tiger Knee Crush #2",
+  "command": "236KK",
+  "raw": "5",
+  "block": "-2(2)",
+  "startup": 19,
+  "air": false
+ },
+ "A967": {
+  "name": "OD Nova Tiger",
+  "command": "214KK > 6HK",
+  "raw": "5>2>1>4>5+MK HK",
+  "block": 2,
+  "startup": 21,
+  "air": false
+ },
+ "A970": {
+  "name": "OD Mighty Tiger #2",
+  "command": "214KK > 6LK",
+  "raw": "5",
+  "block": -5,
+  "startup": 15,
+  "air": false
+ },
+ "A972": {
+  "name": "OD Greedy Tiger #2",
+  "command": "214KK > 6MK",
+  "raw": "5",
+  "block": "4(-24)",
+  "startup": 17,
+  "air": false
+ },
+ "A973": {
+  "name": "OD Greedy Tiger #3",
+  "command": "214KK > 6MK",
+  "raw": "5",
+  "block": "4(-24)",
+  "startup": 17,
+  "air": false
+ },
+ "A975": {
+  "name": "OD Nova Tiger #2",
+  "command": "214KK > 6HK",
+  "raw": "5",
+  "block": 2,
+  "startup": 21,
+  "air": false
+ },
+ "A1200": {
+  "name": "Tiger Cannon",
+  "command": "236236P",
+  "raw": "5>2>3>6>3>2>6+HP",
+  "block": -31,
+  "startup": 13,
+  "air": false
+ },
+ "A1208": {
+  "name": "Savage Tiger",
+  "command": "214214K",
+  "raw": "5>2>1>4>1>2>1>4>4+HK",
+  "block": -58,
+  "startup": 10,
+  "air": false
+ },
+ "A1235": {
+  "name": "Tiger Vanquisher (Critical Art)",
+  "command": "236236K (CA)",
+  "raw": "5>2>3>6>3>2>3>6>6+HK",
+  "block": -51,
+  "startup": "12(2)",
+  "air": false
+ }
+}

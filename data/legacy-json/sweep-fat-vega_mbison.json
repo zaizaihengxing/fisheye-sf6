@@ -1,0 +1,186 @@
+{
+ "A604": {
+  "name": "Stand MP",
+  "command": "5MP",
+  "raw": "",
+  "block": 0,
+  "startup": 8,
+  "air": false
+ },
+ "A640": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "4~5",
+  "startup": 5,
+  "air": false
+ },
+ "A646": {
+  "name": "Jump HK #2",
+  "command": "8HK",
+  "raw": "",
+  "block": "7~11",
+  "startup": 10,
+  "air": false
+ },
+ "A641": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "5~7",
+  "startup": 8,
+  "air": false
+ },
+ "A642": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "",
+  "block": "3~11",
+  "startup": 9,
+  "air": false
+ },
+ "A643": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "3~6",
+  "startup": 5,
+  "air": false
+ },
+ "A644": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "",
+  "block": "5~9",
+  "startup": 7,
+  "air": false
+ },
+ "A645": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "",
+  "block": "7~11",
+  "startup": 10,
+  "air": false
+ },
+ "A999": {
+  "name": "OD Backfist Combo",
+  "command": "214PP",
+  "raw": "",
+  "block": -25,
+  "startup": 14,
+  "air": false
+ },
+ "A1000": {
+  "name": "OD Backfist Combo #2",
+  "command": "214PP",
+  "raw": "",
+  "block": -25,
+  "startup": 14,
+  "air": false
+ },
+ "A1018": {
+  "name": "LP Psycho Crusher",
+  "command": "46LP",
+  "raw": "",
+  "block": "-20(-5)",
+  "startup": 14,
+  "air": false
+ },
+ "A1021": {
+  "name": "LP Psycho Crusher #2",
+  "command": "46LP",
+  "raw": "",
+  "block": "-20(-5)",
+  "startup": 14,
+  "air": false
+ },
+ "A1022": {
+  "name": "LP Psycho Crusher #3",
+  "command": "46LP",
+  "raw": "",
+  "block": "-20(-5)",
+  "startup": 14,
+  "air": false
+ },
+ "A1023": {
+  "name": "LP Psycho Crusher #4",
+  "command": "46LP",
+  "raw": "",
+  "block": "-20(-5)",
+  "startup": 14,
+  "air": false
+ },
+ "A1030": {
+  "name": "HP Psycho Crusher",
+  "command": "46HP",
+  "raw": "",
+  "block": "-23(+2)",
+  "startup": 24,
+  "air": false
+ },
+ "A1033": {
+  "name": "HP Psycho Crusher #2",
+  "command": "46HP",
+  "raw": "",
+  "block": "-23(+2)",
+  "startup": 24,
+  "air": false
+ },
+ "A1034": {
+  "name": "HP Psycho Crusher #3",
+  "command": "46HP",
+  "raw": "",
+  "block": "-23(+2)",
+  "startup": 24,
+  "air": false
+ },
+ "A1035": {
+  "name": "HP Psycho Crusher #4",
+  "command": "46HP",
+  "raw": "",
+  "block": "-23(+2)",
+  "startup": 24,
+  "air": false
+ },
+ "A906": {
+  "name": "OD Double Knee Press",
+  "command": "236KK",
+  "raw": "",
+  "block": -15,
+  "startup": 17,
+  "air": false
+ },
+ "A1200": {
+  "name": "Knee Press Nightmare",
+  "command": "236236K",
+  "raw": "",
+  "block": -41,
+  "startup": 10,
+  "air": false
+ },
+ "A1203": {
+  "name": "Knee Press Nightmare #2",
+  "command": "236236K",
+  "raw": "",
+  "block": -41,
+  "startup": 10,
+  "air": false
+ },
+ "A1205": {
+  "name": "Psycho Punisher",
+  "command": "214214K",
+  "raw": "",
+  "block": -34,
+  "startup": 24,
+  "air": false
+ },
+ "A1221": {
+  "name": "Unlimited Psycho Crusher (Critical Art)",
+  "command": "236236P (CA)",
+  "raw": "",
+  "block": -46,
+  "startup": 10,
+  "air": false
+ }
+}

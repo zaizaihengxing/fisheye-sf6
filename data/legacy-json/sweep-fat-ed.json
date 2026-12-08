@@ -1,0 +1,378 @@
+{
+ "A657": {
+  "name": "Jump HK #2",
+  "command": "8HK",
+  "raw": "",
+  "block": 11,
+  "startup": 8,
+  "air": false
+ },
+ "A600": {
+  "name": "Stand LP",
+  "command": "5LP",
+  "raw": "",
+  "block": -1,
+  "startup": 4,
+  "air": false
+ },
+ "A603": {
+  "name": "Body Blow Combination",
+  "command": "5MP > HP",
+  "raw": "",
+  "block": "-8(-23)",
+  "startup": 13,
+  "air": false
+ },
+ "A606": {
+  "name": "Stand HP",
+  "command": "5HP",
+  "raw": "",
+  "block": -2,
+  "startup": "10(4~8)",
+  "air": false
+ },
+ "A614": {
+  "name": "Stand HP #2",
+  "command": "5HP",
+  "raw": "",
+  "block": -2,
+  "startup": "10(4~8)",
+  "air": false
+ },
+ "A617": {
+  "name": "Stand LK",
+  "command": "5LK",
+  "raw": "",
+  "block": -3,
+  "startup": 6,
+  "air": false
+ },
+ "A618": {
+  "name": "Hitman Combination 1",
+  "command": "5MK > MK",
+  "raw": "",
+  "block": "-6(-20)",
+  "startup": 7,
+  "air": false
+ },
+ "A621": {
+  "name": "Stand HK",
+  "command": "5HK",
+  "raw": "",
+  "block": 4,
+  "startup": 10,
+  "air": false
+ },
+ "A623": {
+  "name": "Crouch LP",
+  "command": "2LP",
+  "raw": "",
+  "block": -3,
+  "startup": 4,
+  "air": false
+ },
+ "A628": {
+  "name": "Crouch MP",
+  "command": "2MP",
+  "raw": "",
+  "block": -6,
+  "startup": 8,
+  "air": false
+ },
+ "A631": {
+  "name": "Crouch HP",
+  "command": "2HP",
+  "raw": "",
+  "block": -12,
+  "startup": 10,
+  "air": false
+ },
+ "A634": {
+  "name": "Crouch LK",
+  "command": "2LK",
+  "raw": "",
+  "block": -4,
+  "startup": 5,
+  "air": false
+ },
+ "A639": {
+  "name": "Crouch MK",
+  "command": "2MK",
+  "raw": "",
+  "block": -1,
+  "startup": 9,
+  "air": false
+ },
+ "A640": {
+  "name": "Crouch MK #2",
+  "command": "2MK",
+  "raw": "",
+  "block": -1,
+  "startup": 9,
+  "air": false
+ },
+ "A642": {
+  "name": "Low Smash Combination",
+  "command": "2HK > HP",
+  "raw": "",
+  "block": -8,
+  "startup": 10,
+  "air": false
+ },
+ "A650": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "1~5",
+  "startup": 5,
+  "air": false
+ },
+ "A651": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "2~9",
+  "startup": 8,
+  "air": false
+ },
+ "A652": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "",
+  "block": "4~11",
+  "startup": 9,
+  "air": false
+ },
+ "A653": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "-3~5",
+  "startup": 8,
+  "air": false
+ },
+ "A654": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "",
+  "block": "5~7",
+  "startup": 10,
+  "air": false
+ },
+ "A655": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "",
+  "block": 11,
+  "startup": 8,
+  "air": false
+ },
+ "A665": {
+  "name": "Cobra Punch",
+  "command": "6HP",
+  "raw": "",
+  "block": -3,
+  "startup": 17,
+  "air": false
+ },
+ "A619": {
+  "name": "Hitman Combination 1 #2",
+  "command": "5MK > MK",
+  "raw": "",
+  "block": "-6(-20)",
+  "startup": 7,
+  "air": false
+ },
+ "A683": {
+  "name": "Low Smash Combination #2",
+  "command": "2HK > HP",
+  "raw": "",
+  "block": -8,
+  "startup": 10,
+  "air": false
+ },
+ "A900": {
+  "name": "Psycho Shoot",
+  "command": "236P > 6P",
+  "raw": "",
+  "block": -8,
+  "startup": 12,
+  "air": false
+ },
+ "A906": {
+  "name": "Psycho Shoot #2",
+  "command": "236P > 6P",
+  "raw": "",
+  "block": -8,
+  "startup": 12,
+  "air": false
+ },
+ "A908": {
+  "name": "OD Psycho Shoot",
+  "command": "236PP > 6P",
+  "raw": "",
+  "block": -2,
+  "startup": 12,
+  "air": false
+ },
+ "A913": {
+  "name": "OD Psycho Shoot #2",
+  "command": "236PP > 6P",
+  "raw": "",
+  "block": -2,
+  "startup": 12,
+  "air": false
+ },
+ "A972": {
+  "name": "LP Psycho Uppercut",
+  "command": "623LP",
+  "raw": "",
+  "block": -13,
+  "startup": 10,
+  "air": false
+ },
+ "A974": {
+  "name": "MP Psycho Uppercut",
+  "command": "623MP",
+  "raw": "",
+  "block": -20,
+  "startup": 14,
+  "air": false
+ },
+ "A996": {
+  "name": "LP Psycho Blitz",
+  "command": "214LP",
+  "raw": "",
+  "block": -5,
+  "startup": 11,
+  "air": false
+ },
+ "A997": {
+  "name": "MP Psycho Blitz",
+  "command": "214MP",
+  "raw": "",
+  "block": -12,
+  "startup": 13,
+  "air": false
+ },
+ "A998": {
+  "name": "MP Psycho Blitz #2",
+  "command": "214MP",
+  "raw": "",
+  "block": -12,
+  "startup": 13,
+  "air": false
+ },
+ "A999": {
+  "name": "HP Psycho Blitz",
+  "command": "214HP",
+  "raw": "",
+  "block": -12,
+  "startup": 15,
+  "air": false
+ },
+ "A1000": {
+  "name": "HP Psycho Blitz #2",
+  "command": "214HP",
+  "raw": "",
+  "block": -12,
+  "startup": 15,
+  "air": false
+ },
+ "A1001": {
+  "name": "OD Psycho Blitz",
+  "command": "214PP",
+  "raw": "",
+  "block": -4,
+  "startup": 13,
+  "air": false
+ },
+ "A1002": {
+  "name": "OD Psycho Blitz #2",
+  "command": "214PP",
+  "raw": "",
+  "block": -4,
+  "startup": 13,
+  "air": false
+ },
+ "A934": {
+  "name": "LK Psycho Flicker (hold)",
+  "command": "236LK (hold)",
+  "raw": "",
+  "block": 4,
+  "startup": "26+5",
+  "air": false
+ },
+ "A936": {
+  "name": "LK Psycho Flicker (hold) #2",
+  "command": "236LK (hold)",
+  "raw": "",
+  "block": 4,
+  "startup": "26+5",
+  "air": false
+ },
+ "A942": {
+  "name": "MK Psycho Flicker (hold)",
+  "command": "236MK (hold)",
+  "raw": "",
+  "block": 4,
+  "startup": "30+5",
+  "air": false
+ },
+ "A944": {
+  "name": "MK Psycho Flicker (hold) #2",
+  "command": "236MK (hold)",
+  "raw": "",
+  "block": 4,
+  "startup": "30+5",
+  "air": false
+ },
+ "A959": {
+  "name": "OD Psycho Flicker",
+  "command": "236KK",
+  "raw": "",
+  "block": 4,
+  "startup": 25,
+  "air": false
+ },
+ "A958": {
+  "name": "OD Psycho Flicker #2",
+  "command": "236KK",
+  "raw": "",
+  "block": 4,
+  "startup": 25,
+  "air": false
+ },
+ "A1200": {
+  "name": "Psycho Storm",
+  "command": "236236K",
+  "raw": "",
+  "block": -32,
+  "startup": 13,
+  "air": false
+ },
+ "A1201": {
+  "name": "Psycho Storm #2",
+  "command": "236236K",
+  "raw": "",
+  "block": -32,
+  "startup": 13,
+  "air": false
+ },
+ "A1212": {
+  "name": "Psycho Cannon",
+  "command": "214214P",
+  "raw": "",
+  "block": "65~",
+  "startup": 8,
+  "air": false
+ },
+ "A1228": {
+  "name": "Psycho Chamber (Critical Art)",
+  "command": "236236P (CA)",
+  "raw": "",
+  "block": -49,
+  "startup": 10,
+  "air": false
+ }
+}

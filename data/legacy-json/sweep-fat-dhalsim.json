@@ -1,0 +1,114 @@
+{
+ "A658": {
+  "name": "Crouch MK",
+  "command": "2MK",
+  "raw": "",
+  "block": "-10(2)",
+  "startup": 10,
+  "air": false
+ },
+ "A640": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "0~5",
+  "startup": 4,
+  "air": false
+ },
+ "A647": {
+  "name": "Jump HK #2",
+  "command": "8HK",
+  "raw": "",
+  "block": "5~11",
+  "startup": 10,
+  "air": false
+ },
+ "A641": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "3~7",
+  "startup": 9,
+  "air": false
+ },
+ "A642": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "",
+  "block": "up to 15",
+  "startup": 13,
+  "air": false
+ },
+ "A644": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "-9~5",
+  "startup": 6,
+  "air": false
+ },
+ "A606": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "",
+  "block": "-11~9",
+  "startup": 11,
+  "air": false
+ },
+ "A646": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "",
+  "block": "5~11",
+  "startup": 10,
+  "air": false
+ },
+ "A681": {
+  "name": "Yoga Mummy",
+  "command": "2LP (air)",
+  "raw": "",
+  "block": null,
+  "startup": 10,
+  "air": true
+ },
+ "A684": {
+  "name": "Yoga Mummy #2",
+  "command": "2LP (air)",
+  "raw": "",
+  "block": null,
+  "startup": 10,
+  "air": true
+ },
+ "A914": {
+  "name": "OD Yoga Flame",
+  "command": "63214PP",
+  "raw": "",
+  "block": -11,
+  "startup": 18,
+  "air": false
+ },
+ "A994": {
+  "name": "OD Yoga Blast",
+  "command": "63214KK",
+  "raw": "",
+  "block": 0,
+  "startup": 12,
+  "air": false
+ },
+ "A1291": {
+  "name": "Merciless Yoga (Critical Art)",
+  "command": "236236K (CA)",
+  "raw": "",
+  "block": -62,
+  "startup": 10,
+  "air": false
+ },
+ "A1285": {
+  "name": "Merciless Yoga (Critical Art) #2",
+  "command": "236236K (CA)",
+  "raw": "",
+  "block": -62,
+  "startup": 10,
+  "air": false
+ }
+}

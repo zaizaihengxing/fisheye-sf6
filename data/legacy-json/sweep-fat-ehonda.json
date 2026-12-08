@@ -1,0 +1,242 @@
+{
+ "A619": {
+  "name": "Crouch MP",
+  "command": "2MP",
+  "raw": "5>2>2+MP",
+  "block": -3,
+  "startup": 8,
+  "air": false
+ },
+ "A648": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "5>5+LP",
+  "block": "7~13",
+  "startup": 5,
+  "air": false
+ },
+ "A657": {
+  "name": "LK Sumo Smash #2",
+  "command": "28LK",
+  "raw": "5",
+  "block": 1,
+  "startup": "11*41",
+  "air": false
+ },
+ "A649": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "5>5+MP",
+  "block": "1~7",
+  "startup": 6,
+  "air": false
+ },
+ "A651": {
+  "name": "Neutral Jump HP",
+  "command": "8HP",
+  "raw": "5>5+HP",
+  "block": "8~11",
+  "startup": 10,
+  "air": false
+ },
+ "A654": {
+  "name": "LK Sumo Smash",
+  "command": "28LK",
+  "raw": "2>5>8>8+LK",
+  "block": 1,
+  "startup": "11*41",
+  "air": false
+ },
+ "A655": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "5>5+MK",
+  "block": "4~9",
+  "startup": 9,
+  "air": false
+ },
+ "A656": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "5>5+HK",
+  "block": "4~11",
+  "startup": 10,
+  "air": false
+ },
+ "A981": {
+  "name": "Neko Damashi",
+  "command": "22P",
+  "raw": "5>2>5>2>5+HP",
+  "block": "-3(1)",
+  "startup": 11,
+  "air": false
+ },
+ "A900": {
+  "name": "LP Sumo Headbutt",
+  "command": "46LP",
+  "raw": "4>5>6>6+LP",
+  "block": -3,
+  "startup": 10,
+  "air": false
+ },
+ "A907": {
+  "name": "LP Sumo Headbutt #2",
+  "command": "46LP",
+  "raw": "5",
+  "block": -3,
+  "startup": 10,
+  "air": false
+ },
+ "A901": {
+  "name": "MP Sumo Headbutt",
+  "command": "46MP",
+  "raw": "4>5>6>6+MP",
+  "block": -3,
+  "startup": 10,
+  "air": false
+ },
+ "A908": {
+  "name": "HP Sumo Headbutt #2",
+  "command": "46HP",
+  "raw": "5",
+  "block": -3,
+  "startup": 14,
+  "air": false
+ },
+ "A902": {
+  "name": "HP Sumo Headbutt",
+  "command": "46HP",
+  "raw": "4>5>6>6+HP",
+  "block": -3,
+  "startup": 14,
+  "air": false
+ },
+ "A911": {
+  "name": "OD Sumo Headbutt",
+  "command": "46PP",
+  "raw": "4>6>5+MP HP",
+  "block": -20,
+  "startup": 9,
+  "air": false
+ },
+ "A914": {
+  "name": "OD Sumo Headbutt #2",
+  "command": "46PP",
+  "raw": "5",
+  "block": -20,
+  "startup": 9,
+  "air": false
+ },
+ "A947": {
+  "name": "MK Sumo Smash",
+  "command": "28MK",
+  "raw": "2>5>8>8+MK",
+  "block": 1,
+  "startup": "11*39",
+  "air": false
+ },
+ "A955": {
+  "name": "MK Sumo Smash #2",
+  "command": "28MK",
+  "raw": "5",
+  "block": 1,
+  "startup": "11*39",
+  "air": false
+ },
+ "A948": {
+  "name": "HK Sumo Smash",
+  "command": "28HK",
+  "raw": "2>5>8>8+HK",
+  "block": 1,
+  "startup": "11*37",
+  "air": false
+ },
+ "A956": {
+  "name": "HK Sumo Smash #2",
+  "command": "28HK",
+  "raw": "5",
+  "block": 1,
+  "startup": "11*37",
+  "air": false
+ },
+ "A949": {
+  "name": "OD Sumo Smash",
+  "command": "28KK",
+  "raw": "2>8>5+MK HK",
+  "block": 2,
+  "startup": 6,
+  "air": false
+ },
+ "A957": {
+  "name": "OD Sumo Smash #2",
+  "command": "28KK",
+  "raw": "5",
+  "block": 2,
+  "startup": 6,
+  "air": false
+ },
+ "A959": {
+  "name": "Taiho Cannon Lift",
+  "command": "236K > 2P",
+  "raw": "5>2>3>6>6+HK",
+  "block": -22,
+  "startup": "14+12",
+  "air": false
+ },
+ "A963": {
+  "name": "Teppo Triple Slap #2",
+  "command": "236K > P > P",
+  "raw": "5>5+HP",
+  "block": -24,
+  "startup": "14+9+14",
+  "air": false
+ },
+ "A965": {
+  "name": "Taiho Cannon Lift #2",
+  "command": "236K > 2P",
+  "raw": "5>2>2+HP",
+  "block": -22,
+  "startup": "14+12",
+  "air": false
+ },
+ "A960": {
+  "name": "OD Taiho Cannon Lift",
+  "command": "236KK > 2P",
+  "raw": "5>2>3>6>5+MK HK",
+  "block": -22,
+  "startup": "11+12",
+  "air": false
+ },
+ "A968": {
+  "name": "OD Teppo Triple Slap #2",
+  "command": "236KK > P > P",
+  "raw": "5>5+HP",
+  "block": -24,
+  "startup": "13+9+14",
+  "air": false
+ },
+ "A971": {
+  "name": "OD Taiho Cannon Lift #2",
+  "command": "236KK > 2P",
+  "raw": "5>2>2+HP",
+  "block": -22,
+  "startup": "11+12",
+  "air": false
+ },
+ "A1200": {
+  "name": "Show of Force",
+  "command": "236236P",
+  "raw": "5>2>3>6>3>2>3>6>6+HP",
+  "block": -33,
+  "startup": 7,
+  "air": false
+ },
+ "A1221": {
+  "name": "The Final Bout (Critical Art)",
+  "command": "214214P (CA)",
+  "raw": "5>2>1>4>1>2>1>4>4+HP",
+  "block": -34,
+  "startup": 9,
+  "air": false
+ }
+}

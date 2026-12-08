@@ -1,0 +1,186 @@
+{
+ "A994": {
+  "name": "OD Condor Dive #4",
+  "command": "8 or 9PPP",
+  "raw": "5",
+  "block": null,
+  "startup": 12,
+  "air": true
+ },
+ "A1206": {
+  "name": "Thunderbird",
+  "command": "236236K",
+  "raw": "5>2>3>6>3>2>3>6>6+HK",
+  "block": "-60(-66)",
+  "startup": 9,
+  "air": false
+ },
+ "A633": {
+  "name": "Jump LP",
+  "command": "j.LP",
+  "raw": "5>8>8+LP",
+  "block": "2~5",
+  "startup": 5,
+  "air": false
+ },
+ "A648": {
+  "name": "Jump HK #2",
+  "command": "j.HK",
+  "raw": "8+HK>5",
+  "block": "5~11",
+  "startup": 11,
+  "air": false
+ },
+ "A635": {
+  "name": "Jump MP",
+  "command": "j.MP",
+  "raw": "5>8>8+MP",
+  "block": "1~7",
+  "startup": 9,
+  "air": false
+ },
+ "A638": {
+  "name": "Jump HP",
+  "command": "j.HP",
+  "raw": "5>8>8+HP",
+  "block": "2~11",
+  "startup": 10,
+  "air": false
+ },
+ "A641": {
+  "name": "Jump LK",
+  "command": "j.LK",
+  "raw": "5>8>8+LK",
+  "block": "0~6",
+  "startup": 6,
+  "air": false
+ },
+ "A643": {
+  "name": "Jump MK",
+  "command": "j.MK",
+  "raw": "5>8>8+MK",
+  "block": "3~9",
+  "startup": 8,
+  "air": false
+ },
+ "A645": {
+  "name": "Jump HK",
+  "command": "j.HK",
+  "raw": "5>8>8+HK",
+  "block": "5~11",
+  "startup": 11,
+  "air": false
+ },
+ "A660": {
+  "name": "Great Spin",
+  "command": "2HP (air)",
+  "raw": "5>2>2+HP",
+  "block": null,
+  "startup": 9,
+  "air": true
+ },
+ "A661": {
+  "name": "Great Spin #2",
+  "command": "2HP (air)",
+  "raw": "2+HP>5",
+  "block": null,
+  "startup": 9,
+  "air": true
+ },
+ "A917": {
+  "name": "OD Condor Wind (attack)",
+  "command": "214PP",
+  "raw": "5>2>1>4>5+MP HP",
+  "block": -5,
+  "startup": "19(4)",
+  "air": false
+ },
+ "A918": {
+  "name": "OD Condor Wind (attack) #2",
+  "command": "214PP",
+  "raw": "5>2>1>4>5+MP HP>5",
+  "block": -5,
+  "startup": "19(4)",
+  "air": false
+ },
+ "A919": {
+  "name": "OD Condor Wind (attack) #3",
+  "command": "214PP",
+  "raw": "4>5+MP HP>5",
+  "block": -5,
+  "startup": "19(4)",
+  "air": false
+ },
+ "A932": {
+  "name": "OD Condor Spire",
+  "command": "236KK",
+  "raw": "5>2>3>6>5+MK HK",
+  "block": "-8(4)",
+  "startup": 15,
+  "air": false
+ },
+ "A957": {
+  "name": "Condor Dive",
+  "command": "8 or 9PP",
+  "raw": "5>5+MP HP",
+  "block": null,
+  "startup": 12,
+  "air": true
+ },
+ "A958": {
+  "name": "Condor Dive #2",
+  "command": "8 or 9PP",
+  "raw": "5",
+  "block": null,
+  "startup": 12,
+  "air": true
+ },
+ "A987": {
+  "name": "Condor Dive #3",
+  "command": "8 or 9PP",
+  "raw": "5",
+  "block": null,
+  "startup": 12,
+  "air": true
+ },
+ "A960": {
+  "name": "OD Condor Dive",
+  "command": "8 or 9PPP",
+  "raw": "5>5+LP MP HP",
+  "block": null,
+  "startup": 12,
+  "air": true
+ },
+ "A962": {
+  "name": "OD Condor Dive #2",
+  "command": "8 or 9PPP",
+  "raw": "5+LP MP HP>5",
+  "block": null,
+  "startup": 12,
+  "air": true
+ },
+ "A988": {
+  "name": "OD Condor Dive #3",
+  "command": "8 or 9PPP",
+  "raw": "5",
+  "block": null,
+  "startup": 12,
+  "air": true
+ },
+ "A1200": {
+  "name": "Breezing Hawk",
+  "command": "236236P",
+  "raw": "5>2>3>6>3>2>3>6>6+HP",
+  "block": -36,
+  "startup": 10,
+  "air": false
+ },
+ "A1201": {
+  "name": "Breezing Hawk #2",
+  "command": "236236P",
+  "raw": "5",
+  "block": -36,
+  "startup": 10,
+  "air": false
+ }
+}

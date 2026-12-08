@@ -364,6 +364,59 @@ def remaining(char, action, aframe, kind, observed=None):
             'basis': '总帧 %d − aframe %d' % (total, aframe)}
 
 
+def guard_advantage(rows, contact_idx, atk_side, dfd_side):
+    """从采集直接读**实测帧差**（真源），不再推总帧。
+
+    真源（2026-12-09 实测验证，5LP 被防，逐帧核对）：
+      - 防御方 `p{dfd}_guard_time` 是游戏本体硬直倒计时，归零帧即「防御方恢复自由」。
+      - 攻击方没有独立硬直字段，用 `act_st` 回到可动状态的帧号定位「攻击方恢复」。
+      - **帧差 = 防御方恢复帧号 − 攻击方恢复帧号**（正=攻击方先恢复=有利，负=不利）。
+
+      实测 5LP 被防：防御方 idx79 恢复（guard_time 归零）、攻击方 idx81 恢复（act_st 29→0），
+      帧差 = 79−81 = −2 → 攻击方晚 2 帧 = **官方 StunFrame −2**，与游戏帧数表一致。
+
+      ⚠ 不能用「接触帧→恢复」的绝对帧数去减 guard_time：那会混入 hitstop（顿帧，
+      双方都不动），导致错值（曾错得 +11）。
+
+    返回 {'adv', 'dfd_free', 'atk_free', 'src', 'trust'}；读不到时 adv=None 并写 basis。
+    `adv` 口径 = 攻击方有利帧（正=攻击方先动）。
+    """
+    if not (0 <= contact_idx < len(rows)):
+        return {'adv': None, 'src': None, 'trust': None,
+                'basis': '接触帧号越界 %d' % contact_idx}
+    r = rows[contact_idx]
+    g = r.get('p%d_guard_time' % dfd_side)
+    if not isinstance(g, int) or g < 0:
+        return {'adv': None, 'src': None, 'trust': None,
+                'basis': '防御方 guard_time 缺失（可能未防御/是命中不是被防）'}
+
+    # 防御方恢复帧号：guard_time 首次归零（从接触帧向后找）
+    dfd_free = None
+    for k in range(contact_idx, min(len(rows), contact_idx + 70)):
+        if (rows[k].get('p%d_guard_time' % dfd_side) or 0) == 0:
+            dfd_free = k
+            break
+    # 攻击方恢复帧号：act_st 首次改变（回到可动）
+    st_atk = r.get('p%d_act_st' % atk_side)
+    atk_free = None
+    for k in range(contact_idx + 1, min(len(rows), contact_idx + 70)):
+        if rows[k].get('p%d_act_st' % atk_side) != st_atk:
+            atk_free = k
+            break
+    if dfd_free is None or atk_free is None:
+        why = []
+        if dfd_free is None:
+            why.append('防御方 guard_time 70 帧内未归零')
+        if atk_free is None:
+            why.append('攻击方 act_st 70 帧内未恢复')
+        return {'adv': None, 'src': None, 'trust': None, 'basis': '；'.join(why)}
+    adv = dfd_free - atk_free            # 正=攻击方先恢复（有利），负=不利
+    return {'adv': adv, 'dfd_free': dfd_free, 'atk_free': atk_free,
+            'src': 'guard_time 真源（防方恢复 idx%d，攻方恢复 idx%d）' % (dfd_free, atk_free),
+            'trust': '实测（游戏本体硬直字段）',
+            'basis': '防方恢复 %d − 攻方恢复 %d' % (dfd_free, atk_free)}
+
+
 def advantage(me_rem, opp_rem):
     """相对帧数 = 对手剩余 − 我方剩余。任一侧算不出返回 (None, 原因)。"""
     a, b = me_rem.get('remaining'), opp_rem.get('remaining')

@@ -1,0 +1,114 @@
+{
+ "A650": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "1~5",
+  "startup": 5,
+  "air": false
+ },
+ "A656": {
+  "name": "Jump HK #2",
+  "command": "8HK",
+  "raw": "",
+  "block": "4~11",
+  "startup": 11,
+  "air": false
+ },
+ "A651": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "5~7",
+  "startup": 8,
+  "air": false
+ },
+ "A652": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "",
+  "block": "4~11",
+  "startup": 9,
+  "air": false
+ },
+ "A653": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "-1~6",
+  "startup": 6,
+  "air": false
+ },
+ "A654": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "",
+  "block": "4~9",
+  "startup": 7,
+  "air": false
+ },
+ "A655": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "",
+  "block": "4~11",
+  "startup": 11,
+  "air": false
+ },
+ "A1010": {
+  "name": "OD Rond-point",
+  "command": "236KK",
+  "raw": "",
+  "block": -19,
+  "startup": 8,
+  "air": false
+ },
+ "A1004": {
+  "name": "OD Dégagé",
+  "command": "214KK",
+  "raw": "",
+  "block": -3,
+  "startup": "22(23)",
+  "air": false
+ },
+ "A1034": {
+  "name": "OD Grand Fouetté",
+  "command": "236PP > K",
+  "raw": "",
+  "block": -12,
+  "startup": "15+10",
+  "air": false
+ },
+ "A1028": {
+  "name": "Grand Fouetté",
+  "command": "236P > K",
+  "raw": "",
+  "block": -5,
+  "startup": "16(18)+10",
+  "air": false
+ },
+ "A1200": {
+  "name": "Arabesque",
+  "command": "236236K",
+  "raw": "",
+  "block": -49,
+  "startup": 10,
+  "air": false
+ },
+ "A1201": {
+  "name": "Arabesque #2",
+  "command": "236236K",
+  "raw": "",
+  "block": -49,
+  "startup": 10,
+  "air": false
+ },
+ "A1210": {
+  "name": "Étoile",
+  "command": "214214K",
+  "raw": "",
+  "block": "-61(-118)",
+  "startup": 7,
+  "air": false
+ }
+}

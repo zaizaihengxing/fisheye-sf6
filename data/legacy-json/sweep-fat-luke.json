@@ -1,0 +1,218 @@
+{
+ "A650": {
+  "name": "Jump LP",
+  "command": "8LP",
+  "raw": "",
+  "block": "1~5",
+  "startup": 5,
+  "air": false
+ },
+ "A656": {
+  "name": "Jump HK #2",
+  "command": "8HK",
+  "raw": "",
+  "block": "4~11",
+  "startup": 10,
+  "air": false
+ },
+ "A651": {
+  "name": "Jump MP",
+  "command": "8MP",
+  "raw": "",
+  "block": "5~7",
+  "startup": 9,
+  "air": false
+ },
+ "A652": {
+  "name": "Jump HP",
+  "command": "8HP",
+  "raw": "",
+  "block": "2~11",
+  "startup": 9,
+  "air": false
+ },
+ "A653": {
+  "name": "Jump LK",
+  "command": "8LK",
+  "raw": "",
+  "block": "1~6",
+  "startup": 6,
+  "air": false
+ },
+ "A654": {
+  "name": "Jump MK",
+  "command": "8MK",
+  "raw": "",
+  "block": "4~9",
+  "startup": 7,
+  "air": false
+ },
+ "A655": {
+  "name": "Jump HK",
+  "command": "8HK",
+  "raw": "",
+  "block": "4~11",
+  "startup": 10,
+  "air": false
+ },
+ "A906": {
+  "name": "Fatal Shot",
+  "command": "236PP > PP",
+  "raw": "",
+  "block": -21,
+  "startup": 8,
+  "air": false
+ },
+ "A907": {
+  "name": "Fatal Shot #2",
+  "command": "236PP > PP",
+  "raw": "",
+  "block": -21,
+  "startup": 8,
+  "air": false
+ },
+ "A958": {
+  "name": "OD Rising Uppercut",
+  "command": "623PP",
+  "raw": "",
+  "block": "-40(-43)",
+  "startup": 6,
+  "air": false
+ },
+ "A963": {
+  "name": "OD Rising Uppercut #2",
+  "command": "623PP",
+  "raw": "",
+  "block": "-40(-43)",
+  "startup": 6,
+  "air": false
+ },
+ "A933": {
+  "name": "OD Flash Knuckle",
+  "command": "214PP",
+  "raw": "",
+  "block": -22,
+  "startup": 15,
+  "air": false
+ },
+ "A946": {
+  "name": "Aerial Flash Knuckle (hold)",
+  "command": "214P (air) (hold)",
+  "raw": "",
+  "block": null,
+  "startup": 23,
+  "air": true
+ },
+ "A947": {
+  "name": "Aerial Flash Knuckle (hold) #2",
+  "command": "214P (air) (hold)",
+  "raw": "",
+  "block": null,
+  "startup": 23,
+  "air": true
+ },
+ "A949": {
+  "name": "Aerial Flash Knuckle (hold) #3",
+  "command": "214P (air) (hold)",
+  "raw": "",
+  "block": null,
+  "startup": 23,
+  "air": true
+ },
+ "A951": {
+  "name": "OD Aerial Flash Knuckle",
+  "command": "214PP (air)",
+  "raw": "",
+  "block": null,
+  "startup": 14,
+  "air": true
+ },
+ "A952": {
+  "name": "OD Aerial Flash Knuckle #2",
+  "command": "214PP (air)",
+  "raw": "",
+  "block": null,
+  "startup": 14,
+  "air": true
+ },
+ "A972": {
+  "name": "Avenger > Impaler",
+  "command": "236K > K",
+  "raw": "",
+  "block": "-8(-3)",
+  "startup": "12+13",
+  "air": false
+ },
+ "A975": {
+  "name": "Avenger > No Chaser #2",
+  "command": "236K > P",
+  "raw": "",
+  "block": "-6(3)",
+  "startup": "12+12",
+  "air": false
+ },
+ "A974": {
+  "name": "Avenger > Impaler #2",
+  "command": "236K > K",
+  "raw": "",
+  "block": "-8(-3)",
+  "startup": "12+13",
+  "air": false
+ },
+ "A977": {
+  "name": "OD Avenger > Impaler",
+  "command": "236KK > K",
+  "raw": "",
+  "block": "-3(2)",
+  "startup": "11+13",
+  "air": false
+ },
+ "A980": {
+  "name": "OD Avenger > No Chaser #2",
+  "command": "236KK > P",
+  "raw": "",
+  "block": "-6(3)",
+  "startup": "11+12",
+  "air": false
+ },
+ "A979": {
+  "name": "OD Avenger > Impaler #2",
+  "command": "236KK > K",
+  "raw": "",
+  "block": "-3(2)",
+  "startup": "11+13",
+  "air": false
+ },
+ "A1200": {
+  "name": "Vulcan Blast",
+  "command": "236236P",
+  "raw": "",
+  "block": -29,
+  "startup": 6,
+  "air": false
+ },
+ "A1222": {
+  "name": "Pale Rider (Critical Art)",
+  "command": "236236K (CA)",
+  "raw": "",
+  "block": -42,
+  "startup": "10(27)",
+  "air": false
+ },
+ "A1223": {
+  "name": "Pale Rider (Critical Art) #2",
+  "command": "236236K (CA)",
+  "raw": "",
+  "block": -42,
+  "startup": "10(27)",
+  "air": false
+ },
+ "A1218": {
+  "name": "Pale Rider (Critical Art) #3",
+  "command": "236236K (CA)",
+  "raw": "",
+  "block": -42,
+  "startup": "10(27)",
+  "air": false
+ }
+}

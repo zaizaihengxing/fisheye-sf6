@@ -19,6 +19,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STATE_IDS = {1, 2, 4, 5, 6, 7, 9, 10, 11, 13, 15, 17, 18, 33, 34, 35, 36, 37, 38, 40, 41,
              174, 175, 176, 855}
 JUMP_IDS = {33, 34, 35, 36, 37, 38, 40, 41}
+# 状态/姿态动作号按角色各一张表（采集实证，不猜）：防御、受击硬直、斗气招架
+# 都不是招式——旧的全局 STATE_IDS 不含它们，曾被「输入重建」读成 4LP 之类的假招名。
+CHAR_STATE = {
+    'ken': {154: '防御', 271: '受击硬直', 480: '斗气招架', 484: '招架格挡'},
+    'cammy': {201: '受击硬直', 480: '斗气招架', 489: '招架格挡', 500: '招架格挡'},
+}
+
+
+def states_for(ch):
+    return STATE_IDS | set(CHAR_STATE.get(ch or '', {}))
+
+
+def _frames_trusted(mv):
+    """招式帧数据只在原生表（src=原生，已对表校准）时可信；
+    第三方帧表有过错值，按规矩宁可「—」也不用。"""
+    fr = (mv.get('frame') or {}) if mv else {}
+    return fr if (fr.get('src') or '') == '原生' else None
 # 人体反应极限：从看到动作到按下按键，约 12~14 帧（200~230ms）
 HUMAN_REACTION = 13
 
@@ -144,7 +161,7 @@ def classify_cause(ctx, mvinfo, was_airborne, dist, rows=None, i=None, dfd_side=
             v = rows[k].get('p%d_pl_input_new' % dfd_side)
             if not isinstance(v, int):
                 continue
-            d = dir_of(v, dfd_side)
+            d = dir_of(v, dfd_side, face_of(rows, k, dfd_side))
             n += 1
             if d in ('1', '2', '3'):
                 downs += 1
@@ -170,10 +187,26 @@ DIR_P2 = {0: '5', 1: '8', 2: '2', 4: '6', 8: '4',
           5: '9', 9: '7', 6: '3', 10: '1'}
 
 
-def dir_of(raw, side):
+def dir_of(raw, side, face=None):
+    """转 numpad 记法。face=该帧朝向（1 朝右 / -1 朝左），实测校准：换边后
+    原始位是屏幕绝对方向（1=上 2=下 4=左 8=右），必须按朝向镜像；
+    face 缺失（旧采集）时退回按 side 假定（P1 朝右 / P2 朝左）。"""
     if not isinstance(raw, int):
         return '5'
-    return (DIR_P1 if side == 1 else DIR_P2).get(raw % 16, '5')
+    if isinstance(face, (int, float)):
+        m = DIR_P1 if face > 0 else DIR_P2
+    else:
+        m = DIR_P1 if side == 1 else DIR_P2
+    return m.get(raw % 16, '5')
+
+
+def face_of(rows, k, side):
+    """该帧朝向（p%d_face：1 朝右 / -1 朝左）；旧采集没有该字段时返回 None。"""
+    if 0 <= k < len(rows):
+        v = rows[k].get('p%d_face' % side)
+        if isinstance(v, (int, float)):
+            return v
+    return None
 BTN_BITS = [(0x10, 'LP'), (0x20, 'MP'), (0x40, 'HP'),
             (0x80, 'LK'), (0x100, 'MK'), (0x200, 'HK')]
 
@@ -188,7 +221,53 @@ def _sw_of(row, side):
     return (v & ~0xF) if isinstance(v, int) else None
 
 
-def guess_cmd(rows, i, side):
+_KNOWN_MOTIONS = None
+_KNOWN_COMMANDS = None
+_CHAR_SETS = {}
+
+
+def _char_sets(ch):
+    """该角色已知的指令/摇招集合（校验输入重建用）。ch 未知时退回全角色并集。
+    必须按角色校验：别的角色的真招（如 46HP）不该给阿鬼的重建结果背书。"""
+    global _KNOWN_MOTIONS, _KNOWN_COMMANDS
+    key = ch or '__all__'
+    if key in _CHAR_SETS:
+        return _CHAR_SETS[key]
+    motions = {'1', '2', '3', '4', '6', '7', '8', '9',
+               '236', '214', '623', '421', '624', '426', '22', '26', '24'}
+    cmds = set()
+    try:
+        import sf6db
+        idm = sf6db.idmap_compat()
+        chars = [ch] if ch else list((idm or {}).keys())
+        for c2 in chars:
+            for mv in ((idm.get(c2) or {}).get('moves') or {}).values():
+                c = mv.get('command') or ''
+                cmds.add(c)
+                d = ''.join(t for t in c if t.isdigit())
+                if len(d) >= 2:
+                    motions.add(d)
+    except Exception:
+        pass
+    if not ch:
+        _KNOWN_MOTIONS, _KNOWN_COMMANDS = motions, cmds
+    _CHAR_SETS[key] = (motions, cmds)
+    return motions, cmds
+
+
+def known_motions():
+    if _KNOWN_MOTIONS is None:
+        _char_sets(None)
+    return _KNOWN_MOTIONS
+
+
+def known_commands():
+    if _KNOWN_COMMANDS is None:
+        _char_sets(None)
+    return _KNOWN_COMMANDS
+
+
+def guess_cmd(rows, i, side, ch=None):
     """未识别动作 → 用起始前 18 帧输入重建指令（如 236HK / 2LP）。
     按键来源见 _sw_of（新旧采集都支持）。
     口径参考 SF6_FrameAdv.lua 的 cmd_string（方向去重 + 首个新按键）。
@@ -199,6 +278,13 @@ def guess_cmd(rows, i, side):
         s -= 1
     if _sw_of(rows[s], side) is None:
         return None
+    # 起手时在空中：跳跃弧线会把 9/6/2 之类的方向混进窗口（实测出过 962HP 这种
+    # 假指令），空中招没有摇杆指令，只保留按键。
+    try:
+        ay = rows[s].get('p%d_y' % side)
+        airborne = isinstance(ay, (int, float)) and ay > 0
+    except Exception:
+        airborne = False
     toks = []
     prev = None
     first_btn = None
@@ -208,7 +294,7 @@ def guess_cmd(rows, i, side):
         sw = _sw_of(rows[k], side)
         if not isinstance(din, int):
             continue
-        d = dir_of(din, side)
+        d = dir_of(din, side, face_of(rows, k, side))
         if d != prev:
             toks.append(d)
             prev = d
@@ -220,9 +306,20 @@ def guess_cmd(rows, i, side):
             prev_sw = sw
     while toks and toks[-1] == '5':
         toks.pop()
-    dirstr = ''.join(toks).replace('5', '')
+    dirstr = '' if airborne else ''.join(toks).replace('5', '')
     if not first_btn:
         return None
+    motions, cmds = _char_sets(ch)
+    g = (dirstr + first_btn) if dirstr else first_btn
+    if g in cmds:
+        return g
+    if dirstr and dirstr not in motions:
+        # 路径里混进了走位/跳跃杂帧：取尾部最长的已知摇招，取不到就只报按键
+        best = ''
+        for L in range(2, len(dirstr)):
+            if dirstr[-L:] in motions:
+                best = dirstr[-L:]
+        dirstr = best
     return (dirstr + first_btn) if dirstr else first_btn
 
 
@@ -276,10 +373,14 @@ def analyze(path):
         cmd = (mv.get('command') or '') if mv else '?'
         cmd_src = 'idmap'
         if not cmd or cmd == '?':
-            g = guess_cmd(rows, i, atk)
-            if g:
-                cmd = g
-                cmd_src = '输入重建'
+            st_name = CHAR_STATE.get(atk_ch or '', {}).get(atk_a)
+            if st_name:
+                cmd, cmd_src = st_name, '状态'
+            else:
+                g = guess_cmd(rows, i, atk, atk_ch)
+                if g:
+                    cmd = g
+                    cmd_src = '输入重建'
         dhp_now = hp2 if atk == 1 else hp1
         dhp_prev = ph2 if atk == 1 else ph1
         hit = isinstance(dhp_now, int) and isinstance(dhp_prev, int) and dhp_now < dhp_prev
@@ -292,7 +393,8 @@ def analyze(path):
                 was_air = True
                 break
         cause = classify_cause(ctx, mv, was_air, dist, rows, i, dfd) if hit else ''
-        ob = _int((mv.get('frame') or {}).get('block')) if mv else None
+        mvfr = _frames_trusted(mv)
+        ob = _int(mvfr.get('block')) if mvfr else None
         advice = []
         if not hit and dfd == me_side and ob is not None and ob < 0 and punish_options:
             for o in (punish_options(-ob) or []):
@@ -317,7 +419,7 @@ def analyze(path):
         dr = False
         for k in range(i, min(len(rows), i + 40)):
             fa = rows[k].get(atk_act_key)
-            if fa is not None and fa != atk_a and fa not in STATE_IDS:
+            if fa is not None and fa != atk_a and fa not in states_for(atk_ch):
                 fmv = ctx.move(atk_ch, fa) if atk_ch else None
                 if fmv:
                     follow_cmd = fmv.get('command') or None
@@ -373,7 +475,7 @@ def analyze(path):
                       == (atk == 2)) else 8),
             'follow_cmd': follow_cmd,
             'dr': dr,
-            'adv_hit': _int((mv.get('frame') or {}).get('hit')) if mv else None,
+            'adv_hit': _int(mvfr.get('hit')) if mvfr else None,
             'adv_block': ob,
         })
 
@@ -482,20 +584,22 @@ def analyze(path):
     whiffs = []
     for key, side in (('p1_action', 1), ('p2_action', 2)):
         for (s, e, a) in segs[key]:
-            if a in STATE_IDS or not isinstance(a, int):
+            if not isinstance(a, int):
+                continue
+            ch = 'cammy' if side == me_side else (p1n if side == 1 else p2n)
+            if a in states_for(ch):
                 continue
             if any(s - 1 <= c <= e + 1 for c in contacts):
                 continue
             dur = e - s + 1
             if dur < 4:
                 continue
-            ch = 'cammy' if side == me_side else (p1n if side == 1 else p2n)
             mv = ctx.move(ch, a)
             if not mv:
                 continue
-            fr = mv.get('frame') or {}
-            rec = _int(fr.get('recovery'))
-            src = '帧表'
+            fr = _frames_trusted(mv)
+            rec = _int(fr.get('recovery')) if fr else None
+            src = '原生'
             if rec is None:
                 rec, src = dur, '估算'
             x1, x2 = rows[s].get('p1_x'), rows[s].get('p2_x')
@@ -558,7 +662,7 @@ def classify_option(rows, k, dfd_side, hit, back_bit):
             first_btn = (d, btns, v)
         if (v & back_bit) and first_back is None:
             first_back = d
-        dn = dir_of(v, dfd_side)
+        dn = dir_of(v, dfd_side, face_of(rows, k + d, dfd_side))
         if not dirs or dirs[-1] != dn:
             dirs.append(dn)
 
@@ -802,16 +906,18 @@ def main(argv):
     whiffs = 0
     for key, side in (('p1_action', 1), ('p2_action', 2)):
         for (s, e, a) in segs[key]:
-            if a in STATE_IDS or not isinstance(a, int):
+            if not isinstance(a, int):
+                continue
+            ch = 'cammy' if side == me_side else (opp_name if opp_name != '?' else None)
+            if a in states_for(ch):
                 continue
             if any(s - 1 <= c <= e + 1 for c in contacts):
                 continue
-            ch = 'cammy' if side == me_side else (opp_name if opp_name != '?' else None)
             mv = ctx.move(ch, a) if ch else None
             if not mv:
                 continue
-            fr = mv.get('frame') or {}
-            rec = _int(fr.get('recovery'))
+            fr = _frames_trusted(mv)
+            rec = _int(fr.get('recovery')) if fr else None
             dur = e - s + 1
             if dur < 4:
                 continue          # 1~3 帧的动作段是闪烁，不算挥空
@@ -830,7 +936,7 @@ def main(argv):
                 ts(s, timers), who, a, mv.get('command') or '?', dur, dist))
             if who == '对手':
                 need = HUMAN_REACTION + 5      # 反应 + 最快的确反招（623LK 5 帧）
-                print('      收招 %d 帧（%s）' % (rec, '来自帧表' if fr.get('recovery') else '用动作长度估算'))
+                print('      收招 %d 帧（%s）' % (rec, '原生帧表' if fr.get('recovery') else '用动作长度估算'))
                 if rec >= need:
                     print('      可差合：%d 帧 ≥ 反应 %d + 出招 5 = %d' % (rec, HUMAN_REACTION, need))
                 elif rec >= HUMAN_REACTION:

@@ -28,6 +28,7 @@ ATTACK_BITS = 0x100 | 0x200 | 0x400 | 0x800 | 0x1000 | 0x2000 | 0x4000 | 0x8000
 
 def load(path):
     rows, head = [], {}
+    prev = None
     for line in open(path, encoding='utf-8', errors='ignore'):
         line = line.strip()
         if not line.startswith('{'):
@@ -39,6 +40,10 @@ def load(path):
         if r.get('head'):
             head = r
             continue
+        k = {a: b for a, b in r.items() if a != 't'}
+        if k == prev:
+            continue    # 暂停/重复帧：去掉再分析
+        prev = k
         rows.append(r)
     return rows, head
 
@@ -105,18 +110,36 @@ def classify(rows, i, opp_side=2):
     }
 
 
+def hp_drop_hits(rows, me_side):
+    """血量下降 → 真实命中的帧号。
+    口径（阿鬼场实测校准）：真命中 = 带顿帧且一次结算 ≥200；
+    顿帧内每行只掉 1 血的是毒/刮血（观察最大 169），无顿帧 ≥500 的
+    一次结算是投技——两者之外的小额掉血不计入归因。"""
+    hp_key = 'p%d_vital_new' % me_side
+    hs_key = 'p%d_hit_stop' % me_side
+    hits = []
+    for i in range(1, len(rows)):
+        prev = rows[i - 1].get(hp_key)
+        cur = rows[i].get(hp_key)
+        if not (isinstance(prev, int) and isinstance(cur, int) and cur < prev):
+            continue
+        drop = prev - cur
+        hs = max([v for v in (rows[i].get(hs_key), rows[i - 1].get(hs_key))
+                  if isinstance(v, int)] or [0])
+        if hs > 0:
+            if drop >= 200:
+                hits.append(i)
+        elif drop >= 500:
+            hits.append(i)
+    return hits
+
+
 def analyze(path):
     """返回结构化归因结果（供报告使用）。"""
     rows, head = load(path)
     ids = (head.get('char_id') or [None, None])
     me_side = 2 if ids[1] == 9 else 1
-    hp_key = 'p%d_vital_new' % me_side
-    hits = []
-    for i in range(1, len(rows)):
-        prev = rows[i - 1].get(hp_key)
-        cur = rows[i].get(hp_key)
-        if isinstance(prev, int) and isinstance(cur, int) and cur < prev:
-            hits.append(i)
+    hits = hp_drop_hits(rows, me_side)
     out = []
     for i in hits:
         info = classify(rows, i, 3 - me_side)
@@ -140,13 +163,7 @@ def main(argv):
     # 血量下降 = 我被打中（用角色 id 判断我是哪一侧）
     ids = (head.get('char_id') or [None, None])
     me_side = 2 if ids[1] == 9 else 1
-    hp_key = 'p%d_vital_new' % me_side
-    hits = []
-    for i in range(1, len(rows)):
-        prev = rows[i - 1].get(hp_key)
-        cur = rows[i].get(hp_key)
-        if isinstance(prev, int) and isinstance(cur, int) and cur < prev:
-            hits.append(i)
+    hits = hp_drop_hits(rows, me_side)
 
     print('```')
     print('采集文件   %s' % os.path.basename(path))

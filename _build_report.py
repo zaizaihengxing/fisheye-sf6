@@ -545,10 +545,28 @@ def build(cap_path, out_path):
             pass
         S.append('')
 
-    # 最值得看的瞬间：被打最痛 top2 + 漏差合 top2 + 击倒择 top2
+    # 最值得看的瞬间：漏确反 top2 + 被打最痛 top2 + 漏差合 top2 + 击倒择 top2
     S.append('## 最值得看的瞬间')
     S.append('')
     moments = []
+    try:
+        from punish_window import is_punishable
+        missed_p = []
+        for e in my_blocks2:
+            ms = e.get('adv_measured')
+            adv = ms if isinstance(ms, int) else e.get('adv_block')
+            ok, best, _why = is_punishable(adv, e.get('dist'))
+            if not ok:
+                continue
+            if any(x['attacker'] == '我' and e['frame'] < x['frame'] <= e['frame'] + 25
+                   for x in ev):
+                continue    # 还手了就不算漏
+            missed_p.append((e, best))
+        for e, best in sorted(missed_p, key=lambda t: -(t[1].get('damage') or 0))[:2]:
+            moments.append('漏确反 %s：对手 %s 被防住（可确反）没还手，错过 %s（%s 伤害）' % (
+                e['stamp'], e['cmd'], best.get('cmd'), best.get('damage')))
+    except Exception:
+        pass
     for e in sorted(opp_hits, key=lambda x: -(x['damage'] or 0))[:2]:
         moments.append('被打最痛 %s：%s %s，%d 伤害（%s）' % (
             e['stamp'], e['cmd'], e.get('cause') or '', e['damage'],
@@ -566,7 +584,7 @@ def build(cap_path, out_path):
         moments.append('击倒择 %s：%s 击倒（%s）→ 我选 %s，%s' % (
             timeline_lib.ts(r['frame'], a['timers']), r['cmd'], plus_txt,
             r.get('my_option') or '—', r.get('result') or '—'))
-    for m in moments[:6]:
+    for m in moments[:8]:
         S.append('- %s' % m)
     if not moments:
         S.append('（本场没有突出瞬间）')

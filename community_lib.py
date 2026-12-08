@@ -169,7 +169,7 @@ def suggest(char, kind=None, control='classic', n=1):
 
 
 def cite(it):
-    return '『%s』（伤害 %s · 作者 %s · 小吞社区库 %s）' % (
+    return '『%s』（伤害 %s · 作者 %s）小吞社区库：%s' % (
         it['title'], it['damage'], it['author'], it['url'])
 
 

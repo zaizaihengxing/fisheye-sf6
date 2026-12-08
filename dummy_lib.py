@@ -182,7 +182,7 @@ def suggest(kind=None, n=1, char=None):
 
 
 def cite(it):
-    return '『%s』（木人 %s · 作者 %s · 小吞木人库 %s）' % (
+    return '『%s』（木人 %s · 作者 %s）小吞木人库：%s' % (
         it['title'], it['character'], it['author'], it['url'])
 
 

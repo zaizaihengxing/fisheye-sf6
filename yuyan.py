@@ -844,8 +844,12 @@ def cmd_record(argv):
                         if any(k in nm.lower() for k in ('name', 'player', 'rank')):
                             head['replay_' + nm] = b.val(
                                 b.req({'op': 'field.get', 'h': ri, 'name': nm}))
-    except Exception:
-        pass
+    except Exception as e:
+        # 读不到不强求，但不许静默失败：把失败原因报出来，报告侧才知道 head 是残缺的
+        print('  回放身份读取失败（head 不含 replay_id/player）：%s' % e, flush=True)
+    if 'replay_id' not in head:
+        print('  注意：本采集 head 无 replay_id（联网对局属正常，回放对局说明读取失败）',
+              flush=True)
     f.write(json.dumps(head, ensure_ascii=False) + '\n')
     n = 0
     invalid = 0

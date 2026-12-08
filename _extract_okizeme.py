@@ -3,6 +3,7 @@
 并把算法脚本部分另存出来供深读。一次性工具。"""
 import io
 import json
+import re
 
 SRC = (r'C:\Users\ayo\.qoder-cn\tmp\C--Users-ayo-Documents-Qoder-2026-12-08-eddb67cd'
        r'\tool-outputs\session-eddb67cd-a4c1-4f92-8a21-52b0b346a7f2'
@@ -10,8 +11,9 @@ SRC = (r'C:\Users\ayo\.qoder-cn\tmp\C--Users-ayo-Documents-Qoder-2026-12-08-eddb
 
 src = io.open(SRC, encoding='utf-8').read()
 big = src.splitlines()[192]
-un = (big.replace('\\[', '[').replace('\\]', ']').replace('\\(', '(')
-        .replace('\\)', ')').replace('\\_', '_').replace('\\"', '"'))
+# markdown 转义还原：只处理反斜杠+可转义字符（\\d→\d、\*→*、\`→`、\${→${ 等）
+PAT = re.compile(r'\\([\\`*_{}\[\]()#+\-.!>~|"\'])')
+un = PAT.sub(lambda m: m.group(1), big)
 i = un.find('{"隆_classic"')
 assert i >= 0, 'data start not found'
 depth = j = 0

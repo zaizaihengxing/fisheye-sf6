@@ -99,6 +99,17 @@ def build(cap_path, out_path):
         L.append('> （猜拳分析不可用：%s）' % _e)
         L.append('')
 
+    # 帧数节点：鱼眼采集 → 鱼脑得到平帧/+1~+5 → 格斗模型库核对 → 后续选择/建议
+    frame_nodes, frame_by_frame, onx = [], {}, None
+    try:
+        import okizeme_node_lib as onx
+        frame_nodes = onx.analyze_nodes(ev, a['rows'], mix_recs, me_cn, a['me_side'],
+                                        timers=a['timers'], cap_path=cap_path)
+        frame_by_frame = {n['frame']: n for n in frame_nodes}
+    except Exception as _e:
+        L.append('> （帧数节点分析不可用：%s）' % _e)
+        L.append('')
+
     def who_cn(e):
         return ('我方（%s）' % me_cn) if e['attacker'] == '我' else ('对方（%s）' % opp_cn)
 
@@ -192,7 +203,10 @@ def build(cap_path, out_path):
         else:
             sup = '否'
         adv_txt = ''
-        if mx.get('advice'):
+        n4 = frame_by_frame.get(e['frame'])
+        if n4:
+            adv_txt = n4['report_advice_cell']
+        elif mx.get('advice'):
             a0 = mx['advice'][0]
             adv_txt = '打 %s ｜ 投 %s ｜ 三择 %s' % (a0['attack'], a0['throw'], a0['tri'])
             gap = a0.get('gap') or 0
@@ -229,7 +243,10 @@ def build(cap_path, out_path):
         L.append('|---|---|---|---|---|---|---|')
         for r in mix_rows:
             adv_txt = ''
-            if r['advice']:
+            n4 = frame_by_frame.get(r['frame'])
+            if n4:
+                adv_txt = n4['report_advice_cell']
+            elif r['advice']:
                 a0 = r['advice'][0]
                 gap = a0.get('gap') or 0
                 adv_txt = '打 %s ｜ 投 %s ｜ 三择 %s' % (
@@ -246,9 +263,18 @@ def build(cap_path, out_path):
                 r['opp_reaction'] or '—', r['result'] or '—', adv_txt))
         L.append('')
         L.append('> 我选了 = 击倒后的新按键或持续方向（拉后/蹲防算防守选择，不算「等」）。')
-        L.append('> 库里怎么说 = 打择投库中与倒地帧最接近的方案（±3 帧）。')
+        L.append('> 库里怎么说 = 打择投库中与倒地帧最接近的方案（±3 帧）；平帧/+1~+5 节点按新顺序处理。')
     else:
         L.append('（本场没有击倒招命中）')
+    L.append('')
+
+    # ---- 1.3c 帧数节点：新顺序的报告输出 ----
+    L.append('### 1.3c 帧数节点（平帧/+1~+5，鱼脑事实 → 库核对 → 后续选择）')
+    L.append('')
+    if onx:
+        L.extend(onx.render_detail(frame_nodes))
+    else:
+        L.append('（帧数节点分析不可用）')
     L.append('')
 
     L.append('### 1.4 我被破防的 %d 次（原因）' % len(opp_hits))
@@ -271,30 +297,45 @@ def build(cap_path, out_path):
         L.append('（防住反打模块不可用：%s）' % _e)
         L.append('')
     if pl_rows:
-        L.append('> 防住 %d 次：可反打 **%d**，抓住 **%d**，漏掉 **%d**（约损失 %s 伤害）' % (
-            pl_sum['blocked'], pl_sum['punishable'], pl_sum['taken'],
-            pl_sum['missed'], pl_sum['loss'] if pl_sum['loss'] else '0'))
+        mk = pl_sum['miss_kinds']
+        L.append('> 防住 %d 次：可反打 **%d**（扎实 %d / 待实测 %d），抓住 **%d**，漏掉 **%d** —— 不知道能反 %d / 按晚了 %d / 按错了 %d（约损失 %s 伤害）；另有 **%d** 次采集帧数缺失，窗口未知、不判可反打' % (
+            pl_sum['blocked'], pl_sum['punishable'], pl_sum['trusted'], pl_sum['pending'],
+            pl_sum['taken'], pl_sum['missed'], mk.get('不知道能反', 0),
+            mk.get('按晚了', 0), mk.get('按错了', 0),
+            pl_sum['loss'] if pl_sum['loss'] else '0', pl_sum['unmeasured']))
         if pl_sum['loss_marks']:
             L.append('> ⚠ 损失里含帧表来源的估算伤害，仅参考。')
+        if pl_sum.get('loss_unknown'):
+            L.append('> ⚠ 有 %d 条漏掉的招伤害来源未知，未填损失数字（宁可空着不猜）。' % pl_sum['loss_unknown'])
         L.append('')
-        L.append('| 时间戳 | 对手招式 | 距离 | 窗口 | 可反打 | 最优反打 | 我做了什么 | 漏掉损失 |')
-        L.append('|---|---|---|---|---|---|---|---|')
+        L.append('| 时间戳 | 对手招式 | 距离 | 窗口 | 可反打 | 最优反打（来源） | 我做了什么 | 漏的原因 | 漏掉损失 |')
+        L.append('|---|---|---|---|---|---|---|---|---|')
         for r in pl_rows:
-            win = ('%d 帧（%s）' % (r['window'], r['adv_src'])) if r['window'] else '—'
+            if r['window']:
+                win = '%d 帧（%s）' % (r['window'], r['adv_src'])
+            else:
+                win = r['adv_src']   # 采集缺失 / 对手有利 / 平帧，都明确说出来
+            if isinstance(r.get('adv_ref'), int):
+                win += '；原生参照 %+d（仅比对）' % r['adv_ref']
             best_txt = '—'
             if r['ok'] and r['best']:
-                best_txt = '%s（%s 伤害%s，%s 帧）' % (
-                    r['best'].get('cmd'), r['best'].get('damage'), r['mark'],
-                    r['best'].get('startup'))
+                best_txt = '%s（伤害 %s%s，%s 帧%s）' % (
+                    r['best'].get('cmd'), r['best'].get('damage'),
+                    r['dmg_mark'], r['best'].get('startup'), r['start_mark'])
+                if not r['trusted']:
+                    best_txt += '〔参考〕'
             elif r['window']:
                 best_txt = '不可确反'
-            L.append('| `%s` | %s | %s m | %s | %s | %s | %s | %s |' % (
+            L.append('| `%s` | %s | %s m | %s | %s | %s | %s | %s | %s |' % (
                 r['stamp'], r['cmd'], r['dist'] if r['dist'] is not None else '未知',
                 win, '是' if r['ok'] else '否', best_txt, r['did'],
-                (str(r['loss']) + (r['mark'] or '')) if r['loss'] else '—'))
+                r['miss_kind'] or '—',
+                (str(r['loss']) + (r['dmg_mark'] or '')) if r['loss'] else '—'))
         L.append('')
-        L.append('> 窗口 = 对手这招被防后的硬直差取反（实测 = 顿帧还原；原生表 = 已对表校准的帧数据）。')
-        L.append('> 最优反打 = 窗口内起手装得下 + 当时距离够得着的单招最高伤害；大窗口应走连段，处方里会给路线。')
+        L.append('> 窗口 = 对手这招被防后的硬直差取反，**只认采集顿帧实测**。街霸6可卡帧（同一招表值算负、最速操作实际为正），原生表值只作参照比对，绝不进判定。')
+        L.append('> 最优反打 = 窗口内起手装得下 + 当时距离够得着的单招最高伤害；伤害与起手帧各带来源：实测=确定值，原生=（对表），帧表=仅参考/待实测，未知不填数。')
+        L.append('> 起手帧来自帧表或来源未知的招标〔参考〕，不进正式推荐：照着练可能差两帧。大窗口应走连段，处方里会给路线。')
+        L.append('> 漏的原因：不知道能反（没按）= 不知道有窗口；按晚了 = 知道该反但时机没到；按错了 = 按了别的招没中。三种练法不同。')
         L.append('> 「我做了什么」只看窗口内（略宽 12 帧）我方下一个交手事件；防住反打模块有异常会明示，不静默。')
         L.append('')
     else:
@@ -530,6 +571,15 @@ def build(cap_path, out_path):
         S.append('（本场没有明显可改进项）')
     S.append('')
 
+    # 帧数节点：主报告只给结论，事实/库核对/建议分层
+    S.append('## 帧数节点（平帧/+1~+5）')
+    S.append('')
+    if onx:
+        S.extend(onx.render_summary(frame_nodes))
+    else:
+        S.append('（帧数节点分析不可用）')
+    S.append('')
+
     krow = locals().get('row') or {}
     if krow:
         S.append('## 关键数字')
@@ -544,9 +594,12 @@ def build(cap_path, out_path):
         S.append('| 可确反 / 实际确反 | %d / %d |' % (krow['punishable'], krow['punished']))
         pl_s = locals().get('pl_sum') or {}
         if pl_s.get('blocked'):
-            S.append('| 防住反打 | 可 %d / 抓住 %d（漏 %d，损失约 %s）|' % (
-                pl_s['punishable'], pl_s['taken'], pl_s['missed'],
-                pl_s['loss'] if pl_s['loss'] else '0'))
+            pmk = pl_s.get('miss_kinds') or {}
+            S.append('| 防住反打 | 可 %d（扎实 %d）/ 抓住 %d；漏 %d（不知道 %d / 按晚 %d / 按错 %d），损失约 %s%s |' % (
+                pl_s['punishable'], pl_s.get('trusted', 0), pl_s['taken'], pl_s['missed'],
+                pmk.get('不知道能反', 0), pmk.get('按晚了', 0), pmk.get('按错了', 0),
+                pl_s['loss'] if pl_s['loss'] else '0',
+                '（仅参考）' if pl_s.get('loss_marks') else ''))
         S.append('| 漏掉差合 | %d |' % krow.get('missed_whiffs', 0))
         S.append('| 对手拆投 / 我确反到 | %d / %d |' % (
             krow.get('opp_tech_attempts', 0), krow.get('tech_punished', 0)))
@@ -581,8 +634,10 @@ def build(cap_path, out_path):
         missed_p = []
         for e in my_blocks2:
             ms = e.get('adv_measured')
-            adv = ms if isinstance(ms, int) else e.get('adv_block')
-            ok, best, _why = is_punishable(adv, e.get('dist'))
+            # 只用采集实测；原生表值不进判定（卡帧会让表值结论反向，宁可不报）
+            if not isinstance(ms, int) or isinstance(ms, bool) or ms >= 0:
+                continue
+            ok, best, _why = is_punishable(ms, e.get('dist'))
             if not ok:
                 continue
             if any(x['attacker'] == '我' and e['frame'] < x['frame'] <= e['frame'] + 25
@@ -611,6 +666,11 @@ def build(cap_path, out_path):
         moments.append('击倒择 %s：%s 击倒（%s）→ 我选 %s，%s' % (
             timeline_lib.ts(r['frame'], a['timers']), r['cmd'], plus_txt,
             r.get('my_option') or '—', r.get('result') or '—'))
+    for node in frame_nodes:
+        if node.get('need_advice'):
+            moments.append('%s 没兑现 %s：后续 %s 未匹配打拆/打乱动 → %s' % (
+                node.get('plus_label') or '帧数节点', node.get('stamp') or '未知',
+                node.get('my_option') or '—', node['advice']['text']))
     for m in moments[:8]:
         S.append('- %s' % m)
     if not moments:

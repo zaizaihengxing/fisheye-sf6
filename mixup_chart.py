@@ -30,6 +30,7 @@ MATRIX = {
     '加帧攻击（继续压）': {
         '站防': ('even', '打中/被防都是你有利，继续压制', '库'),
         '蹲防': ('even', '同上（看招的上下段判定）', '库'),
+        '延迟拆投': ('win', '帧数大的拳脚（起手慢、持续长）压住延迟拆的时间窗', '用户口述'),
         '蓝防': ('lose', '被蓝防大确反', '推演'),
         '迸发': ('lose', '被装甲吸掉再吃迸发', '推演'),
     },
@@ -146,10 +147,11 @@ def svg_map():
                      'dominant-baseline="central" font-weight="bold">%s</text></g>'
                      % (x - 95, yy - 17, color, x, yy, text))
 
-    edges = [  # (攻, 守, 颜色, 说明, 来源 g=库 r=被克, dashed)
+    edges = [  # (攻, 守, 颜色, 说明, 来源, dashed)
         ('压准打（卡第0帧）', '抢招', '#166534', '打康', '库', False),
         ('压准打（卡第0帧）', '即时拆投', '#166534', '空拆吃康', '库', False),
         ('压准打（卡第0帧）', '凹（无敌技）', '#991b1b', '无敌吸掉', '推演', True),
+        ('加帧攻击（继续压）', '延迟拆投', '#166534', '大拳脚压时间窗', '口述', True),
         ('延迟打', '延迟拆投', '#166534', '打康', '库', False),
         ('延迟打', '抢招', '#166534', '收招确反', '库', False),
         ('投（直接投）', '站防', '#166534', '破防', '库', False),
@@ -180,7 +182,7 @@ def svg_map():
                         'g' if color == '#166534' else 'r'))
         parts.append('<text x="%.0f" y="%.0f" font-size="12" fill="#334155" text-anchor="middle">%s%s</text>'
                      % ((x1 + x2) / 2, (y1 + y2) / 2 - 5, label,
-                        '' if src == '库' else '（推演）'))
+                        '' if src == '库' else ('（口述）' if src == '用户口述' else '（推演）')))
     for i, a in enumerate(ATTACKER_ORDER):
         node(ax, y(i, len(ATTACKER_ORDER)), a, '#1d4ed8')
     for i, d in enumerate(DEFENDER_ORDER):
@@ -212,19 +214,21 @@ def build():
                 cells.append('<td style="color:#94a3b8">—</td>')
                 continue
             res, note, src = v
-            tag = '' if src == '库' else '<span style="color:#7c3aed">推演</span><br>'
+            tag = '' if src == '库' else (
+                '<span style="color:#b45309">口述</span><br>' if src == '用户口述'
+                else '<span style="color:#7c3aed">推演</span><br>')
             border = '' if src == '库' else ' border:1px dashed #a78bfa;'
             if src != '库':
-                inferred.append((a, d, res, note))
+                inferred.append((a, d, res, note, src))
             cells.append('<td style="background:%s;%s"><b style="color:%s">%s</b><br>%s<span style="font-size:12px">%s</span></td>'
                          % (BADGE[res][2], border, BADGE[res][1], BADGE[res][0], tag, note))
         mx.append('<tr>%s</tr>' % ''.join(cells))
     mx.append('</tbody></table>')
 
-    inf = ['<table><thead><tr><th>攻方</th><th>守方</th><th>结论</th><th>机制依据</th></tr></thead><tbody>']
-    for a, d, res, note in inferred:
-        inf.append('<tr><td>%s</td><td>%s</td><td><b style="color:%s">%s</b></td><td style="text-align:left">%s</td></tr>'
-                   % (a, d, BADGE[res][1], BADGE[res][0], note))
+    inf = ['<table><thead><tr><th>攻方</th><th>守方</th><th>结论</th><th>依据</th><th>来源</th></tr></thead><tbody>']
+    for a, d, res, note, src in inferred:
+        inf.append('<tr><td>%s</td><td>%s</td><td><b style="color:%s">%s</b></td><td style="text-align:left">%s</td><td>%s</td></tr>'
+                   % (a, d, BADGE[res][1], BADGE[res][0], note, src))
     inf.append('</tbody></table>')
 
     html = '''<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">

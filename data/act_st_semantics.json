@@ -1,0 +1,1915 @@
+{
+ "meta": {
+  "source_capture": "auto_045905.jsonl",
+  "n_frames": 19579,
+  "chars": {
+   "p1": "cammy",
+   "p2": "aki"
+  },
+  "thresholds": {
+   "opp_combo": 0.9,
+   "sync": 0.95,
+   "opp_st_top": 0.9,
+   "air": 0.8,
+   "guard": 0.5,
+   "vital_zero": 0.9,
+   "opp_ko": 0.9,
+   "known_kind": 0.8,
+   "opp_down": 0.5,
+   "opp_attack": 0.4,
+   "prev_down": 0.5,
+   "self_dmg": 0.3,
+   "dmg": 0.3,
+   "quiet": 0.1
+  },
+  "lookahead_frames": 60,
+  "hit_dmg_min": 50,
+  "note": "act_st 语义为**两遍数据派生**：每条都带可复算判据与规则编号，判据不达标一律「待确认」，不填猜测。本表是识别层，不参与帧数判定。",
+  "red_line": "帧数事实仍只认采集；本表只用于「这一帧在干什么」的标注。",
+  "caveat": "R8/R9/R11/R12 用的「对手掉血/被连」判据受对局强弱影响（输的一方整体掉血多），单采集派生；换对局需重新生成本表。",
+  "cross_side_conflicts": [
+   {
+    "act_st": 0,
+    "p1": "站立",
+    "p2": "中立",
+    "n_p1": 604,
+    "n_p2": 727,
+    "p1_rule": "R7 action_lib 已知状态类占比 0.877 ≥ 0.80（众数 站立）",
+    "p2_rule": "R10 双方 60 帧内掉血占比均 < 0.10（本方 0.004 / 对手 0.026），且无顿帧/空中/防御/被连 → 中立（站立/蹲/移动，具体看动作号）"
+   },
+   {
+    "act_st": 1,
+    "p1": "受击硬直",
+    "p2": "蹲",
+    "n_p1": 171,
+    "n_p2": 140,
+    "p1_rule": "R9 对手处于「攻击」占比 0.444 ≥ 0.40 且本方 60 帧内掉血占比 0.456 ≥ 0.30",
+    "p2_rule": "R7 action_lib 已知状态类占比 0.829 ≥ 0.80（众数 蹲）"
+   },
+   {
+    "act_st": 16,
+    "p1": "待确认",
+    "p2": "攻击",
+    "n_p1": 15,
+    "n_p2": 1,
+    "p1_rule": "全部判据不达标",
+    "p2_rule": "R8 对手处于「受击/倒地|受击硬直|倒地/起身」占比 1.000 ≥ 0.50"
+   },
+   {
+    "act_st": 39,
+    "p1": "攻击",
+    "p2": "待确认",
+    "n_p1": 11,
+    "n_p2": 27,
+    "p1_rule": "R7 action_lib 已知状态类占比 1.000 ≥ 0.80（众数 攻击）",
+    "p2_rule": "全部判据不达标"
+   },
+   {
+    "act_st": 4,
+    "p1": "受击硬直",
+    "p2": "落地",
+    "n_p1": 4,
+    "n_p2": 6,
+    "p1_rule": "R9 对手处于「攻击」占比 1.000 ≥ 0.40 且本方 60 帧内掉血占比 1.000 ≥ 0.30",
+    "p2_rule": "R7 action_lib 已知状态类占比 1.000 ≥ 0.80（众数 落地）"
+   }
+  ],
+  "cross_side_note": "act_st 理应是全局编码，同一 act_st 两侧应同结论；冲突项已列出，调用方应优先用 action_lib，act_st 表只作动作号判不出时的兜底。"
+ },
+ "entries": {
+  "p1|0": {
+   "side": "p1",
+   "act_st": 0,
+   "char": "cammy",
+   "kind": "站立",
+   "rule": "R7 action_lib 已知状态类占比 0.877 ≥ 0.80（众数 站立）",
+   "trust": "动作号交叉验证",
+   "evidence": {
+    "n": 604,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.5414,
+    "opp_st_top": 0,
+    "opp_st_top_ratio": 0.9007,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0993,
+    "self_dmg_ratio": 0.0083,
+    "opp_dmg_ratio": 0.0265,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0298,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.8775,
+    "kinds": {
+     "站立": 325,
+     "状态动画": 165,
+     "未知": 74,
+     "攻击": 38,
+     "系统": 2
+    },
+    "top_actions": [
+     [
+      1,
+      325
+     ],
+     [
+      400,
+      94
+     ],
+     [
+      401,
+      71
+     ],
+     [
+      -1,
+      30
+     ],
+     [
+      null,
+      30
+     ]
+    ],
+    "n_distinct_actions": 10
+   },
+   "cross_side": "p1=站立 / p2=中立",
+   "cross_side_agree": false
+  },
+  "p2|0": {
+   "side": "p2",
+   "act_st": 0,
+   "char": "aki",
+   "kind": "中立",
+   "rule": "R10 双方 60 帧内掉血占比均 < 0.10（本方 0.004 / 对手 0.026），且无顿帧/空中/防御/被连 → 中立（站立/蹲/移动，具体看动作号）",
+   "trust": "排除法（无伤害/无顿帧/无空中/无防御/未被连）",
+   "evidence": {
+    "n": 727,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.4484,
+    "opp_st_top": 0,
+    "opp_st_top_ratio": 0.7483,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0825,
+    "self_dmg_ratio": 0.0041,
+    "opp_dmg_ratio": 0.0261,
+    "opp_ko_ratio": 0.1664,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.7084,
+    "kinds": {
+     "站立": 324,
+     "未知": 212,
+     "状态动画": 164,
+     "落地": 16,
+     "移动": 8
+    },
+    "top_actions": [
+     [
+      1,
+      324
+     ],
+     [
+      400,
+      94
+     ],
+     [
+      510,
+      88
+     ],
+     [
+      401,
+      70
+     ],
+     [
+      999,
+      43
+     ]
+    ],
+    "n_distinct_actions": 11
+   },
+   "cross_side": "p1=站立 / p2=中立",
+   "cross_side_agree": false
+  },
+  "p1|3": {
+   "side": "p1",
+   "act_st": 3,
+   "char": "cammy",
+   "kind": "蹲",
+   "rule": "R7 action_lib 已知状态类占比 1.000 ≥ 0.80（众数 蹲）",
+   "trust": "动作号交叉验证",
+   "evidence": {
+    "n": 48,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 30,
+    "opp_st_top_ratio": 0.3125,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.4167,
+    "opp_dmg_ratio": 0.2083,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.3958,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 1.0,
+    "kinds": {
+     "蹲": 29,
+     "状态动画": 19
+    },
+    "top_actions": [
+     [
+      5,
+      29
+     ],
+     [
+      512,
+      19
+     ]
+    ],
+    "n_distinct_actions": 2
+   },
+   "cross_side": "p1=蹲 / p2=蹲",
+   "cross_side_agree": true
+  },
+  "p2|8": {
+   "side": "p2",
+   "act_st": 8,
+   "char": "aki",
+   "kind": "移动",
+   "rule": "R7 action_lib 已知状态类占比 1.000 ≥ 0.80（众数 移动）",
+   "trust": "动作号交叉验证",
+   "evidence": {
+    "n": 259,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0039,
+    "opp_st_top": 30,
+    "opp_st_top_ratio": 0.2394,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.112,
+    "opp_dmg_ratio": 0.2973,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 1.0,
+    "kinds": {
+     "移动": 235,
+     "状态动画": 24
+    },
+    "top_actions": [
+     [
+      9,
+      127
+     ],
+     [
+      13,
+      108
+     ],
+     [
+      519,
+      18
+     ],
+     [
+      516,
+      6
+     ]
+    ],
+    "n_distinct_actions": 4
+   },
+   "cross_side": "p1=移动 / p2=移动",
+   "cross_side_agree": true
+  },
+  "p1|1": {
+   "side": "p1",
+   "act_st": 1,
+   "char": "cammy",
+   "kind": "受击硬直",
+   "rule": "R9 对手处于「攻击」占比 0.444 ≥ 0.40 且本方 60 帧内掉血占比 0.456 ≥ 0.30",
+   "trust": "对手状态交叉",
+   "evidence": {
+    "n": 171,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 30,
+    "opp_st_top_ratio": 0.2924,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.4561,
+    "opp_dmg_ratio": 0.0234,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.1696,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.3801,
+    "kinds": {
+     "未知": 106,
+     "蹲": 37,
+     "状态动画": 25,
+     "攻击": 3
+    },
+    "top_actions": [
+     [
+      511,
+      67
+     ],
+     [
+      126,
+      39
+     ],
+     [
+      5,
+      37
+     ],
+     [
+      512,
+      25
+     ],
+     [
+      630,
+      2
+     ]
+    ],
+    "n_distinct_actions": 6,
+    "opp_down_ratio": 0.0175,
+    "opp_attack_ratio": 0.4444,
+    "prev_down_ratio": 0.0
+   },
+   "cross_side": "p1=受击硬直 / p2=蹲",
+   "cross_side_agree": false
+  },
+  "p1|8": {
+   "side": "p1",
+   "act_st": 8,
+   "char": "cammy",
+   "kind": "移动",
+   "rule": "R7 action_lib 已知状态类占比 1.000 ≥ 0.80（众数 移动）",
+   "trust": "动作号交叉验证",
+   "evidence": {
+    "n": 181,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 30,
+    "opp_st_top_ratio": 0.2486,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.442,
+    "opp_dmg_ratio": 0.221,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.337,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 1.0,
+    "kinds": {
+     "移动": 132,
+     "状态动画": 49
+    },
+    "top_actions": [
+     [
+      9,
+      114
+     ],
+     [
+      519,
+      28
+     ],
+     [
+      516,
+      21
+     ],
+     [
+      13,
+      18
+     ]
+    ],
+    "n_distinct_actions": 4
+   },
+   "cross_side": "p1=移动 / p2=移动",
+   "cross_side_agree": true
+  },
+  "p1|30": {
+   "side": "p1",
+   "act_st": 30,
+   "char": "cammy",
+   "kind": "攻击",
+   "rule": "R11 有顿帧（占比 0.188）且对手 60 帧内掉血 0.356 ≥ 0.30 > 本方 0.253 → 攻击",
+   "trust": "顿帧+伤害方向",
+   "evidence": {
+    "n": 871,
+    "opp_combo_ratio": 0.1171,
+    "sync_ratio": 0.0172,
+    "opp_st_top": 27,
+    "opp_st_top_ratio": 0.3571,
+    "air_ratio": 0.2652,
+    "guard_ratio": 0.0011,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.2526,
+    "opp_dmg_ratio": 0.3559,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.1676,
+    "hitstop_ratio": 0.1883,
+    "known_kind_ratio": 0.6556,
+    "kinds": {
+     "攻击": 440,
+     "未知": 300,
+     "系统": 116,
+     "状态动画": 15
+    },
+    "top_actions": [
+     [
+      855,
+      116
+     ],
+     [
+      900,
+      110
+     ],
+     [
+      856,
+      85
+     ],
+     [
+      908,
+      73
+     ],
+     [
+      850,
+      71
+     ]
+    ],
+    "n_distinct_actions": 20
+   },
+   "cross_side": "p1=攻击 / p2=攻击",
+   "cross_side_agree": true
+  },
+  "p2|3": {
+   "side": "p2",
+   "act_st": 3,
+   "char": "aki",
+   "kind": "蹲",
+   "rule": "R7 action_lib 已知状态类占比 1.000 ≥ 0.80（众数 蹲）",
+   "trust": "动作号交叉验证",
+   "evidence": {
+    "n": 56,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0714,
+    "opp_st_top": 1,
+    "opp_st_top_ratio": 0.2679,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.2143,
+    "opp_dmg_ratio": 0.1786,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 1.0,
+    "kinds": {
+     "蹲": 42,
+     "状态动画": 14
+    },
+    "top_actions": [
+     [
+      5,
+      42
+     ],
+     [
+      512,
+      14
+     ]
+    ],
+    "n_distinct_actions": 2
+   },
+   "cross_side": "p1=蹲 / p2=蹲",
+   "cross_side_agree": true
+  },
+  "p2|27": {
+   "side": "p2",
+   "act_st": 27,
+   "char": "aki",
+   "kind": "受击硬直",
+   "rule": "R9 对手处于「攻击」占比 0.514 ≥ 0.40 且本方 60 帧内掉血占比 0.430 ≥ 0.30",
+   "trust": "对手状态交叉",
+   "evidence": {
+    "n": 661,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0212,
+    "opp_st_top": 29,
+    "opp_st_top_ratio": 0.5098,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0348,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.4297,
+    "opp_dmg_ratio": 0.2405,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.3782,
+    "known_kind_ratio": 0.4281,
+    "kinds": {
+     "未知": 378,
+     "防御": 183,
+     "状态动画": 100
+    },
+    "top_actions": [
+     [
+      174,
+      146
+     ],
+     [
+      144,
+      63
+     ],
+     [
+      181,
+      56
+     ],
+     [
+      177,
+      43
+     ],
+     [
+      124,
+      42
+     ]
+    ],
+    "n_distinct_actions": 20,
+    "opp_down_ratio": 0.0,
+    "opp_attack_ratio": 0.5144
+   },
+   "cross_side": "p1=受击硬直 / p2=受击硬直",
+   "cross_side_agree": true
+  },
+  "p1|37": {
+   "side": "p1",
+   "act_st": 37,
+   "char": "cammy",
+   "kind": "成对同步/主动方",
+   "rule": "R2b 本 act_st 是「成对同步/被动方」的配对对象（对手 act_st=38，同步 0.670）→ 主动方",
+   "trust": "强证据（被动方反向配对）",
+   "evidence": {
+    "n": 291,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.6701,
+    "opp_st_top": 38,
+    "opp_st_top_ratio": 0.6632,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.0,
+    "opp_dmg_ratio": 0.4399,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.079,
+    "hitstop_ratio": 0.0619,
+    "known_kind_ratio": 0.0,
+    "kinds": {
+     "未知": 291
+    },
+    "top_actions": [
+     [
+      972,
+      152
+     ],
+     [
+      721,
+      125
+     ],
+     [
+      716,
+      14
+     ]
+    ],
+    "n_distinct_actions": 3
+   },
+   "cross_side": "p1=成对同步/主动方 / p2=成对同步/主动方",
+   "cross_side_agree": true
+  },
+  "p2|38": {
+   "side": "p2",
+   "act_st": 38,
+   "char": "aki",
+   "kind": "成对同步/被动方",
+   "rule": "R2 同步 1.000、配对 act_st=37 占比 1.000；本方掉血 0.658 ≥ 0.30、对手掉血 0.000 < 0.30 → 被动方",
+   "trust": "强证据（配对+同步+伤害方向）",
+   "evidence": {
+    "n": 193,
+    "opp_combo_ratio": 0.1036,
+    "sync_ratio": 1.0,
+    "opp_st_top": 37,
+    "opp_st_top_ratio": 1.0,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.658,
+    "opp_dmg_ratio": 0.0,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0933,
+    "known_kind_ratio": 0.4456,
+    "kinds": {
+     "未知": 107,
+     "攻击": 86
+    },
+    "top_actions": [
+     [
+      722,
+      93
+     ],
+     [
+      974,
+      86
+     ],
+     [
+      717,
+      14
+     ]
+    ],
+    "n_distinct_actions": 3
+   },
+   "cross_side": "p1=成对同步/被动方 / p2=成对同步/被动方",
+   "cross_side_agree": true
+  },
+  "p2|32": {
+   "side": "p2",
+   "act_st": 32,
+   "char": "aki",
+   "kind": "受击/倒地",
+   "rule": "R1 对手 combo_cnt>0 占比 0.972 ≥ 0.90",
+   "trust": "强证据",
+   "evidence": {
+    "n": 649,
+    "opp_combo_ratio": 0.9723,
+    "sync_ratio": 0.0108,
+    "opp_st_top": 30,
+    "opp_st_top_ratio": 0.473,
+    "air_ratio": 0.2881,
+    "guard_ratio": 0.0277,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.4807,
+    "opp_dmg_ratio": 0.0801,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.3806,
+    "known_kind_ratio": 0.6995,
+    "kinds": {
+     "状态动画": 452,
+     "未知": 195,
+     "攻击": 2
+    },
+    "top_actions": [
+     [
+      276,
+      107
+     ],
+     [
+      330,
+      64
+     ],
+     [
+      208,
+      62
+     ],
+     [
+      212,
+      47
+     ],
+     [
+      252,
+      43
+     ]
+    ],
+    "n_distinct_actions": 18
+   },
+   "cross_side": "p1=受击/倒地 / p2=受击/倒地",
+   "cross_side_agree": true
+  },
+  "p2|35": {
+   "side": "p2",
+   "act_st": 35,
+   "char": "aki",
+   "kind": "待确认",
+   "rule": "全部判据不达标",
+   "trust": "判据不足",
+   "evidence": {
+    "n": 220,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0818,
+    "opp_st_top": 30,
+    "opp_st_top_ratio": 0.2409,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.2045,
+    "opp_dmg_ratio": 0.2727,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.5455,
+    "kinds": {
+     "状态动画": 120,
+     "未知": 100
+    },
+    "top_actions": [
+     [
+      344,
+      120
+     ],
+     [
+      340,
+      60
+     ],
+     [
+      342,
+      40
+     ]
+    ],
+    "n_distinct_actions": 3,
+    "opp_down_ratio": 0.0136,
+    "opp_attack_ratio": 0.3,
+    "prev_down_ratio": 0.0318
+   },
+   "cross_side": "p1=待确认 / p2=待确认",
+   "cross_side_agree": true
+  },
+  "p1|29": {
+   "side": "p1",
+   "act_st": 29,
+   "char": "cammy",
+   "kind": "攻击",
+   "rule": "R7 action_lib 已知状态类占比 0.875 ≥ 0.80（众数 攻击）",
+   "trust": "动作号交叉验证",
+   "evidence": {
+    "n": 782,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0435,
+    "opp_st_top": 27,
+    "opp_st_top_ratio": 0.4309,
+    "air_ratio": 0.0818,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.2379,
+    "opp_dmg_ratio": 0.5217,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.2366,
+    "hitstop_ratio": 0.376,
+    "known_kind_ratio": 0.8747,
+    "kinds": {
+     "攻击": 684,
+     "未知": 98
+    },
+    "top_actions": [
+     [
+      600,
+      226
+     ],
+     [
+      618,
+      66
+     ],
+     [
+      609,
+      65
+     ],
+     [
+      606,
+      42
+     ],
+     [
+      630,
+      42
+     ]
+    ],
+    "n_distinct_actions": 18
+   },
+   "cross_side": "p1=攻击 / p2=攻击",
+   "cross_side_agree": true
+  },
+  "p2|1": {
+   "side": "p2",
+   "act_st": 1,
+   "char": "aki",
+   "kind": "蹲",
+   "rule": "R7 action_lib 已知状态类占比 0.829 ≥ 0.80（众数 蹲）",
+   "trust": "动作号交叉验证",
+   "evidence": {
+    "n": 140,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0429,
+    "opp_st_top": 29,
+    "opp_st_top_ratio": 0.2857,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.3357,
+    "opp_dmg_ratio": 0.2071,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.8286,
+    "kinds": {
+     "蹲": 52,
+     "防御": 26,
+     "未知": 24,
+     "攻击": 20,
+     "站立": 11
+    },
+    "top_actions": [
+     [
+      5,
+      52
+     ],
+     [
+      174,
+      26
+     ],
+     [
+      634,
+      15
+     ],
+     [
+      212,
+      12
+     ],
+     [
+      4,
+      11
+     ]
+    ],
+    "n_distinct_actions": 10
+   },
+   "cross_side": "p1=受击硬直 / p2=蹲",
+   "cross_side_agree": false
+  },
+  "p1|36": {
+   "side": "p1",
+   "act_st": 36,
+   "char": "cammy",
+   "kind": "成对同步/演出",
+   "rule": "R2 双方 aframe 同步 1.000 且对手 act_st 唯一为自身(36)",
+   "trust": "强证据",
+   "evidence": {
+    "n": 86,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 1.0,
+    "opp_st_top": 36,
+    "opp_st_top_ratio": 1.0,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.0,
+    "opp_dmg_ratio": 0.0,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 1.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.0,
+    "kinds": {
+     "未知": 86
+    },
+    "top_actions": [
+     [
+      321,
+      86
+     ]
+    ],
+    "n_distinct_actions": 1
+   },
+   "cross_side": "p1=成对同步/演出 / p2=成对同步/演出",
+   "cross_side_agree": true
+  },
+  "p2|36": {
+   "side": "p2",
+   "act_st": 36,
+   "char": "aki",
+   "kind": "成对同步/演出",
+   "rule": "R2 双方 aframe 同步 1.000 且对手 act_st 唯一为自身(36)",
+   "trust": "强证据",
+   "evidence": {
+    "n": 86,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 1.0,
+    "opp_st_top": 36,
+    "opp_st_top_ratio": 1.0,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.0,
+    "opp_dmg_ratio": 0.0,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.0,
+    "kinds": {
+     "未知": 86
+    },
+    "top_actions": [
+     [
+      320,
+      86
+     ]
+    ],
+    "n_distinct_actions": 1
+   },
+   "cross_side": "p1=成对同步/演出 / p2=成对同步/演出",
+   "cross_side_agree": true
+  },
+  "p2|29": {
+   "side": "p2",
+   "act_st": 29,
+   "char": "aki",
+   "kind": "攻击",
+   "rule": "R11 有顿帧（占比 0.393）且对手 60 帧内掉血 0.687 ≥ 0.30 > 本方 0.017 → 攻击",
+   "trust": "顿帧+伤害方向",
+   "evidence": {
+    "n": 899,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 32,
+    "opp_st_top_ratio": 0.614,
+    "air_ratio": 0.1502,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.0167,
+    "opp_dmg_ratio": 0.6874,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.3927,
+    "known_kind_ratio": 0.6863,
+    "kinds": {
+     "攻击": 602,
+     "未知": 282,
+     "状态动画": 15
+    },
+    "top_actions": [
+     [
+      615,
+      132
+     ],
+     [
+      603,
+      102
+     ],
+     [
+      634,
+      99
+     ],
+     [
+      612,
+      83
+     ],
+     [
+      657,
+      62
+     ]
+    ],
+    "n_distinct_actions": 22
+   },
+   "cross_side": "p1=攻击 / p2=攻击",
+   "cross_side_agree": true
+  },
+  "p1|27": {
+   "side": "p1",
+   "act_st": 27,
+   "char": "cammy",
+   "kind": "受击硬直",
+   "rule": "R9 对手处于「攻击」占比 0.886 ≥ 0.40 且本方 60 帧内掉血占比 0.446 ≥ 0.30",
+   "trust": "对手状态交叉",
+   "evidence": {
+    "n": 332,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0211,
+    "opp_st_top": 30,
+    "opp_st_top_ratio": 0.4488,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0301,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.4458,
+    "opp_dmg_ratio": 0.012,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.1687,
+    "hitstop_ratio": 0.3163,
+    "known_kind_ratio": 0.0663,
+    "kinds": {
+     "未知": 310,
+     "状态动画": 22
+    },
+    "top_actions": [
+     [
+      126,
+      88
+     ],
+     [
+      111,
+      35
+     ],
+     [
+      112,
+      35
+     ],
+     [
+      132,
+      34
+     ],
+     [
+      113,
+      31
+     ]
+    ],
+    "n_distinct_actions": 13,
+    "opp_down_ratio": 0.0,
+    "opp_attack_ratio": 0.8855,
+    "prev_down_ratio": 0.003
+   },
+   "cross_side": "p1=受击硬直 / p2=受击硬直",
+   "cross_side_agree": true
+  },
+  "p1|32": {
+   "side": "p1",
+   "act_st": 32,
+   "char": "cammy",
+   "kind": "受击/倒地",
+   "rule": "R1 对手 combo_cnt>0 占比 1.000 ≥ 0.90",
+   "trust": "强证据",
+   "evidence": {
+    "n": 1904,
+    "opp_combo_ratio": 1.0,
+    "sync_ratio": 0.0236,
+    "opp_st_top": 30,
+    "opp_st_top_ratio": 0.4459,
+    "air_ratio": 0.3803,
+    "guard_ratio": 0.1008,
+    "vital_zero_ratio": 0.145,
+    "self_dmg_ratio": 0.5436,
+    "opp_dmg_ratio": 0.0,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.615,
+    "hitstop_ratio": 0.3372,
+    "known_kind_ratio": 0.6696,
+    "kinds": {
+     "状态动画": 1275,
+     "未知": 629
+    },
+    "top_actions": [
+     [
+      282,
+      162
+     ],
+     [
+      204,
+      149
+     ],
+     [
+      201,
+      129
+     ],
+     [
+      277,
+      122
+     ],
+     [
+      280,
+      105
+     ]
+    ],
+    "n_distinct_actions": 31
+   },
+   "cross_side": "p1=受击/倒地 / p2=受击/倒地",
+   "cross_side_agree": true
+  },
+  "p2|4": {
+   "side": "p2",
+   "act_st": 4,
+   "char": "aki",
+   "kind": "落地",
+   "rule": "R7 action_lib 已知状态类占比 1.000 ≥ 0.80（众数 落地）",
+   "trust": "动作号交叉验证",
+   "evidence": {
+    "n": 6,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 32,
+    "opp_st_top_ratio": 0.6667,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.3333,
+    "opp_dmg_ratio": 0.8333,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 1.0,
+    "kinds": {
+     "落地": 6
+    },
+    "top_actions": [
+     [
+      6,
+      6
+     ]
+    ],
+    "n_distinct_actions": 1
+   },
+   "cross_side": "p1=受击硬直 / p2=落地",
+   "cross_side_agree": false
+  },
+  "p2|14": {
+   "side": "p2",
+   "act_st": 14,
+   "char": "aki",
+   "kind": "跳跃",
+   "rule": "R7 action_lib 已知状态类占比 1.000 ≥ 0.80（众数 跳跃）",
+   "trust": "动作号交叉验证",
+   "evidence": {
+    "n": 20,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 32,
+    "opp_st_top_ratio": 0.4,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.0,
+    "opp_dmg_ratio": 0.6,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 1.0,
+    "kinds": {
+     "跳跃": 20
+    },
+    "top_actions": [
+     [
+      34,
+      16
+     ],
+     [
+      33,
+      4
+     ]
+    ],
+    "n_distinct_actions": 2
+   },
+   "cross_side": "p1=跳跃 / p2=跳跃",
+   "cross_side_agree": true
+  },
+  "p2|15": {
+   "side": "p2",
+   "act_st": 15,
+   "char": "aki",
+   "kind": "空中",
+   "rule": "R3 空中占比 0.952 ≥ 0.80",
+   "trust": "强证据",
+   "evidence": {
+    "n": 104,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.1923,
+    "opp_st_top": 29,
+    "opp_st_top_ratio": 0.3365,
+    "air_ratio": 0.9519,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.0,
+    "opp_dmg_ratio": 0.5385,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.9038,
+    "kinds": {
+     "空中": 94,
+     "未知": 10
+    },
+    "top_actions": [
+     [
+      37,
+      94
+     ],
+     [
+      36,
+      10
+     ]
+    ],
+    "n_distinct_actions": 2
+   },
+   "cross_side": "p1=空中 / p2=空中",
+   "cross_side_agree": true
+  },
+  "p2|30": {
+   "side": "p2",
+   "act_st": 30,
+   "char": "aki",
+   "kind": "攻击",
+   "rule": "R11 有顿帧（占比 0.178）且对手 60 帧内掉血 0.517 ≥ 0.30 > 本方 0.036 → 攻击",
+   "trust": "顿帧+伤害方向",
+   "evidence": {
+    "n": 1286,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0521,
+    "opp_st_top": 32,
+    "opp_st_top_ratio": 0.6602,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.0365,
+    "opp_dmg_ratio": 0.5171,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.1781,
+    "known_kind_ratio": 0.6928,
+    "kinds": {
+     "攻击": 891,
+     "未知": 395
+    },
+    "top_actions": [
+     [
+      998,
+      249
+     ],
+     [
+      925,
+      210
+     ],
+     [
+      929,
+      125
+     ],
+     [
+      900,
+      104
+     ],
+     [
+      740,
+      87
+     ]
+    ],
+    "n_distinct_actions": 18
+   },
+   "cross_side": "p1=攻击 / p2=攻击",
+   "cross_side_agree": true
+  },
+  "p1|35": {
+   "side": "p1",
+   "act_st": 35,
+   "char": "cammy",
+   "kind": "待确认",
+   "rule": "全部判据不达标",
+   "trust": "判据不足",
+   "evidence": {
+    "n": 220,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0909,
+    "opp_st_top": 30,
+    "opp_st_top_ratio": 0.4318,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.1364,
+    "opp_dmg_ratio": 0.0,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.5455,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.3182,
+    "kinds": {
+     "未知": 150,
+     "状态动画": 70
+    },
+    "top_actions": [
+     [
+      340,
+      120
+     ],
+     [
+      344,
+      70
+     ],
+     [
+      341,
+      30
+     ]
+    ],
+    "n_distinct_actions": 3,
+    "opp_down_ratio": 0.0,
+    "opp_attack_ratio": 0.5909,
+    "prev_down_ratio": 0.0318
+   },
+   "cross_side": "p1=待确认 / p2=待确认",
+   "cross_side_agree": true
+  },
+  "p1|39": {
+   "side": "p1",
+   "act_st": 39,
+   "char": "cammy",
+   "kind": "攻击",
+   "rule": "R7 action_lib 已知状态类占比 1.000 ≥ 0.80（众数 攻击）",
+   "trust": "动作号交叉验证",
+   "evidence": {
+    "n": 11,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 29,
+    "opp_st_top_ratio": 0.4545,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.0,
+    "opp_dmg_ratio": 0.0,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.7273,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 1.0,
+    "kinds": {
+     "攻击": 11
+    },
+    "top_actions": [
+     [
+      480,
+      11
+     ]
+    ],
+    "n_distinct_actions": 1
+   },
+   "cross_side": "p1=攻击 / p2=待确认",
+   "cross_side_agree": false
+  },
+  "p2|13": {
+   "side": "p2",
+   "act_st": 13,
+   "char": "aki",
+   "kind": "攻击",
+   "rule": "R8 对手处于「受击/倒地|受击硬直|倒地/起身」占比 0.667 ≥ 0.50",
+   "trust": "对手状态交叉",
+   "evidence": {
+    "n": 9,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 39,
+    "opp_st_top_ratio": 0.3333,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.0,
+    "opp_dmg_ratio": 0.6667,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.0,
+    "kinds": {
+     "未知": 9
+    },
+    "top_actions": [
+     [
+      656,
+      9
+     ]
+    ],
+    "n_distinct_actions": 1,
+    "opp_down_ratio": 0.6667,
+    "opp_attack_ratio": 0.3333,
+    "prev_down_ratio": 0.0
+   },
+   "cross_side": "p1=攻击 / p2=攻击",
+   "cross_side_agree": true
+  },
+  "p1|38": {
+   "side": "p1",
+   "act_st": 38,
+   "char": "cammy",
+   "kind": "成对同步/被动方",
+   "rule": "R2 同步 1.000、配对 act_st=37 占比 1.000；本方掉血 0.577 ≥ 0.30、对手掉血 0.000 < 0.30 → 被动方",
+   "trust": "强证据（配对+同步+伤害方向）",
+   "evidence": {
+    "n": 104,
+    "opp_combo_ratio": 0.0096,
+    "sync_ratio": 1.0,
+    "opp_st_top": 37,
+    "opp_st_top_ratio": 1.0,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.5769,
+    "opp_dmg_ratio": 0.0,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0577,
+    "known_kind_ratio": 0.0,
+    "kinds": {
+     "未知": 104
+    },
+    "top_actions": [
+     [
+      721,
+      104
+     ]
+    ],
+    "n_distinct_actions": 1
+   },
+   "cross_side": "p1=成对同步/被动方 / p2=成对同步/被动方",
+   "cross_side_agree": true
+  },
+  "p2|37": {
+   "side": "p2",
+   "act_st": 37,
+   "char": "aki",
+   "kind": "成对同步/主动方",
+   "rule": "R2b 本 act_st 是「成对同步/被动方」的配对对象（对手 act_st=38，同步 0.794）→ 主动方",
+   "trust": "强证据（被动方反向配对）",
+   "evidence": {
+    "n": 131,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.7939,
+    "opp_st_top": 38,
+    "opp_st_top_ratio": 0.7939,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.0,
+    "opp_dmg_ratio": 0.458,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0534,
+    "hitstop_ratio": 0.0458,
+    "known_kind_ratio": 0.0,
+    "kinds": {
+     "未知": 131
+    },
+    "top_actions": [
+     [
+      722,
+      131
+     ]
+    ],
+    "n_distinct_actions": 1
+   },
+   "cross_side": "p1=成对同步/主动方 / p2=成对同步/主动方",
+   "cross_side_agree": true
+  },
+  "p1|4": {
+   "side": "p1",
+   "act_st": 4,
+   "char": "cammy",
+   "kind": "受击硬直",
+   "rule": "R9 对手处于「攻击」占比 1.000 ≥ 0.40 且本方 60 帧内掉血占比 1.000 ≥ 0.30",
+   "trust": "对手状态交叉",
+   "evidence": {
+    "n": 4,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 30,
+    "opp_st_top_ratio": 1.0,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 1.0,
+    "opp_dmg_ratio": 0.0,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.0,
+    "kinds": {
+     "未知": 4
+    },
+    "top_actions": [
+     [
+      513,
+      4
+     ]
+    ],
+    "n_distinct_actions": 1,
+    "opp_down_ratio": 0.0,
+    "opp_attack_ratio": 1.0,
+    "prev_down_ratio": 0.0
+   },
+   "cross_side": "p1=受击硬直 / p2=落地",
+   "cross_side_agree": false
+  },
+  "p1|10": {
+   "side": "p1",
+   "act_st": 10,
+   "char": "cammy",
+   "kind": "待确认",
+   "rule": "全部判据不达标",
+   "trust": "判据不足",
+   "evidence": {
+    "n": 54,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.3333,
+    "opp_st_top": 35,
+    "opp_st_top_ratio": 0.6667,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.5556,
+    "opp_dmg_ratio": 0.3333,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.0,
+    "kinds": {
+     "未知": 54
+    },
+    "top_actions": [
+     [
+      17,
+      54
+     ]
+    ],
+    "n_distinct_actions": 1,
+    "opp_down_ratio": 0.3333,
+    "opp_attack_ratio": 0.0,
+    "prev_down_ratio": 0.0
+   },
+   "cross_side": "单边（另一侧未出现）",
+   "cross_side_agree": null
+  },
+  "p2|39": {
+   "side": "p2",
+   "act_st": 39,
+   "char": "aki",
+   "kind": "待确认",
+   "rule": "全部判据不达标",
+   "trust": "判据不足",
+   "evidence": {
+    "n": 27,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.1111,
+    "opp_st_top": 8,
+    "opp_st_top_ratio": 0.4815,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.5556,
+    "opp_dmg_ratio": 0.3333,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.0,
+    "kinds": {
+     "未知": 27
+    },
+    "top_actions": [
+     [
+      480,
+      12
+     ],
+     [
+      489,
+      12
+     ],
+     [
+      482,
+      3
+     ]
+    ],
+    "n_distinct_actions": 3,
+    "opp_down_ratio": 0.2222,
+    "opp_attack_ratio": 0.1852,
+    "prev_down_ratio": 0.037
+   },
+   "cross_side": "p1=攻击 / p2=待确认",
+   "cross_side_agree": false
+  },
+  "p1|14": {
+   "side": "p1",
+   "act_st": 14,
+   "char": "cammy",
+   "kind": "跳跃",
+   "rule": "R7 action_lib 已知状态类占比 1.000 ≥ 0.80（众数 跳跃）",
+   "trust": "动作号交叉验证",
+   "evidence": {
+    "n": 12,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 1,
+    "opp_st_top_ratio": 0.3333,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.3333,
+    "opp_dmg_ratio": 0.0,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.3333,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 1.0,
+    "kinds": {
+     "跳跃": 12
+    },
+    "top_actions": [
+     [
+      34,
+      8
+     ],
+     [
+      35,
+      4
+     ]
+    ],
+    "n_distinct_actions": 2
+   },
+   "cross_side": "p1=跳跃 / p2=跳跃",
+   "cross_side_agree": true
+  },
+  "p1|15": {
+   "side": "p1",
+   "act_st": 15,
+   "char": "cammy",
+   "kind": "空中",
+   "rule": "R3 空中占比 0.964 ≥ 0.80",
+   "trust": "强证据",
+   "evidence": {
+    "n": 84,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 29,
+    "opp_st_top_ratio": 0.5833,
+    "air_ratio": 0.9643,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.4762,
+    "opp_dmg_ratio": 0.0,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.3214,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 1.0,
+    "kinds": {
+     "空中": 84
+    },
+    "top_actions": [
+     [
+      37,
+      57
+     ],
+     [
+      38,
+      27
+     ]
+    ],
+    "n_distinct_actions": 2
+   },
+   "cross_side": "p1=空中 / p2=空中",
+   "cross_side_agree": true
+  },
+  "p2|16": {
+   "side": "p2",
+   "act_st": 16,
+   "char": "aki",
+   "kind": "攻击",
+   "rule": "R8 对手处于「受击/倒地|受击硬直|倒地/起身」占比 1.000 ≥ 0.50",
+   "trust": "对手状态交叉",
+   "evidence": {
+    "n": 1,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 32,
+    "opp_st_top_ratio": 1.0,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.0,
+    "opp_dmg_ratio": 1.0,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.0,
+    "kinds": {
+     "未知": 1
+    },
+    "top_actions": [
+     [
+      656,
+      1
+     ]
+    ],
+    "n_distinct_actions": 1,
+    "opp_down_ratio": 1.0,
+    "opp_attack_ratio": 0.0
+   },
+   "cross_side": "p1=待确认 / p2=攻击",
+   "cross_side_agree": false
+  },
+  "p1|16": {
+   "side": "p1",
+   "act_st": 16,
+   "char": "cammy",
+   "kind": "待确认",
+   "rule": "全部判据不达标",
+   "trust": "判据不足",
+   "evidence": {
+    "n": 15,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 0,
+    "opp_st_top_ratio": 0.8,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 1.0,
+    "opp_dmg_ratio": 0.0,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.0,
+    "kinds": {
+     "未知": 15
+    },
+    "top_actions": [
+     [
+      39,
+      15
+     ]
+    ],
+    "n_distinct_actions": 1,
+    "opp_down_ratio": 0.0,
+    "opp_attack_ratio": 0.0,
+    "prev_down_ratio": 0.0667
+   },
+   "cross_side": "p1=待确认 / p2=攻击",
+   "cross_side_agree": false
+  },
+  "p1|13": {
+   "side": "p1",
+   "act_st": 13,
+   "char": "cammy",
+   "kind": "攻击",
+   "rule": "R7 action_lib 已知状态类占比 1.000 ≥ 0.80（众数 攻击）",
+   "trust": "动作号交叉验证",
+   "evidence": {
+    "n": 6,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 27,
+    "opp_st_top_ratio": 0.5,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.5,
+    "opp_dmg_ratio": 0.0,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.5,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 1.0,
+    "kinds": {
+     "攻击": 6
+    },
+    "top_actions": [
+     [
+      645,
+      6
+     ]
+    ],
+    "n_distinct_actions": 1
+   },
+   "cross_side": "p1=攻击 / p2=攻击",
+   "cross_side_agree": true
+  },
+  "p2|31": {
+   "side": "p2",
+   "act_st": 31,
+   "char": "aki",
+   "kind": "攻击",
+   "rule": "R8 对手处于「受击/倒地|受击硬直|倒地/起身」占比 1.000 ≥ 0.50",
+   "trust": "对手状态交叉",
+   "evidence": {
+    "n": 404,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.005,
+    "opp_st_top": 32,
+    "opp_st_top_ratio": 1.0,
+    "air_ratio": 0.198,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.0,
+    "opp_dmg_ratio": 0.297,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0347,
+    "known_kind_ratio": 0.2871,
+    "kinds": {
+     "未知": 288,
+     "攻击": 116
+    },
+    "top_actions": [
+     [
+      1204,
+      288
+     ],
+     [
+      1200,
+      116
+     ]
+    ],
+    "n_distinct_actions": 2,
+    "opp_down_ratio": 1.0,
+    "opp_attack_ratio": 0.0
+   },
+   "cross_side": "单边（另一侧未出现）",
+   "cross_side_agree": null
+  },
+  "p1|34": {
+   "side": "p1",
+   "act_st": 34,
+   "char": "cammy",
+   "kind": "KO演出",
+   "rule": "R5 本方 vital==0 占比 1.000 ≥ 0.90",
+   "trust": "强证据",
+   "evidence": {
+    "n": 422,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 2,
+    "opp_st_top_ratio": 0.7133,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 1.0,
+    "self_dmg_ratio": 0.0,
+    "opp_dmg_ratio": 0.0,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.1445,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.0,
+    "kinds": {
+     "未知": 422
+    },
+    "top_actions": [
+     [
+      336,
+      422
+     ]
+    ],
+    "n_distinct_actions": 1
+   },
+   "cross_side": "单边（另一侧未出现）",
+   "cross_side_agree": null
+  },
+  "p2|2": {
+   "side": "p2",
+   "act_st": 2,
+   "char": "aki",
+   "kind": "胜利待机",
+   "rule": "R6 对手处于 KO演出 占比 1.000 ≥ 0.90",
+   "trust": "强证据",
+   "evidence": {
+    "n": 301,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 34,
+    "opp_st_top_ratio": 1.0,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.0,
+    "opp_dmg_ratio": 0.0,
+    "opp_ko_ratio": 1.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 0.0,
+    "kinds": {
+     "未知": 301
+    },
+    "top_actions": [
+     [
+      419,
+      299
+     ],
+     [
+      510,
+      2
+     ]
+    ],
+    "n_distinct_actions": 2
+   },
+   "cross_side": "单边（另一侧未出现）",
+   "cross_side_agree": null
+  },
+  "p2|11": {
+   "side": "p2",
+   "act_st": 11,
+   "char": "aki",
+   "kind": "移动",
+   "rule": "R7 action_lib 已知状态类占比 1.000 ≥ 0.80（众数 移动）",
+   "trust": "动作号交叉验证",
+   "evidence": {
+    "n": 23,
+    "opp_combo_ratio": 0.0,
+    "sync_ratio": 0.0,
+    "opp_st_top": 35,
+    "opp_st_top_ratio": 0.3913,
+    "air_ratio": 0.0,
+    "guard_ratio": 0.0,
+    "vital_zero_ratio": 0.0,
+    "self_dmg_ratio": 0.0,
+    "opp_dmg_ratio": 0.0,
+    "opp_ko_ratio": 0.0,
+    "catch_flag_ratio": 0.0,
+    "hitstop_ratio": 0.0,
+    "known_kind_ratio": 1.0,
+    "kinds": {
+     "移动": 23
+    },
+    "top_actions": [
+     [
+      18,
+      23
+     ]
+    ],
+    "n_distinct_actions": 1
+   },
+   "cross_side": "单边（另一侧未出现）",
+   "cross_side_agree": null
+  }
+ }
+}

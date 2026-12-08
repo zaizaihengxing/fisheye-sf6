@@ -10,6 +10,12 @@ data/community_dummies/
 *.bak
 *.bak-*
 
+# 第三方压起身计算器原件与抠出的引擎（第三方版权内容，披露前不入库）
+# 注意：okizeme_lib.py 运行时需要 thirdparty_okizeme/okizeme_run.js，
+#       克隆仓库后需自行补回，否则 okizeme_lib 不可用。
+reference_okizeme/
+thirdparty_okizeme/
+
 # 构建产物
 __pycache__/
 app/build/

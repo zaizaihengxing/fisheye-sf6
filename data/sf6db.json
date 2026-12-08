@@ -4180,8 +4180,8 @@
      "attr": null
     },
     "640": {
-     "cmd": "5HP",
-     "en": "Stand HP",
+     "cmd": "j.HP",
+     "en": "Jump HP",
      "ja": "",
      "frames": {
       "startup": 8,

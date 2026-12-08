@@ -3768,8 +3768,9 @@
     }
    },
    "A640": {
-    "command": "5HP",
-    "en": "Stand HP",
+    "command": "j.HP",
+    "en": "Jump HP",
+    "name_cn": "跳重拳",
     "source": "derived",
     "confidence": 1.0,
     "samples": 2,

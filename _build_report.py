@@ -226,7 +226,8 @@ def build(cap_path, out_path):
                 if gap:
                     adv_txt += '（差 %d 帧，仅参考）' % gap
             else:
-                adv_txt = '库里没有 +%s 的方案' % (r['kd_plus'] if r['kd_plus'] is not None else '?')
+                adv_txt = ('库里没有 +%s 的方案' % r['kd_plus']
+                           if r['kd_plus'] is not None else '击倒+帧未知（未实测），暂无库方案')
             plus_txt = ('+%d' % r['kd_plus']) if r['kd_plus'] is not None else '未知'
             L.append('| %s | %s | %s | %s | %s | %s | %s |' % (
                 timeline_lib.ts(r['frame'], a['timers']), r['cmd'], plus_txt,

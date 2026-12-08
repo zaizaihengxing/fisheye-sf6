@@ -136,9 +136,15 @@ def option_after(rows, k, side, window=25):
         new = btns - base_btns
         if new:
             names = [name for bit, name in BTN if bit in new]
-            if 'LP' in names and 'LK' in names:
+            if 'LP' in names and 'LK' in names and len(names) == 2:
                 return ('投', d)
-            return ('打（%s）' % '/'.join(names), d)
+            punch = {n for n in names if n.endswith('P')}
+            kick = {n for n in names if n.endswith('K')}
+            if len(names) == 1 or (punch and not kick) or (kick and not punch):
+                # 单键，或同类双键（可能是有意按的 OD：PP/KK），照实显示
+                return ('打（%s）' % '/'.join(names), d)
+            # 拳脚混着的多键不是任何标准指令：输入采集按帧合并，1/60 秒内连按就同帧
+            return ('乱拳（%s）' % '/'.join(names), d)
         dirn = timeline_lib.dir_of(v, side)
         if dirn == '4':
             return ('拉后防', d)

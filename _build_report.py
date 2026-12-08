@@ -111,6 +111,17 @@ def build(cap_path, out_path):
         return '；'.join(parts) if parts else '—'
 
     def adv_txt_of(e):
+        if e['cmd'] == '投' and e['hit']:
+            side = a['me_side'] if e['attacker'] == '我' else 3 - a['me_side']
+            a0 = a['rows'][e['frame']].get('p%d_action' % side)
+            for d2 in range(1, 91):
+                j = e['frame'] + d2
+                if j >= len(a['rows']):
+                    break
+                av = a['rows'][j].get('p%d_action' % side)
+                if isinstance(av, int) and av != a0:
+                    return '**%d 帧后脱手**（实测，期间按键无效）' % d2
+            return '脱手帧未采集到'
         adv = e.get('adv_hit') if e['hit'] else e.get('adv_block')
         measured = e.get('adv_measured')
         calib_val, calib_n = (None, 0)

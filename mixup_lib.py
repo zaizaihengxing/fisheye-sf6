@@ -121,6 +121,8 @@ def option_after(rows, k, side, window=25):
     """
     import timeline_lib
     key = 'p%d_pl_input_new' % side
+    act_key = 'p%d_action' % side
+    base_act = rows[k].get(act_key)
     base = rows[k].get(key)
     if not isinstance(base, int):
         return ('无输入数据', None)
@@ -137,14 +139,26 @@ def option_after(rows, k, side, window=25):
         if new:
             names = [name for bit, name in BTN if bit in new]
             if 'LP' in names and 'LK' in names and len(names) == 2:
-                return ('投', d)
-            punch = {n for n in names if n.endswith('P')}
-            kick = {n for n in names if n.endswith('K')}
-            if len(names) == 1 or (punch and not kick) or (kick and not punch):
-                # 单键，或同类双键（可能是有意按的 OD：PP/KK），照实显示
-                return ('打（%s）' % '/'.join(names), d)
-            # 拳脚混着的多键不是任何标准指令：输入采集按帧合并，1/60 秒内连按就同帧
-            return ('乱拳（%s）' % '/'.join(names), d)
+                kind = '投'
+            else:
+                punch = {n for n in names if n.endswith('P')}
+                kick = {n for n in names if n.endswith('K')}
+                if len(names) == 1 or (punch and not kick) or (kick and not punch):
+                    kind = '打（%s）' % '/'.join(names)
+                else:
+                    # 拳脚混着的多键不是任何标准指令：输入采集按帧合并，1/60 秒内连按就同帧
+                    kind = '乱拳（%s）' % '/'.join(names)
+            # 出招判定：8 帧内动作号离开基础动作且不是状态号，才算真的出招；
+            # 没出招 = 按键被当前动作吞掉（如投技演出帧），直接跳过不标（用户口径：没意义）
+            came_out = False
+            for j in range(i, min(len(rows), i + 9)):
+                av = rows[j].get(act_key)
+                if isinstance(av, int) and av != base_act and av not in timeline_lib.STATE_IDS and av not in (174, 175, 176):
+                    came_out = True
+                    break
+            if not came_out:
+                continue
+            return (kind, d)
         dirn = timeline_lib.dir_of(v, side)
         if dirn == '4':
             return ('拉后防', d)
@@ -255,7 +269,19 @@ def analyze(events, rows, me='我', char='嘉米', opp_char=None, me_side=2):
         if (e.get('cmd') or '') == '投' and e.get('is_throw', True):
             # 普通投命中必击倒（游戏规则，不用猜）；+帧数游戏无显示且未实测，标未知
             kind = '倒地'
-            rec['kd_note'] = '普通投击倒：+帧数未实测，待训练场核'
+            atk_side = me_side if mine else (3 - me_side)
+            a0 = rows[e['frame']].get('p%d_action' % atk_side)
+            rel = None
+            for d2 in range(1, 91):
+                j = e['frame'] + d2
+                if j >= len(rows):
+                    break
+                av = rows[j].get('p%d_action' % atk_side)
+                if isinstance(av, int) and av != a0:
+                    rel = d2
+                    break
+            rec['kd_note'] = ('投后 %d 帧脱手（实测），期间按键全被吞' % rel) if rel \
+                else '投后脱手帧未采集到'
         if info:
             plus = info['plus']
             kind = '倒地'

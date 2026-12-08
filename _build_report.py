@@ -157,7 +157,9 @@ def build(cap_path, out_path):
             i, e0['stamp'], who_cn(e0), e0['cmd'],
             '是' if e0['hit'] else '否',
             follow_of(e0), adv_txt_of(e0),
-            ('是（%s +%s）' % (mx.get('mixup_kind'), mx.get('kd_plus'))) if mx.get('mixup') else '否',
+            ('是（%s）' % mx.get('mixup_kind') if mx.get('kd_plus') is None
+             else '是（%s +%s）' % (mx.get('mixup_kind'), mx.get('kd_plus')))
+                if mx.get('mixup') else '否',
             mx.get('my_option') or '—',
             mx.get('result') or '—',
             kd))
@@ -174,7 +176,8 @@ def build(cap_path, out_path):
             react = '（我）' + react
         kd = '是' if mx.get('mixup_kind') == '倒地' else '否'
         if mx.get('mixup'):
-            sup = '是（%s +%s）' % (mx.get('mixup_kind'), mx.get('kd_plus'))
+            plus_txt2 = ('+%s' % mx.get('kd_plus')) if mx.get('kd_plus') is not None else '未知'
+            sup = '是（%s %s）' % (mx.get('mixup_kind'), plus_txt2)
         else:
             sup = '否'
         adv_txt = ''
@@ -185,7 +188,8 @@ def build(cap_path, out_path):
             if gap:
                 adv_txt += '（差 %d 帧，仅参考）' % gap
         elif mx.get('mixup'):
-            adv_txt = '库里没有 +%s 的方案' % mx.get('kd_plus')
+            adv_txt = ('库里没有 +%s 的方案' % mx.get('kd_plus')
+                       if mx.get('kd_plus') is not None else '击倒+帧未知（未实测），暂无库方案')
         else:
             adv_txt = '—'
         L.append('| `%s` | %s | %s | %s | %s | %s m | %s | %s | %s | %s | %s | %s | %s |' % (

@@ -246,6 +246,10 @@ def analyze(events, rows, me='我', char='嘉米', opp_char=None, me_side=2):
         plus = None
         kind = None
         rx_kd = mine and rx_map.get(rx_by_frame.get(e['frame'])) is True
+        if (e.get('cmd') or '') == '投' and e.get('is_throw', True):
+            # 普通投命中必击倒（游戏规则，不用猜）；+帧数游戏无显示且未实测，标未知
+            kind = '倒地'
+            rec['kd_note'] = '普通投击倒：+帧数未实测，待训练场核'
         if info:
             plus = info['plus']
             kind = '倒地'

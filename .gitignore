@@ -10,11 +10,14 @@ data/community_dummies/
 *.bak
 *.bak-*
 
-# 第三方压起身计算器原件与抠出的引擎（第三方版权内容，披露前不入库）
-# 注意：okizeme_lib.py 运行时需要 thirdparty_okizeme/okizeme_run.js，
-#       克隆仓库后需自行补回，否则 okizeme_lib 不可用。
+# 第三方压起身计算器原件与引擎本体（第三方版权内容，披露前不入库）
+#   reference_okizeme/         原件 xlsm（9.5M）
+#   thirdparty_okizeme/okizeme_engine.js  引擎本体（VBA 的 JS 移植，第三方）
+# 同目录的 okizeme_run.js 是本仓库自写的调用包装，正常入库。
+# 克隆后跑 `python setup_okizeme.py` 检查并补齐引擎，缺引擎时 okizeme_lib 不可用。
 reference_okizeme/
-thirdparty_okizeme/
+thirdparty_okizeme/*
+!thirdparty_okizeme/okizeme_run.js
 
 # 构建产物
 __pycache__/

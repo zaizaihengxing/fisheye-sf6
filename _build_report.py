@@ -245,39 +245,45 @@ def build(cap_path, out_path):
             ('%d 帧后继续压' % e['follow_in']) if e['follow_in'] else '打停'))
     L.append('')
 
-    L.append('### 1.5 我防住的 %d 次（防御节点 + 帧数 + 反打建议）' % len(my_blocks2))
+    L.append('### 1.5 防住反打全记录（防住 %d 次）' % len(my_blocks2))
     L.append('')
-    L.append('| 时间戳 | 对手招式 | 距离 | 被防帧数 | 反打建议 |')
-    L.append('|---|---|---|---|---|')
-    for e in my_blocks2:
-        bf = e['block_frames']
-        ms = e.get('adv_measured')
-        if isinstance(ms, int):
-            btxt = '%+d 帧（实测）' % ms
-        else:
-            btxt = '—'
-        if e['advice']:
-            adv = '；'.join(e['advice'])
-        else:
-            # 未识别招也能给建议：用实测硬直差走统一确反判据
-            win_src = bf if isinstance(bf, int) else ms
-            adv = '—'
-            if isinstance(win_src, int):
-                if win_src >= 0:
-                    adv = '不可确反'
-                else:
-                    try:
-                        from punish_window import is_punishable
-                        ok, best, _why = is_punishable(win_src, e.get('dist'))
-                        if ok and best:
-                            adv = '%s（%s 伤害）' % (best.get('cmd'), best.get('damage') or '?')
-                        else:
-                            adv = '不可确反'
-                    except Exception:
-                        pass
-        cmd = e['cmd'] if e['cmd'] != '?' else '（未识别）'
-        L.append('| %s | %s | %s m | %s | %s |' % (e['stamp'], cmd, e['dist'], btxt, adv))
-    L.append('')
+    pl_rows, pl_sum = [], {}
+    try:
+        import punish_list
+        pl_rows, pl_sum = punish_list.analyze(ev)
+    except Exception as _e:
+        L.append('（防住反打模块不可用：%s）' % _e)
+        L.append('')
+    if pl_rows:
+        L.append('> 防住 %d 次：可反打 **%d**，抓住 **%d**，漏掉 **%d**（约损失 %s 伤害）' % (
+            pl_sum['blocked'], pl_sum['punishable'], pl_sum['taken'],
+            pl_sum['missed'], pl_sum['loss'] if pl_sum['loss'] else '0'))
+        if pl_sum['loss_marks']:
+            L.append('> ⚠ 损失里含帧表来源的估算伤害，仅参考。')
+        L.append('')
+        L.append('| 时间戳 | 对手招式 | 距离 | 窗口 | 可反打 | 最优反打 | 我做了什么 | 漏掉损失 |')
+        L.append('|---|---|---|---|---|---|---|---|')
+        for r in pl_rows:
+            win = ('%d 帧（%s）' % (r['window'], r['adv_src'])) if r['window'] else '—'
+            best_txt = '—'
+            if r['ok'] and r['best']:
+                best_txt = '%s（%s 伤害%s，%s 帧）' % (
+                    r['best'].get('cmd'), r['best'].get('damage'), r['mark'],
+                    r['best'].get('startup'))
+            elif r['window']:
+                best_txt = '不可确反'
+            L.append('| `%s` | %s | %s m | %s | %s | %s | %s | %s |' % (
+                r['stamp'], r['cmd'], r['dist'] if r['dist'] is not None else '未知',
+                win, '是' if r['ok'] else '否', best_txt, r['did'],
+                (str(r['loss']) + (r['mark'] or '')) if r['loss'] else '—'))
+        L.append('')
+        L.append('> 窗口 = 对手这招被防后的硬直差取反（实测 = 顿帧还原；原生表 = 已对表校准的帧数据）。')
+        L.append('> 最优反打 = 窗口内起手装得下 + 当时距离够得着的单招最高伤害；大窗口应走连段，处方里会给路线。')
+        L.append('> 「我做了什么」只看窗口内（略宽 12 帧）我方下一个交手事件；防住反打模块有异常会明示，不静默。')
+        L.append('')
+    else:
+        L.append('（本场没有「我防住对方招」的节点）')
+        L.append('')
 
     L.append('### 1.6 挥空节点与差合判断')
     L.append('')
@@ -520,6 +526,11 @@ def build(cap_path, out_path):
         S.append('| 我出手 / 命中 | %d / %d |' % (krow['my_attacks'], krow['my_hits']))
         S.append('| 造成 / 受到伤害 | %d / %d |' % (dealt, taken))
         S.append('| 可确反 / 实际确反 | %d / %d |' % (krow['punishable'], krow['punished']))
+        pl_s = locals().get('pl_sum') or {}
+        if pl_s.get('blocked'):
+            S.append('| 防住反打 | 可 %d / 抓住 %d（漏 %d，损失约 %s）|' % (
+                pl_s['punishable'], pl_s['taken'], pl_s['missed'],
+                pl_s['loss'] if pl_s['loss'] else '0'))
         S.append('| 漏掉差合 | %d |' % krow.get('missed_whiffs', 0))
         S.append('| 对手拆投 / 我确反到 | %d / %d |' % (
             krow.get('opp_tech_attempts', 0), krow.get('tech_punished', 0)))
